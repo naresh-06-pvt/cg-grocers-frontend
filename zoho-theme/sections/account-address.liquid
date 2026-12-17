@@ -1,0 +1,22 @@
+{%- assign list = addresses.addresses | default: addresses.contact.addresses | default: addresses -%}
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    {%- if list.size > 0 -%}
+      <ul class="card-grid" role="list">
+        {%- for address in list -%}
+          <li class="card-box">{% render 'address', address: address %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="empty-state">{{ 'account.no_addresses' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Account addresses",
+  "category": "Account",
+  "settings": []
+}
+{% endschema %}

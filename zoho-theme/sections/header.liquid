@@ -1,0 +1,185 @@
+{%- comment -%}
+  Header: logo, big search, location note, account and cart; then the menu bar.
+  The menu bar and every mega menu come from the Zoho menu the merchant picks
+  (menu > menu items > child items), so nothing here loops over products.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign nav = s.main_menu.menu_items | default: menu.menu_items
+  assign logo_src = s.logo.url | default: s.logo.image.url
+  if logo_src == blank
+    assign logo_src = store.logo.url
+  endif
+  unless logo_src contains '://' or logo_src == blank
+    assign logo_src = logo_src | asset_url
+  endunless
+  assign signin_url = routes.signin_url | default: '/signin'
+  assign cart_url = routes.cart_url | default: '/cart'
+  assign all_url = s.all_link.handle | default: 'collections/all-products' | relative_url
+  assign offers_url = s.offers_link.handle | relative_url
+  assign promo_src = s.promo_image.url | default: s.promo_image.image.url
+  unless promo_src contains '://' or promo_src == blank
+    assign promo_src = promo_src | asset_url
+  endunless
+-%}
+<header class="header sec-{{ section.id }}" data-header>
+  <div class="container header-main">
+    <button class="menu-toggle" type="button" aria-controls="NavDrawer" aria-expanded="false" data-drawer-open="NavDrawer">
+      {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'header.menu' | t }}</span>
+    </button>
+    <a class="logo" href="{{ routes.root_url | default: '/' }}" aria-label="{{ store.name | escape }}">
+      {%- if logo_src != blank -%}
+        <img src="{{ logo_src }}" alt="{{ store.name | escape }}" width="220" height="80" loading="eager">
+      {%- else -%}
+        <span class="logo-text">{{ store.name | escape }}</span>
+      {%- endif -%}
+    </a>
+    <form class="search" role="search" action="/search" method="get">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="visually-hidden" for="HeaderSearchInput">{{ 'header.search' | t }}</label>
+      <input id="HeaderSearchInput" type="search" name="q" placeholder="{{ s.search_placeholder | escape }}" autocomplete="off" data-search-terms data-search-input>
+      <button class="btn btn-dark btn-sm" type="submit">{{ 'header.search' | t }}</button>
+    </form>
+    <div class="actions">
+      {%- if s.location_text != blank -%}
+        <span class="icon-btn loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>{{ s.location_label | escape }}</small><b>{{ s.location_text | escape }}</b></span></span>
+      {%- endif -%}
+      {%- if store.customer_portal.enabled != false -%}
+        <a class="icon-btn" href="{{ signin_url }}" data-account-link>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span class="lbl" data-account-label>{{ 'header.sign_in' | t }}</span>
+        </a>
+      {%- endif -%}
+      <a class="icon-btn" href="{{ cart_url }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 8h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span class="lbl">{{ 'header.cart' | t }}</span>
+        <span class="badge-count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="menu" aria-label="{{ 'header.main_menu' | t }}">
+    <ul class="container menu-list">
+      <li data-mega-item>
+        <a class="menu-link shop-all" href="{{ all_url }}" aria-expanded="false" aria-controls="Mega-{{ section.id }}-all">{{ s.all_label | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="mega cols-4" id="Mega-{{ section.id }}-all">
+          {%- for item in nav -%}
+            {%- if item.child_items.size > 0 -%}
+              <div>
+                {%- assign ci = forloop.index0 | modulo: 4 -%}
+                <h4><i class="dot-{{ ci }}"></i>{{ item.name | escape }}</h4>
+                <ul>
+                  {%- for child in item.child_items limit: 9 -%}
+                    <li><a href="{{ child.url }}">{{ child.name | escape }}</a></li>
+                  {%- endfor -%}
+                  {%- if item.url != blank and item.url != '#' -%}
+                    <li><a href="{{ item.url }}"><strong>{{ 'header.shop_all_in' | t: name: item.name }}</strong></a></li>
+                  {%- endif -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if promo_src != blank -%}
+            <a class="promo-sm" href="{{ s.promo_link.handle | default: 'collections/all-products' | relative_url }}"><img src="{{ promo_src }}" alt="" loading="lazy"><div>{{ s.promo_text | escape }}</div></a>
+          {%- endif -%}
+        </div>
+      </li>
+      {%- for item in nav -%}
+        {%- if item.child_items.size > 0 -%}
+          <li data-mega-item>
+            <a class="menu-link" href="{{ item.url | default: '#' }}" aria-expanded="false" aria-controls="Mega-{{ section.id }}-{{ forloop.index }}">{{ item.name | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+            <div class="mega{% if item.child_items.size > 7 %} cols-2{% endif %}" id="Mega-{{ section.id }}-{{ forloop.index }}">
+              {%- assign half = item.child_items.size | plus: 1 | divided_by: 2 -%}
+              <div>
+                {%- assign ci = forloop.index | modulo: 4 -%}
+                <h4><i class="dot-{{ ci }}"></i>{{ item.name | escape }}</h4>
+                <ul>
+                  {%- for child in item.child_items -%}
+                    {%- if item.child_items.size > 7 and forloop.index > half -%}{%- continue -%}{%- endif -%}
+                    <li><a href="{{ child.url }}">{{ child.name | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+              {%- if item.child_items.size > 7 -%}
+                <div>
+                  <h4>&nbsp;</h4>
+                  <ul>
+                    {%- for child in item.child_items -%}
+                      {%- if forloop.index <= half -%}{%- continue -%}{%- endif -%}
+                      <li><a href="{{ child.url }}">{{ child.name | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- else -%}
+          <li><a class="menu-link" href="{{ item.url }}">{{ item.name | escape }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if s.offers_label != blank and offers_url != blank -%}
+        <li><a class="menu-link hot" href="{{ offers_url }}">{{ s.offers_label | escape }}</a></li>
+      {%- endif -%}
+    </ul>
+  </nav>
+</header>
+
+<div class="nav-drawer" id="NavDrawer" data-drawer>
+  <div class="nav-drawer__overlay" data-drawer-close></div>
+  <div class="nav-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'header.menu' | t }}">
+    <div class="nav-drawer__close">
+      {%- if logo_src != blank -%}<img src="{{ logo_src }}" alt="">{%- endif -%}
+      <button class="menu-toggle" type="button" data-drawer-close style="display:inline-flex">{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+    </div>
+    <ul class="mobile-nav">
+      <li><a href="{{ all_url }}">{{ s.all_label | escape }}</a></li>
+      {%- for item in nav -%}
+        <li>
+          {%- if item.child_items.size > 0 -%}
+            <details>
+              <summary>{{ item.name | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <ul>
+                {%- if item.url != blank and item.url != '#' -%}<li><a href="{{ item.url }}">{{ 'header.shop_all_in' | t: name: item.name }}</a></li>{%- endif -%}
+                {%- for child in item.child_items -%}
+                  <li><a href="{{ child.url }}">{{ child.name | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </details>
+          {%- else -%}
+            <a href="{{ item.url }}">{{ item.name | escape }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if s.offers_label != blank and offers_url != blank -%}<li><a class="hot" href="{{ offers_url }}">{{ s.offers_label | escape }}</a></li>{%- endif -%}
+      {%- if store.customer_portal.enabled != false -%}<li><a href="{{ signin_url }}" data-account-link><span data-account-label>{{ 'header.sign_in' | t }}</span></a></li>{%- endif -%}
+    </ul>
+    <div class="drawer-contact">
+      {%- if settings.phone_display != blank -%}<a href="tel:+{{ settings.whatsapp_number }}">{{ 'header.call' | t }} {{ settings.phone_display | escape }}</a>{%- endif -%}
+      {%- if settings.store_hours != blank -%}<span>{{ 'header.open' | t }} {{ settings.store_hours | escape }}</span>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "category": "Header",
+  "available_in": { "templates": ["header-group"] },
+  "settings": [
+    { "type": "media_picker", "id": "logo", "label": "Logo (empty = store logo)", "default": { "url": "cg-logo.svg", "enable_customisation": false, "is_video": false } },
+    { "type": "menu", "id": "main_menu", "label": "Menu bar (empty = default menu). Items with sub-items get a mega menu.", "default": { "display_name": "Default menu", "handle": "" } },
+    { "type": "text", "id": "search_placeholder", "label": "Search box placeholder", "default": "Search “cheese”" },
+    { "type": "text", "id": "location_label", "label": "Location note, small line", "default": "Deliver to" },
+    { "type": "text", "id": "location_text", "label": "Location note, bold line (empty = hide)", "default": "Chennai, 600018" },
+    { "type": "header", "content": "Menu bar" },
+    { "type": "text", "id": "all_label", "label": "'Shop all' button label", "default": "Shop all" },
+    { "type": "url", "id": "all_link", "label": "'Shop all' link", "default": { "display_name": "All products", "handle": "collections/all-products" } },
+    { "type": "text", "id": "offers_label", "label": "Red link at the end (empty = hide)", "default": "Offers" },
+    { "type": "url", "id": "offers_link", "label": "Red link target", "default": { "display_name": "All products", "handle": "collections/all-products" } },
+    { "type": "header", "content": "Picture inside the 'Shop all' mega menu" },
+    { "type": "media_picker", "id": "promo_image", "label": "Picture", "default": { "url": "store-cheese.jpg", "enable_customisation": false, "is_video": false } },
+    { "type": "text", "id": "promo_text", "label": "Caption", "default": "The cheese counter at Poes Garden" },
+    { "type": "url", "id": "promo_link", "label": "Link", "default": { "display_name": "All products", "handle": "collections/all-products" } }
+  ]
+}
+{% endschema %}

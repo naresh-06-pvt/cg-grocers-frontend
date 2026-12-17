@@ -1,0 +1,16 @@
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    <div class="rte{% if section.settings.narrow %} narrow{% endif %}">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "category": "Content",
+  "settings": [
+    { "type": "checkbox", "id": "narrow", "label": "Narrow text column", "default": true }
+  ]
+}
+{% endschema %}

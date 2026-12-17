@@ -1,0 +1,52 @@
+{%- comment -%}
+  Quote pages (B2B). One section shows the quote list, a quote's details or a
+  submitted quote request, depending on what the page provides.
+{%- endcomment -%}
+{%- assign detail = quote_details | default: quote_request -%}
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    {%- if detail != blank -%}
+      <div class="card-box">
+        <h2 style="font-size:1.2rem">{{ detail.estimate_number | default: detail.quote_number | default: detail.checkout_id | escape }}</h2>
+        <table class="data-table">
+          <thead><tr><th scope="col">{{ 'cart.item' | t }}</th><th scope="col">{{ 'cart.quantity' | t }}</th><th scope="col">{{ 'account.total' | t }}</th></tr></thead>
+          <tbody>
+            {%- for line in detail.line_items -%}
+              <tr>
+                <td data-label="{{ 'cart.item' | t }}">{{ line.name | escape }}</td>
+                <td data-label="{{ 'cart.quantity' | t }}">{{ line.quantity }}</td>
+                <td data-label="{{ 'account.total' | t }}">{% render 'money', formatted: line.item_total_formatted, value: line.item_total, symbol: detail.currency_symbol %}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+        {%- for comment in quote_comments -%}
+          <p class="product__tax">{{ comment.description | default: comment.comment | escape }}</p>
+        {%- endfor -%}
+      </div>
+    {%- elsif quotes.size > 0 -%}
+      <table class="data-table">
+        <thead><tr><th scope="col">{{ 'account.quotes' | t }}</th><th scope="col">{{ 'account.items' | t }}</th><th scope="col">{{ 'account.total' | t }}</th></tr></thead>
+        <tbody>
+          {%- for q in quotes -%}
+            <tr>
+              <td data-label="{{ 'account.quotes' | t }}"><a class="link" href="/account/quotes/{{ q.checkout_id | default: q.id }}">{{ q.checkout_id | default: q.id }}</a></td>
+              <td data-label="{{ 'account.items' | t }}">{{ q.item_count }}</td>
+              <td data-label="{{ 'account.total' | t }}">{{ q.total_price_formatted }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    {%- else -%}
+      <p class="empty-state">{{ 'account.no_quotes' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Quotes",
+  "category": "Account",
+  "settings": []
+}
+{% endschema %}

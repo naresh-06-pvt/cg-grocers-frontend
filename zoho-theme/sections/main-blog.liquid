@@ -1,0 +1,37 @@
+<article class="sec-{{ section.id }}">
+  <div class="container narrow page-body">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol><li><a href="/blogs">{{ 'blog.back' | t }}</a></li></ol>
+    </nav>
+    <h1>{{ blog.title | escape }}</h1>
+    <p class="product__tax">
+      {{ blog.created_time }}{% if blog.author_name != blank %} · {{ 'blog.by' | t: author: blog.author_name }}{% endif %}
+    </p>
+    {%- if blog.image.url != blank -%}
+      <img src="{% render 'img-src', media: blog.image, width: 1200 %}" alt="{{ blog.image.alt | default: blog.title | escape }}" width="1200" height="675" style="width:100%;margin:20px 0" loading="eager">
+    {%- endif -%}
+    <div class="rte">{{ blog.content }}</div>
+    {%- if blog.tags.size > 0 -%}
+      <p style="margin-top:24px">
+        {%- for tag in blog.tags -%}<a class="status-pill" href="/blogs/tags/{{ tag.handle }}" style="margin-right:6px;text-decoration:none">{{ tag.name | escape }}</a>{%- endfor -%}
+      </p>
+    {%- endif -%}
+    {%- if comments.size > 0 -%}
+      <h2 style="margin-top:36px;font-size:1.2rem">{{ 'blog.comments' | t }}</h2>
+      {%- for comment in comments -%}
+        <div class="card-box" style="margin-bottom:12px">
+          <p style="margin:0 0 6px;font-weight:700">{{ comment.user_name | escape }}</p>
+          <p style="margin:0">{{ comment.content | escape }}</p>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Blog post",
+  "category": "Blog",
+  "settings": []
+}
+{% endschema %}

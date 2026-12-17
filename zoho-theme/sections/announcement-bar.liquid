@@ -1,0 +1,44 @@
+{%- comment -%} Dark strip above the header: up to three short messages (only the first shows on phones). {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign has_text = false
+  if s.text_1 != blank or s.text_2 != blank or s.text_3 != blank
+    assign has_text = true
+  endif
+-%}
+{%- if has_text -%}
+<div class="announce sec-{{ section.id }}">
+  {%- if s.text_1 != blank -%}<span>{% if s.link_1.handle != blank %}<a href="{{ s.link_1.handle | relative_url }}">{% endif %}{% if s.bold_1 != blank %}<b>{{ s.bold_1 | escape }}</b> {% endif %}{{ s.text_1 | escape }}{% if s.link_1.handle != blank %}</a>{% endif %}</span>{%- endif -%}
+  {%- if s.text_2 != blank -%}<span>{% if s.bold_2 != blank %}<b>{{ s.bold_2 | escape }}</b> {% endif %}{{ s.text_2 | escape }}</span>{%- endif -%}
+  {%- if s.text_3 != blank -%}<span>{% if s.bold_3 != blank %}<b>{{ s.bold_3 | escape }}</b> {% endif %}{{ s.text_3 | escape }}</span>{%- endif -%}
+</div>
+{% style %}
+  .sec-{{ section.id }} { background: {{ s.bg_color }}; color: {{ s.text_color }}; }
+  .sec-{{ section.id }} b { color: {{ s.accent_color }}; }
+{% endstyle %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "category": "Header",
+  "available_in": { "templates": ["header-group"] },
+  "settings": [
+    { "type": "header", "content": "Message 1" },
+    { "type": "text", "id": "bold_1", "label": "Highlighted words", "default": "Free delivery" },
+    { "type": "text", "id": "text_1", "label": "Text", "default": "across Chennai on orders above ₹999" },
+    { "type": "url", "id": "link_1", "label": "Link (optional)", "default": { "display_name": "None", "handle": "" } },
+    { "type": "header", "content": "Message 2 (hidden on phones)" },
+    { "type": "text", "id": "bold_2", "label": "Highlighted words", "default": "9 AM – 9 PM" },
+    { "type": "text", "id": "text_2", "label": "Text", "default": "store open every day" },
+    { "type": "header", "content": "Message 3 (hidden on phones)" },
+    { "type": "text", "id": "bold_3", "label": "Highlighted words", "default": "98844 43064" },
+    { "type": "text", "id": "text_3", "label": "Text", "default": "call or WhatsApp" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#231F20" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FAF7F0" },
+    { "type": "color", "id": "accent_color", "label": "Highlighted words", "default": "#C7A046" }
+  ],
+  "presets": [{ "name": "Announcement bar" }]
+}
+{% endschema %}

@@ -1,0 +1,198 @@
+{%- comment -%}
+  The store's own count is for the whole category: it is wrong once a filter is on, and it counts products
+  that are not shown in the online store (cheese: 295 counted, 42 listed). So the count is only trusted when
+  everything is on one page, or - with endless scroll off, no filter, no search - when the store gives one.
+  Otherwise it stays hidden (its space is kept) until the endless scroll has loaded the last page and theme.js
+  writes the real number.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign is_search = false
+  assign page_type = s.page_type.value | default: 'auto'
+  if page_type == 'search' or search and page_type == 'auto'
+    assign source = search
+    assign is_search = true
+    assign title = 'search.title' | t
+  elsif category
+    assign source = category
+    assign title = category.name
+  else
+    assign source = collection
+    assign title = collection.title
+  endif
+  assign products = source.products
+  assign count = source.results_count | default: source.products_count | default: products.size
+  assign filters = source.filters
+  assign sort = source.sort
+  assign show_filters = false
+  if s.show_filters and filters.size > 0
+    assign show_filters = true
+  endif
+  assign pc = source.page_context
+  assign total_pages = pc.total_pages | plus: 0
+  assign infinite = false
+  if s.infinite_scroll != false and total_pages > 1 and products.size > 0
+    assign infinite = true
+  endif
+  assign filtered = false
+  for f in filters
+    if f.active_values.size > 0
+      assign filtered = true
+    endif
+  endfor
+  assign store_count = source.results_count | default: source.products_count
+  assign count_known = false
+  if total_pages <= 1
+    assign count = products.size
+    assign count_known = true
+  elsif infinite == false and filtered == false and is_search == false and store_count != blank
+    assign count_known = true
+  endif
+  if products.size == 0
+    assign count_known = false
+  endif
+  assign listing_url = ''
+  if is_search
+    assign listing_url = '/search'
+  elsif source.url != blank
+    assign listing_url = source.url
+  elsif source.handle != blank and category
+    assign listing_url = '/categories/' | append: source.handle
+  elsif source.handle != blank
+    assign listing_url = '/collections/' | append: source.handle
+  endif
+-%}
+<section class="sec-{{ section.id }}">
+  <div class="container">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <span><a href="{{ routes.root_url | default: '/' }}">{{ 'general.home' | t }}</a></span>
+      {%- if is_search == false -%}<span><a href="{{ 'collections/all-products' | relative_url }}">{{ 'general.shop' | t }}</a></span>{%- endif -%}
+      {%- for anc in category.ancestor_categories -%}<span><a href="{{ anc.url }}">{{ anc.name | escape }}</a></span>{%- endfor -%}
+      <span><b>{{ title | escape }}</b></span>
+    </nav>
+    <div class="coll-head">
+      <div>
+        <h1>{{ title | escape }}</h1>
+        {%- if is_search -%}
+          <p data-search-summary>{{ s.search_text | escape }}</p>
+        {%- elsif s.show_description and source.description != blank -%}
+          <div class="rte" style="color:var(--c-ink-3);margin-top:var(--sp-2);max-width:70ch">{{ source.description }}</div>
+        {%- elsif s.subtitle != blank -%}
+          <p>{{ s.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if show_filters -%}
+        <button class="btn btn-outline btn-sm filter-toggle" type="button" aria-expanded="false" aria-controls="Filters-{{ section.id }}" data-toggle-open="Filters-{{ section.id }}">{% render 'icon', name: 'filter', class: 'icon icon--sm' %} {{ 'collections.filter' | t }}</button>
+      {%- endif -%}
+    </div>
+    {%- if is_search -%}
+      <form class="search-form" action="/search" method="get" role="search" style="max-width:560px;margin:0 0 var(--sp-5)">
+        <label class="visually-hidden" for="SearchPageInput">{{ 'header.search' | t }}</label>
+        <input class="input" id="SearchPageInput" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" data-search-terms>
+        <button class="btn btn-dark" type="submit">{{ 'header.search' | t }}</button>
+      </form>
+    {%- endif -%}
+
+    {%- if category.subcategories.size > 0 and s.show_subcategories -%}
+      <div class="cat-row" aria-label="{{ 'collections.subcategories' | t }}">
+        {%- for sub in category.subcategories limit: 24 -%}
+          <a href="{{ sub.url }}">
+            <span class="ring">{% if sub.image.url != blank %}<img src="{% render 'img-src', media: sub.image, width: 300 %}" alt="" width="118" height="118" loading="lazy">{% endif %}</span>
+            <span>{{ sub.name | escape }}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <form data-filter-form>
+      <div class="{% if show_filters %}collection-layout{% endif %}">
+        {%- if show_filters -%}
+          <aside class="filters" id="Filters-{{ section.id }}" aria-label="{{ 'collections.filter' | t }}">
+            {%- for filter in filters -%}
+              {%- if filter.values.size > 0 -%}
+                <details class="filter-group"{% unless filter.collapse_by_default %} open{% endunless %}>
+                  <summary>{{ filter.label | default: filter.name | escape }} {% render 'icon', name: 'chevron' %}</summary>
+                  <div class="filter-group__body">
+                    {%- if filter.values.size > 12 -%}
+                      <input class="input filter-search" type="search" placeholder="{{ 'collections.search_filter' | t }} {{ filter.label | default: filter.name | escape }}" aria-label="{{ 'collections.search_filter' | t }} {{ filter.label | default: filter.name | escape }}" data-filter-search data-no-autosubmit>
+                    {%- endif -%}
+                    {%- for value in filter.values -%}
+                      <label class="filter-option">
+                        <input type="checkbox" name="{{ value.param_name | default: filter.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}>
+                        <span>{{ value.name | escape }}</span>
+                        {%- if value.count != blank -%}<span class="filter-option__count">({{ value.count }})</span>{%- endif -%}
+                      </label>
+                    {%- endfor -%}
+                    {%- if filter.values.size > 12 -%}
+                      <p class="filter-nomatch" role="status" data-filter-nomatch hidden>{{ 'collections.no_filter_match' | t }}</p>
+                    {%- endif -%}
+                  </div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+            <a class="link" href="?" data-clear-filters>{{ 'collections.clear_all' | t }}</a>
+          </aside>
+        {%- endif -%}
+
+        <div>
+          <div class="collection-toolbar">
+            <p class="collection-toolbar__count" style="margin:0;margin-left:0" data-listing-count{% unless count_known %} hidden{% endunless %}>{{ 'collections.product_count' | t: count: count }}</p>
+            {%- if is_search -%}<input type="hidden" name="q" data-search-terms>{%- endif -%}
+            {%- if sort.options.size > 0 -%}
+              <label for="Sort-{{ section.id }}" style="margin-left:auto">{% if sort.name != blank %}{{ sort.name | escape }}{% else %}{{ 'collections.sort_by' | t }}{% endif %}</label>
+              <select class="select" id="Sort-{{ section.id }}" name="{{ sort.param_name | default: 'sort_by' }}">
+                {%- for option in sort.options -%}
+                  <option value="{{ option.value | escape }}"{% if option.is_selected %} selected{% endif %}>{{ option.name | escape }}</option>
+                {%- endfor -%}
+              </select>
+            {%- endif -%}
+          </div>
+          {%- if products.size > 0 -%}
+            <div{% if infinite %} data-infinite data-current="{{ pc.current_page | default: 1 }}" data-total="{{ total_pages }}" data-param="{{ pc.page_param | default: 'page' }}" data-per-page="{{ pc.per_page }}" data-url="{{ listing_url | escape }}"{% endif %}>
+              <ul class="p-grid" role="list" data-infinite-grid>
+                {%- for product in products -%}
+                  <li>{% render 'product-card', product: product %}</li>
+                {%- endfor -%}
+              </ul>
+              {% render 'pagination', page_context: pc %}
+              {%- if infinite -%}
+                <div class="infinite-sentinel" data-infinite-sentinel aria-hidden="true"></div>
+                <p class="visually-hidden" role="status" aria-live="polite" data-infinite-live></p>
+                <p class="infinite-status" data-infinite-status aria-hidden="true" hidden><span class="infinite-spinner" aria-hidden="true"></span>{{ 'collections.loading_more' | t }}</p>
+                <p class="infinite-error" data-infinite-error hidden>{{ 'collections.load_failed' | t }}</p>
+                <button class="btn btn--outline infinite-more" type="button" data-infinite-more hidden>{{ 'collections.load_more' | t }}</button>
+                <p class="infinite-end" data-infinite-end hidden>{{ 'collections.all_loaded' | t }}</p>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <div class="empty-state">
+              <p>{% if is_search %}{{ 'search.no_results' | t }}{% else %}{{ 'collections.empty' | t }}{% endif %}</p>
+              <a class="btn" href="{{ routes.root_url | default: '/' }}">{{ 'general.continue_shopping' | t }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Product listing",
+  "category": "Collection",
+  "settings": [
+    {
+      "type": "select", "id": "page_type", "label": "Page type",
+      "options": [ { "value": "auto", "label": "Automatic" }, { "value": "search", "label": "Search results" } ],
+      "default": { "display_name": "Automatic", "value": "auto" }
+    },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "checkbox", "id": "show_subcategories", "label": "Show sub-categories (category pages)", "default": true },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filters", "default": true },
+    { "type": "checkbox", "id": "infinite_scroll", "label": "Endless scroll (load more products while scrolling)", "default": true },
+    { "type": "text", "id": "subtitle", "label": "Line under the title when the category has no description", "default": "Delivered across Chennai from our Poes Garden store." },
+    { "type": "text", "id": "search_text", "label": "Line under the title on the search page", "default": "Search across every aisle of the store." }
+  ]
+}
+{% endschema %}

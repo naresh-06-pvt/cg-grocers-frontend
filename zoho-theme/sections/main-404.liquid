@@ -1,0 +1,20 @@
+<section class="sec-{{ section.id }}">
+  <div class="container empty-state" style="padding:72px 20px">
+    <h1>{{ 'not_found.title' | t }}</h1>
+    <p>{{ 'not_found.text' | t }}</p>
+    <form class="search-form" action="/search" method="get" role="search" style="max-width:480px;margin:0 auto 20px">
+      <label class="visually-hidden" for="NotFoundSearch">{{ 'header.search' | t }}</label>
+      <input class="input" id="NotFoundSearch" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}">
+      <button class="btn" type="submit">{{ 'header.search' | t }}</button>
+    </form>
+    <a class="link" href="{{ routes.root_url | default: '/' }}">{{ 'general.continue_shopping' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page not found",
+  "category": "Content",
+  "settings": []
+}
+{% endschema %}

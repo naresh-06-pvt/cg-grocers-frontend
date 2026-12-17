@@ -1,0 +1,83 @@
+{%- comment -%}
+  Coloured band: intro column (heading, text, sub-category chips, button) and a
+  product row from one category or collection. Chips come from the chip blocks,
+  or from the category's own sub-categories when no chip blocks are added.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  if s.source.value == 'category'
+    assign source = s.category
+  else
+    assign source = s.collection
+  endif
+  assign products = source.products
+  assign button_url = s.button_link.handle | default: source.url | default: 'collections/all-products'
+-%}
+<section class="container section-tight reveal sec-{{ section.id }}">
+  <div class="coll-band band-{{ s.colour.value | default: 'mustard' }}">
+    <div class="intro">
+      <h2>{{ s.heading | default: source.title | default: source.name | escape }}</h2>
+      {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+      <div class="chips">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <a class="chip" href="{{ block.settings.link.handle | default: '#' | relative_url }}" {{ block.zcommerce_attributes }}>{{ block.settings.label | escape }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for sub in source.subcategories limit: 8 -%}
+            <a class="chip" href="{{ sub.url }}">{{ sub.name | escape }}</a>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      {%- if s.button_label != blank -%}<a class="btn btn-dark" href="{{ button_url | relative_url }}">{{ s.button_label | escape }}</a>{%- endif -%}
+    </div>
+    {%- if products.size > 0 -%}
+      <div class="p-row">
+        {%- for product in products limit: s.limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="empty-state">{{ 'collections.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection band",
+  "category": "Collection",
+  "available_in": { "templates": ["index", "page", "collection", "category"] },
+  "settings": [
+    {
+      "type": "select", "id": "colour", "label": "Band colour",
+      "options": [ { "value": "mustard", "label": "Mustard" }, { "value": "marsala", "label": "Marsala" }, { "value": "green", "label": "Green" }, { "value": "red", "label": "Red" } ],
+      "default": { "display_name": "Mustard", "value": "mustard" }
+    },
+    { "type": "text", "id": "heading", "label": "Heading (empty = collection name)", "default": "Say cheese" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Find your new favourite at the only cheese counter of its kind in Chennai." },
+    {
+      "type": "select", "id": "source", "label": "Show products from",
+      "options": [ { "value": "collection", "label": "A collection" }, { "value": "category", "label": "A category" } ],
+      "default": { "display_name": "A category", "value": "category" }
+    },
+    { "type": "collection", "id": "collection", "label": "Collection", "default": { "display_name": "All Products", "handle": "all-products" }, "visible_if": "{{ section.settings.source.value == 'collection' }}" },
+    { "type": "category", "id": "category", "label": "Category", "default": { "display_name": "None", "handle": "" }, "visible_if": "{{ section.settings.source.value == 'category' }}" },
+    { "type": "range", "id": "limit", "label": "Number of products", "min": 4, "max": 16, "step": 1, "default": 10 },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore dairy & cheese" },
+    { "type": "url", "id": "button_link", "label": "Button link (empty = the category page)", "default": { "display_name": "None", "handle": "" } }
+  ],
+  "blocks": [
+    {
+      "type": "chip",
+      "name": "Chip (sub-category link)",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Artisanal cheese" },
+        { "type": "url", "id": "link", "label": "Link", "default": { "display_name": "All products", "handle": "collections/all-products" } }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection band" }]
+}
+{% endschema %}

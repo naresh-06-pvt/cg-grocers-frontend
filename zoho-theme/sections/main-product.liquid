@@ -1,0 +1,91 @@
+{%- liquid
+  assign s = section.settings
+  assign brand = product.brand | default: product.vendor
+  assign has_specs = false
+  if store.preferences.product_specifications_enabled and product.specification_group.size > 0
+    assign has_specs = true
+  endif
+  assign cat = product.categories.first | default: product.category
+-%}
+<section class="sec-{{ section.id }}" data-product>
+  <div class="container">
+    {%- if s.show_breadcrumb -%}
+      <nav class="crumb" aria-label="Breadcrumb">
+        <span><a href="{{ routes.root_url | default: '/' }}">{{ 'general.home' | t }}</a></span>
+        <span><a href="{{ 'collections/all-products' | relative_url }}">{{ 'general.shop' | t }}</a></span>
+        {%- if cat.url != blank and cat.name != blank -%}<span><a href="{{ cat.url }}">{{ cat.name | escape }}</a></span>{%- endif -%}
+        <span><b>{{ product.title | escape }}</b></span>
+      </nav>
+    {%- endif -%}
+    <div class="product">
+      {% render 'product-gallery', product: product %}
+      <div class="product__info">
+        {%- if s.show_vendor and brand != blank -%}<p class="product__vendor">{{ brand | escape }}</p>{%- endif -%}
+        <h1 class="product__title">{{ product.title | escape }}</h1>
+        {% render 'product-form', product: product, form_id: 'ProductForm', show_buy_now: s.show_buy_now, show_whatsapp: s.show_whatsapp, whatsapp_label: s.whatsapp_label, show_tax_note: s.show_tax_note, show_wishlist: true %}
+        {%- if s.delivery_1 != blank or s.delivery_2 != blank or s.delivery_3 != blank -%}
+          <div class="delivery">
+            {%- if s.delivery_1 != blank -%}<div>{% render 'icon', name: 'truck' %}<span><b>{{ s.delivery_1_bold | escape }}</b> {{ s.delivery_1 | escape }}</span></div>{%- endif -%}
+            {%- if s.delivery_2 != blank -%}<div>{% render 'icon', name: 'pin' %}<span><b>{{ s.delivery_2_bold | escape }}</b> {{ s.delivery_2 | escape }}</span></div>{%- endif -%}
+            {%- if s.delivery_3 != blank -%}<div>{% render 'icon', name: 'chat' %}<span><b>{{ s.delivery_3_bold | escape }}</b> {{ s.delivery_3 | escape }}</span></div>{%- endif -%}
+          </div>
+        {%- endif -%}
+        <div class="accordion">
+          {%- if product.description != blank or product.short_description != blank -%}
+            <details{% if s.open_description %} open{% endif %}>
+              <summary>{{ 'products.description' | t }} {% render 'icon', name: 'chevron' %}</summary>
+              <div class="accordion__content rte">{{ product.description | default: product.short_description }}</div>
+            </details>
+          {%- endif -%}
+          {%- if has_specs -%}
+            <details>
+              <summary>{{ 'products.specifications' | t }} {% render 'icon', name: 'chevron' %}</summary>
+              <div class="accordion__content">
+                {%- for group in product.specification_group -%}
+                  {%- if group.name != blank -%}<h3 style="font-size:var(--fs-md);margin-bottom:8px">{{ group.name | escape }}</h3>{%- endif -%}
+                  <table class="data-table"><tbody>
+                    {%- for spec in group.specifications -%}
+                      <tr><th scope="row">{{ spec.name | escape }}</th><td>{{ spec.value | escape }}</td></tr>
+                    {%- endfor -%}
+                  </tbody></table>
+                {%- endfor -%}
+              </div>
+            </details>
+          {%- endif -%}
+          {%- if s.returns_text != blank -%}
+            <details>
+              <summary>{{ s.returns_title | escape }} {% render 'icon', name: 'chevron' %}</summary>
+              <div class="accordion__content">{{ s.returns_text | escape }}</div>
+            </details>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "category": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show brand", "default": true },
+    { "type": "checkbox", "id": "show_tax_note", "label": "Show tax note", "default": true },
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show 'Buy it now' button", "default": false },
+    { "type": "checkbox", "id": "show_whatsapp", "label": "Show 'Order on WhatsApp' button", "default": true },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button label", "default": "Order on WhatsApp", "visible_if": "{{ section.settings.show_whatsapp }}" },
+    { "type": "checkbox", "id": "open_description", "label": "Open the description by default", "default": true },
+    { "type": "header", "content": "Green info box" },
+    { "type": "text", "id": "delivery_1_bold", "label": "Line 1, bold", "default": "Delivery across Chennai." },
+    { "type": "text", "id": "delivery_1", "label": "Line 1", "default": "Free on orders above ₹999." },
+    { "type": "text", "id": "delivery_2_bold", "label": "Line 2, bold", "default": "Store pickup" },
+    { "type": "text", "id": "delivery_2", "label": "Line 2", "default": "at Poes Garden, 9 AM – 9 PM." },
+    { "type": "text", "id": "delivery_3_bold", "label": "Line 3, bold", "default": "Questions?" },
+    { "type": "text", "id": "delivery_3", "label": "Line 3", "default": "WhatsApp 98844 43064." },
+    { "type": "header", "content": "Extra accordion" },
+    { "type": "text", "id": "returns_title", "label": "Title", "default": "Delivery & returns" },
+    { "type": "textarea", "id": "returns_text", "label": "Text", "default": "Chilled and frozen items travel in insulated bags. Return or replacement for damaged or wrong items within 24 hours of delivery." }
+  ]
+}
+{% endschema %}

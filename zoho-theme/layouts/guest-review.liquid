@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ page_title | default: store.name }}</title>
+  {% render 'theme-settings' %}
+  <link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
+  {{ scripts }}
+  {{ content_for_header }}
+  <script type="module" src="{{ 'network-adapter.js' | asset_url }}" defer></script>
+</head>
+<body>
+  {{ content_for_body }}
+  <header class="header"><div class="container header-main" style="grid-template-columns:1fr;justify-items:center"><a class="logo" href="{{ routes.root_url | default: '/' }}"><img src="{{ 'cg-logo.svg' | asset_url }}" alt="{{ store.name | escape }}" width="220" height="80"></a></div></header>
+  <main id="MainContent" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {{ content_for_footer }}
+</body>
+</html>

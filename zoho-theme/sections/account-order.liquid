@@ -1,0 +1,37 @@
+{%- assign list = orders.salesorders | default: orders -%}
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    {%- if list.size > 0 -%}
+      <table class="data-table">
+        <thead>
+          <tr><th scope="col">{{ 'account.order' | t }}</th><th scope="col">{{ 'account.date' | t }}</th><th scope="col">{{ 'account.status' | t }}</th><th scope="col">{{ 'account.total' | t }}</th><th scope="col"><span class="visually-hidden">{{ 'account.view' | t }}</span></th></tr>
+        </thead>
+        <tbody>
+          {%- for order in list -%}
+            <tr>
+              <td data-label="{{ 'account.order' | t }}">{{ order.salesorder_number | escape }}</td>
+              <td data-label="{{ 'account.date' | t }}">{{ order.date_formatted | default: order.date }}</td>
+              <td data-label="{{ 'account.status' | t }}"><span class="status-pill">{{ order.order_status_formatted | default: order.order_status | default: order.status | escape }}</span></td>
+              <td data-label="{{ 'account.total' | t }}">{% render 'money', formatted: order.total_formatted, value: order.total, symbol: order.currency_symbol %}</td>
+              <td><a class="link" href="/account/orders/{{ order.salesorder_id }}">{{ 'account.view' | t }}</a></td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      {% render 'pagination', page_context: orders.page_context %}
+    {%- else -%}
+      <div class="empty-state">
+        <p>{{ 'account.no_orders' | t }}</p>
+        <a class="btn" href="{{ routes.root_url | default: '/' }}">{{ 'general.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Account orders",
+  "category": "Account",
+  "settings": []
+}
+{% endschema %}

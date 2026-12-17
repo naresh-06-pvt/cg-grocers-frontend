@@ -1,0 +1,80 @@
+{
+  "layout": "theme",
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_breadcrumb": true,
+        "show_vendor": true,
+        "show_tax_note": true,
+        "show_buy_now": false,
+        "show_whatsapp": true,
+        "whatsapp_label": "Order on WhatsApp",
+        "open_description": true,
+        "delivery_1_bold": "Delivery across Chennai.",
+        "delivery_1": "Free on orders above ₹999.",
+        "delivery_2_bold": "Store pickup",
+        "delivery_2": "at Poes Garden, 9 AM – 9 PM.",
+        "delivery_3_bold": "Questions?",
+        "delivery_3": "WhatsApp 98844 43064.",
+        "returns_title": "Delivery & returns",
+        "returns_text": "Chilled and frozen items travel in insulated bags. Return or replacement for damaged or wrong items within 24 hours of delivery."
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Frequently Asked Questions"
+      },
+      "blocks": {
+        "same_day": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer same-day delivery or pick-up?",
+            "answer": "<p>Yes, we do! Orders placed by 12 PM are delivered on the same day. Orders placed after 12 PM are delivered the next day. All orders are delivered between 2 PM to 5 PM. Pick Up orders are usually ready within 30 minutes – perfect for when you're in a hurry.</p>"
+          }
+        },
+        "minimum": {
+          "type": "question",
+          "settings": {
+            "question": "Is there a minimum order requirement?",
+            "answer": "<p>Nope! You can order as little or as much as you like – even if it’s just a single loaf of bread.</p>"
+          }
+        },
+        "free_delivery": {
+          "type": "question",
+          "settings": {
+            "question": "Is there a minimum order for free delivery?",
+            "answer": "<p>Yes, free delivery kicks in for orders over ₹2000. The minimum order requirement is shown at checkout.</p>"
+          }
+        },
+        "outside": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship outside Chennai?",
+            "answer": "<p>Currently, we deliver only within Chennai. But if you're outside the city and still want our products, let us know – we might be able to work something out!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "same_day",
+        "minimum",
+        "free_delivery",
+        "outside"
+      ]
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "limit": 10,
+        "text": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq",
+    "recommendations"
+  ]
+}

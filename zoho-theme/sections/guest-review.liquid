@@ -1,0 +1,20 @@
+<section class="sec-{{ section.id }}">
+  <div class="container narrow" style="padding:32px 20px 48px;text-align:center">
+    <h1 class="page-title">{{ section.settings.heading | escape }}</h1>
+    {%- if product.title != blank -%}
+      <p><strong>{{ product.title | escape }}</strong></p>
+    {%- endif -%}
+    <div class="rte">{{ section.settings.text }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Review",
+  "category": "Product",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Review your purchase" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Thank you for shopping with Chennai Grocers. Your feedback helps other shoppers.</p>" }
+  ]
+}
+{% endschema %}

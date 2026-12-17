@@ -1,0 +1,72 @@
+{%- comment -%}
+  Price, options, quantity and buttons for a product.
+  Params: product, show_buy_now (bool), show_whatsapp (bool), whatsapp_label, show_tax_note (bool), show_wishlist (bool), form_id
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.initial_variant | default: product.variants.first
+  assign on_sale = false
+  if variant.label_price > variant.price
+    assign on_sale = true
+  endif
+  assign available = true
+  if variant.available == false or product.available == false
+    assign available = false
+  endif
+  assign wa_text = settings.whatsapp_message | append: ' ' | append: product.title | url_encode
+  assign wa_href = 'https://api.whatsapp.com/send?phone=' | append: settings.whatsapp_number | append: '&text=' | append: wa_text
+-%}
+<div class="product__price-block">
+  <p class="product__price" style="margin:0">
+    <span class="price{% if on_sale %} price--sale{% endif %}" data-price>{{ variant.price_formatted | default: product.price_min_formatted }}</span>
+    <s class="price--compare" data-compare-price{% unless on_sale %} hidden{% endunless %}>{% if on_sale %}{{ variant.label_price_formatted }}{% endif %}</s>
+  </p>
+  {%- if show_tax_note -%}<p class="product__tax">{{ 'products.tax_note' | t }}</p>{%- endif -%}
+  <p class="stock {% if available %}stock--in{% else %}stock--out{% endif %}" data-stock style="margin:8px 0 0">
+    {%- if available -%}{{ 'products.in_stock' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+  </p>
+</div>
+
+{%- if product.variants.size > 1 -%}
+  {%- for option in product.options -%}
+    {%- assign option_index = forloop.index0 -%}
+    <fieldset class="variant-picker" data-option-index="{{ option_index }}">
+      <legend>{{ option.name | escape }}</legend>
+      <div class="variant-picker__options">
+        {%- for value in option.values -%}
+          {%- assign v = value.name | default: value.value | default: value -%}
+          {%- assign selected = option.selected_value.name | default: option.selected_value.value | default: option.selected_value -%}
+          <label class="variant-picker__option">
+            <input type="radio" name="{{ form_id }}-option-{{ option_index }}" value="{{ v | escape }}"{% if v == selected or selected == blank and forloop.first %} checked{% endif %}>
+            <span>{{ v | escape }}</span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endfor -%}
+{%- endif -%}
+
+<form class="product__form" id="{{ form_id }}" data-product-form data-product-id="{{ product.id }}" novalidate>
+  <input type="hidden" name="variant_id" value="{{ variant.id }}">
+  <div class="qty" data-qty>
+    <button type="button" data-qty-step="-1" aria-label="-">&minus;</button>
+    <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}">
+    <button type="button" data-qty-step="1" aria-label="+">+</button>
+  </div>
+  <button class="btn btn--add" type="submit" data-add-btn{% unless available %} disabled{% endunless %}>
+    {%- if available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+  </button>
+  {%- if show_wishlist -%}
+    <button class="wish-lg" type="button" data-wish data-variant-id="{{ variant.id }}" aria-label="{{ 'wishlist.save' | t }}">{% render 'icon', name: 'heart' %}</button>
+  {%- endif -%}
+  {%- if show_buy_now -%}
+    <button class="btn btn--outline btn--buy" type="button" data-buy-btn{% unless available %} disabled{% endunless %}>{{ 'products.buy_now' | t }}</button>
+  {%- endif -%}
+</form>
+
+{%- if show_whatsapp and settings.whatsapp_number != blank -%}
+  <a class="btn btn--whatsapp btn--block" href="{{ wa_href }}" target="_blank" rel="noopener">
+    {% if whatsapp_label != blank %}{{ whatsapp_label | escape }}{% else %}{{ 'products.order_whatsapp' | t }}{% endif %} {% render 'icon', name: 'whatsapp', class: 'icon icon--sm' %}
+  </a>
+{%- endif -%}
+
+<script type="application/json" data-product-json>{"id": {{ product.id | json }}, "variants": {{ product.variants | json }}}</script>

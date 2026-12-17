@@ -1,0 +1,23 @@
+{
+  "layout": "theme",
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "page_type": {
+          "display_name": "Search results",
+          "value": "search"
+        },
+        "show_description": false,
+        "show_subcategories": false,
+        "show_filters": true,
+        "infinite_scroll": true,
+        "subtitle": "Delivered across Chennai from our Poes Garden store.",
+        "search_text": "Search across every aisle of the store."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

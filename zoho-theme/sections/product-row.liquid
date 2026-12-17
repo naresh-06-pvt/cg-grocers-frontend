@@ -1,0 +1,52 @@
+{%- comment -%} A scrolling row of product cards from one collection or category (max 24, so the page never loops over a whole catalogue). {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  if s.source.value == 'category'
+    assign source = s.category
+  else
+    assign source = s.collection
+  endif
+  assign products = source.products
+  assign view_all = s.link.handle | default: source.url
+-%}
+<section class="container section-tight reveal sec-{{ section.id }}">
+  <div class="section-head">
+    <div>
+      <h2>{{ s.heading | default: source.title | default: source.name | escape }}</h2>
+      {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    {%- if s.link_label != blank and view_all != blank -%}<a class="link" href="{{ view_all | relative_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+  </div>
+  {%- if products.size > 0 -%}
+    <div class="p-row">
+      {%- for product in products limit: s.limit -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <p class="empty-state">{{ 'collections.empty' | t }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product row",
+  "category": "Collection",
+  "available_in": { "templates": ["index", "page", "product", "collection", "category", "cart"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (empty = collection name)", "default": "Trending this week" },
+    { "type": "text", "id": "text", "label": "Line under the heading", "default": "Best deals and most-added products right now." },
+    {
+      "type": "select", "id": "source", "label": "Show products from",
+      "options": [ { "value": "collection", "label": "A collection" }, { "value": "category", "label": "A category" } ],
+      "default": { "display_name": "A collection", "value": "collection" }
+    },
+    { "type": "collection", "id": "collection", "label": "Collection", "default": { "display_name": "All Products", "handle": "all-products" }, "visible_if": "{{ section.settings.source.value == 'collection' }}" },
+    { "type": "category", "id": "category", "label": "Category", "default": { "display_name": "None", "handle": "" }, "visible_if": "{{ section.settings.source.value == 'category' }}" },
+    { "type": "range", "id": "limit", "label": "Number of products", "min": 4, "max": 24, "step": 1, "default": 12 },
+    { "type": "text", "id": "link_label", "label": "Link text on the right (empty = hide)", "default": "See all" },
+    { "type": "url", "id": "link", "label": "Link (empty = the collection page)", "default": { "display_name": "None", "handle": "" } }
+  ],
+  "presets": [{ "name": "Product row" }]
+}
+{% endschema %}

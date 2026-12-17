@@ -1,0 +1,49 @@
+/* Chennai Grocers design tokens - from the brand guideline (Everyday Gourmet) */
+:root{
+  --c-green:#959759;      /* Asparagus Green  - fresh produce */
+  --c-mustard:#C7A046;    /* Mustard Yellow   - dairy & cheese */
+  --c-marsala:#986868;    /* Marsala          - juices & beverages */
+  --c-red:#BF2026;        /* Chilli Pepper Red - meat & cold cuts */
+  --c-ink:#231F20;        /* charcoal from the wordmark */
+  --c-ink-2:#4A4546;
+  --c-ink-3:#7A7476;
+  --c-cream:#FAF7F0;
+  --c-cream-2:#F2EDE2;
+  --c-white:#FFFFFF;
+  --c-line:#E6E0D3;
+  --c-green-soft:#EEF0E3;
+  --c-mustard-soft:#F7EFD9;
+  --c-marsala-soft:#F3E8E8;
+  --c-red-soft:#F9E3E4;
+  --c-success:#4F7A3A;
+  --c-red-dark:#A31A20;
+  --c-black:#000000;
+  --c-scrim:rgba(35,31,32,.45);
+
+  --f-display:"Outfit","Montserrat",system-ui,sans-serif;   /* Cherione substitute until the webfont licence is confirmed */
+  --f-body:"Montserrat",system-ui,sans-serif;
+
+  /* type scale: one size per role, used everywhere */
+  --fs-xs:.75rem;   /* 12  labels, meta        */
+  --fs-sm:.875rem;  /* 14  nav, buttons, cards */
+  --fs-md:1rem;     /* 16  body                */
+  --fs-lg:1.125rem; /* 18  lead text, prices   */
+  --fs-xl:1.375rem; /* 22  card/tile titles    */
+  --fs-2xl:clamp(1.625rem,1.2rem + 1.2vw,2rem);     /* 26-32 section titles */
+  --fs-3xl:clamp(2rem,1.5rem + 1.6vw,2.625rem);     /* 32-42 page titles    */
+  --fs-4xl:clamp(2.125rem,1.4rem + 2vw,3.25rem);     /* 36-56 hero           */
+  --lh-tight:1.1; --lh-body:1.55;
+  --track:-.015em;
+  /* spacing scale */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
+  --sp-section:clamp(40px,5vw,72px);
+
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-pill:999px;
+  --shadow-1:0 1px 2px rgba(35,31,32,.06),0 6px 18px rgba(35,31,32,.06);
+  --shadow-2:0 10px 30px rgba(35,31,32,.14);
+  --container:1360px;
+  --gutter:clamp(16px,3vw,40px);
+  --gap:20px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:.18s; --t-med:.32s;
+}

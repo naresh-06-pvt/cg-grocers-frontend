@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product | Chennai Grocers</title>
+<link rel="icon" href="img/logo/cg-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="product">
+{{header}}
+<main class="container">
+  <nav class="crumb" aria-label="Breadcrumb" data-crumb></nav>
+  <section class="pdp">
+    <div class="gallery">
+      <div class="thumbs" data-thumbs></div>
+      <div class="main-img" data-main-img></div>
+    </div>
+    <div class="buy">
+      <span class="brand" data-brand></span>
+      <h1 data-title></h1>
+      <div class="meta" data-meta></div>
+      <div class="price-box" data-price></div>
+      <div class="cta"><div class="cta-add"></div><button class="wish-lg" data-wish-lg aria-label="Save to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+      <div class="delivery">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg><span><b>Delivery across Chennai.</b> Free on orders above ₹999.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Store pickup</b> at Poes Garden, 9 AM – 9 PM.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg><span><b>Questions?</b> WhatsApp 98844 43064.</span></div>
+      </div>
+      <details class="acc" open><summary>About this product</summary><div class="body" data-desc></div></details>
+      <details class="acc"><summary>Details</summary><div class="body"><dl class="spec" data-spec></dl></div></details>
+      <details class="acc"><summary>Delivery &amp; returns</summary><div class="body">Chilled and frozen items travel in insulated bags. Return or replacement for damaged or wrong items within 24 hours of delivery.</div></details>
+    </div>
+  </section>
+
+  <section class="section-tight reveal">
+    <div class="section-head"><div><h2>Pairs well with</h2><p>More from the same aisle.</p></div></div>
+    <div class="p-row" data-pairs></div>
+  </section>
+  <section class="section-tight reveal">
+    <div class="section-head"><div><h2>More from this brand</h2></div></div>
+    <div class="p-row" data-more-brand></div>
+  </section>
+  <section class="section-tight reveal">
+    <div class="section-head"><div><h2>You may also like</h2></div></div>
+    <div class="p-row" data-also></div>
+  </section>
+</main>
+{{footer}}
+</body>
+</html>

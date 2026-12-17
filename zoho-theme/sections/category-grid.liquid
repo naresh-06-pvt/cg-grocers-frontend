@@ -1,0 +1,62 @@
+{%- comment -%} Grid of square category tiles (picture + name). {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="container section reveal sec-{{ section.id }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="section-head">
+    <div>
+      <h2>{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p>{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    {%- if s.link_label != blank -%}<a class="link" href="{{ s.link.handle | default: 'collections/all-products' | relative_url }}">{{ s.link_label | escape }}</a>{%- endif -%}
+  </div>
+  <div class="cat-grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign cat = b.category
+        assign href = b.link.handle | default: cat.url | default: '#' | relative_url
+        assign label = b.label | default: cat.name | default: cat.title
+        assign img_src = b.image.url | default: b.image.image.url
+        unless img_src contains '://' or img_src == blank
+          assign img_src = img_src | asset_url
+        endunless
+      -%}
+      <a class="cat-tile" href="{{ href }}" {{ block.zcommerce_attributes }}>
+        {%- if img_src != blank -%}
+          <img src="{{ img_src }}" alt="" width="300" height="300" loading="lazy">
+        {%- elsif cat.image.url != blank -%}
+          <img src="{% render 'img-src', media: cat.image, width: 300 %}" alt="" width="300" height="300" loading="lazy">
+        {%- endif -%}
+        <span>{{ label | escape }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category grid",
+  "category": "Collection",
+  "available_in": { "templates": ["index", "page", "collection", "category"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
+    { "type": "text", "id": "text", "label": "Line under the heading", "default": "Over 2,000 products across 36 aisles." },
+    { "type": "text", "id": "link_label", "label": "Link text on the right", "default": "Discover all" },
+    { "type": "url", "id": "link", "label": "Link", "default": { "display_name": "All products", "handle": "collections/all-products" } },
+    { "type": "text", "id": "anchor", "label": "Anchor id for menu links (e.g. categories)", "default": "categories" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Category tile",
+      "limit": 24,
+      "settings": [
+        { "type": "category", "id": "category", "label": "Category (fills link, name and picture)", "default": { "display_name": "None", "handle": "" } },
+        { "type": "text", "id": "label", "label": "Label (overrides the category name)", "default": "" },
+        { "type": "media_picker", "id": "image", "label": "Picture (overrides the category picture)", "default": { "url": "", "enable_customisation": false, "is_video": false } },
+        { "type": "url", "id": "link", "label": "Link (overrides the category link)", "default": { "display_name": "None", "handle": "" } }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Category grid" }]
+}
+{% endschema %}

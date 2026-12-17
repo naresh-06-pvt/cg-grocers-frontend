@@ -1,0 +1,34 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "logo": { "url": "cg-logo.svg", "enable_customisation": false, "is_video": false },
+        "about": "Purveyors of the freshest and finest produce with flavours sourced from across the globe. From everyday essentials to the most exotic ingredients, everything under one roof at Poes Garden.",
+        "instagram": "https://www.instagram.com/chennaigrocers",
+        "copyright": "Chennai Grocers. Everyday Gourmet.",
+        "meta_note": "GST and delivery calculated at checkout · UPI, cards and cash on delivery accepted"
+      },
+      "blocks": {
+        "shop": { "type": "menu_column", "settings": { "heading": "Shop", "menu": { "display_name": "Default menu", "handle": "" } } },
+        "help": {
+          "type": "links_column",
+          "settings": {
+            "heading": "Help",
+            "label_1": "Track my order", "link_1": { "display_name": "Orders", "handle": "account/orders" },
+            "label_2": "Delivery areas & charges", "link_2": { "display_name": "Shipping Policy", "handle": "page/shipping-policy" },
+            "label_3": "Returns & refunds", "link_3": { "display_name": "Return Policy", "handle": "page/return-policy" },
+            "label_4": "FAQs", "link_4": { "display_name": "FAQ", "handle": "page/faq" },
+            "label_5": "Privacy policy", "link_5": { "display_name": "Privacy Policy", "handle": "page/privacy-policy" },
+            "label_6": "Terms of use", "link_6": { "display_name": "Terms & Conditions", "handle": "page/terms-conditions" }
+          }
+        },
+        "visit": { "type": "visit_column", "settings": { "heading": "Visit us", "extra_label": "Bite Café by Chennai Grocers", "extra_link": { "display_name": "None", "handle": "" } } }
+      },
+      "block_order": ["shop", "help", "visit"]
+    }
+  },
+  "order": ["footer"]
+}

@@ -1,0 +1,33 @@
+{%- assign list = collections.collections | default: collections -%}
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    <h1 class="page-title">{{ section.settings.heading | escape }}</h1>
+    {%- if list.size > 0 -%}
+      <ul class="tiles" role="list" style="--cols:4">
+        {%- for item in list -%}
+          {%- assign item_url = item.url | default: item.handle -%}
+          {%- unless item_url contains '/' -%}{%- assign item_url = '/collections/' | append: item_url -%}{%- endunless -%}
+          {%- assign cover = item.image | default: item.products.first.cover_media -%}
+          <li>
+            <a class="tile" href="{{ item_url }}">
+              {%- if cover.url != blank -%}<img src="{% render 'img-src', media: cover, width: 600 %}" alt="" width="600" height="450" loading="lazy">{%- endif -%}
+              <span class="tile__label">{{ item.title | default: item.name | escape }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="empty-state"><a class="btn" href="/collections/all-products">{{ 'general.view_all' | t }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "category": "Collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by collection" }
+  ]
+}
+{% endschema %}

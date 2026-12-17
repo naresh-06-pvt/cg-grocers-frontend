@@ -1,0 +1,29 @@
+{%- liquid
+  assign info = profile.user_info
+  assign addr = profile.address_info
+-%}
+<section class="sec-{{ section.id }}">
+  <div class="container narrow page-body">
+    <div class="card-box">
+      <h2 style="font-size:1.2rem">{{ 'account.profile' | t }}</h2>
+      <table class="data-table">
+        <tbody>
+          <tr><th scope="row">{{ 'account.name' | t }}</th><td>{{ info.first_name | escape }} {{ info.last_name | escape }}</td></tr>
+          {%- if info.email != blank -%}<tr><th scope="row">{{ 'account.email' | t }}</th><td>{{ info.email | escape }}</td></tr>{%- endif -%}
+          {%- if info.mobile_number != blank -%}<tr><th scope="row">{{ 'account.phone' | t }}</th><td>{{ info.mobile_number | escape }}</td></tr>{%- endif -%}
+          {%- if addr.address != blank -%}
+            <tr><th scope="row">{{ 'account.addresses' | t }}</th><td>{{ addr.address | escape }}{% if addr.city != blank %}, {{ addr.city | escape }}{% endif %}{% if addr.state != blank %}, {{ addr.state | escape }}{% endif %} {{ addr.postal_code | escape }}</td></tr>
+          {%- endif -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Account profile",
+  "category": "Account",
+  "settings": []
+}
+{% endschema %}

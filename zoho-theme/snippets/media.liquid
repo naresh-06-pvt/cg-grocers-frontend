@@ -1,0 +1,36 @@
+{%- comment -%}
+  Renders a media_picker value (image or video). Accepts both shapes the
+  platform uses: { url, is_video, alt_text, filters } and { image: {...} } /
+  { video: {...} }. Handles theme-asset filenames (defaults) and CDN URLs
+  (admin uploads), and applies the editor's image adjustments when
+  "customisation" is enabled.
+  Params: media (required), alt, loading ('lazy' | 'eager'), width, height
+{%- endcomment -%}
+{%- liquid
+  assign m = media
+  assign is_video = media.is_video
+  if media.video.url != blank
+    assign m = media.video
+    assign is_video = true
+  elsif media.image.url != blank
+    assign m = media.image
+  endif
+  assign src = m.url
+  unless src contains '://' or src == blank
+    assign src = src | asset_url
+  endunless
+  assign f = m.filters | default: media.filters
+  assign opacity = f.opacity | default: 100
+  if opacity > 1
+    assign opacity = opacity | divided_by: 100.0
+  endif
+  assign alt_text = m.alt_text | default: m.alt | default: alt
+-%}
+{%- if src != blank -%}
+  {%- if is_video -%}
+    <video src="{{ src }}" autoplay muted loop playsinline preload="metadata"></video>
+  {%- else -%}
+    <img src="{{ src }}" alt="{{ alt_text | escape }}" loading="{{ loading | default: 'lazy' }}"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %}
+      {%- if m.enable_customisation and f %} style="transform: rotate({{ f.rotate | default: 0 }}deg) scale({{ f.scale_x | default: 1 }}, {{ f.scale_y | default: 1 }}) translate({{ f.position_x | default: 0 }}%, {{ f.position_y | default: 0 }}%); transform-origin: center center; filter: {{ f.filter | default: 'none' }}; opacity: {{ opacity }};"{% endif %}>
+  {%- endif -%}
+{%- endif -%}

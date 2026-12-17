@@ -1,0 +1,19 @@
+{%- assign order = orders.salesorder | default: orders -%}
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    <p><a class="link" href="/account/orders">{{ 'account.back_to_orders' | t }}</a></p>
+    {%- if order.salesorder_number != blank -%}
+      {% render 'order-summary', order: order %}
+    {%- else -%}
+      <p class="empty-state">{{ 'account.no_orders' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order details",
+  "category": "Account",
+  "settings": []
+}
+{% endschema %}

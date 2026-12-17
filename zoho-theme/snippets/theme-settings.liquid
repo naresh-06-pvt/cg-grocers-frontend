@@ -1,0 +1,34 @@
+{%- comment -%}
+  Turns theme settings (settings/theme.json) into the CSS custom properties that
+  style.css reads. Brand tokens mirror site/css/tokens.css of the static build.
+{%- endcomment -%}
+{%- liquid
+  assign heading_font = settings.heading_font.value | default: settings.heading_font | default: 'Outfit'
+  assign body_font = settings.body_font.value | default: settings.body_font | default: 'Montserrat'
+  assign font_families = heading_font | append: ':wght@600;700'
+  if body_font != heading_font
+    assign font_families = font_families | append: '&family=' | append: body_font | append: ':wght@400;500;600;700'
+  else
+    assign font_families = heading_font | append: ':wght@400;500;600;700'
+  endif
+  assign font_families = font_families | replace: ' ', '+'
+-%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ font_families }}&display=swap">
+<style>
+  :root {
+    --c-green: {{ settings.color_green | default: '#959759' }};
+    --c-mustard: {{ settings.color_mustard | default: '#C7A046' }};
+    --c-marsala: {{ settings.color_marsala | default: '#986868' }};
+    --c-red: {{ settings.color_red | default: '#BF2026' }};
+    --c-ink: {{ settings.color_ink | default: '#231F20' }};
+    --c-cream: {{ settings.color_cream | default: '#FAF7F0' }};
+    --c-line: {{ settings.color_line | default: '#E6E0D3' }};
+    --f-display: '{{ heading_font }}', 'Montserrat', system-ui, sans-serif;
+    --f-body: '{{ body_font }}', system-ui, sans-serif;
+    --container: {{ settings.page_width | default: 1360 }}px;
+    --r-md: {{ settings.card_radius | default: 14 }}px;
+    --r-lg: {{ settings.panel_radius | default: 22 }}px;
+  }
+</style>

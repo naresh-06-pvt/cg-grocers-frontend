@@ -1,0 +1,46 @@
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    <h1 class="page-title">{{ current_category | default: current_tag | default: section.settings.heading | escape }}</h1>
+    {%- if available_categories.size > 0 -%}
+      <nav class="account-nav" style="justify-content:center;margin-bottom:24px" aria-label="Blog categories">
+        {%- for cat in available_categories -%}
+          <a href="{{ cat.url | default: cat.handle | relative_url }}">{{ cat.name | default: cat.title | escape }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+    {%- if blogs.size > 0 -%}
+      <ul class="product-grid" role="list" style="--cols-desktop:3;--cols-tablet:2;--cols-mobile:1">
+        {%- for post in blogs -%}
+          {%- assign post_url = post.url | default: post.handle | prepend: '/blog/' -%}
+          {%- if post.url != blank -%}{%- assign post_url = post.url -%}{%- endif -%}
+          <li>
+            <article class="card-box" style="padding:0;overflow:hidden;height:100%">
+              {%- if post.image.url != blank -%}
+                <a href="{{ post_url }}"><img src="{% render 'img-src', media: post.image, width: 640 %}" alt="{{ post.image.alt | default: post.title | escape }}" width="640" height="400" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover"></a>
+              {%- endif -%}
+              <div style="padding:18px">
+                <p class="product__tax" style="margin:0 0 6px">{{ post.created_time }}</p>
+                <h2 style="font-size:1.15rem"><a href="{{ post_url }}" style="text-decoration:none">{{ post.title | escape }}</a></h2>
+                <p>{{ post.content | strip_html | truncatewords: 28 }}</p>
+                <a class="link" href="{{ post_url }}">{{ 'blog.read_more' | t }}</a>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', page_context: page_context %}
+    {%- else -%}
+      <p class="empty-state">{{ 'blog.no_posts' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "category": "Blog",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Blog" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+{%- comment -%}
+  Product card (home rows, listing grid, search, cart "saved for later").
+  Params: product (required), lazy (default true)
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.initial_variant | default: product.variants.first
+  assign brand = product.brand | default: product.vendor
+  assign on_sale = false
+  assign label_price = variant.label_price | default: 0
+  if label_price > variant.price
+    assign on_sale = true
+    assign saving = label_price | minus: variant.price | times: 100 | divided_by: label_price | round
+  endif
+  assign has_options = false
+  if product.variants.size > 1
+    assign has_options = true
+  endif
+  assign img = product.cover_media | default: variant.cover_media
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+-%}
+<article class="card" data-product-id="{{ product.id }}">
+  <div class="media">
+    <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if img.url != blank -%}
+        <img src="{% render 'img-src', media: img, width: 400 %}" alt="" width="400" height="400" loading="{{ loading }}">
+      {%- else -%}
+        <span class="no-image">{% render 'icon', name: 'image' %}</span>
+      {%- endif -%}
+    </a>
+    <div class="tags">
+      {%- if product.available == false -%}
+        <span class="tag-pill">{{ 'products.sold_out' | t }}</span>
+      {%- elsif on_sale and saving > 0 -%}
+        <span class="tag-pill off">{{ 'products.percent_off' | t: percent: saving }}</span>
+      {%- endif -%}
+    </div>
+    <button class="wish" type="button" data-wish data-variant-id="{{ variant.id }}" aria-label="{{ 'wishlist.save' | t }}: {{ product.title | escape }}">{% render 'icon', name: 'heart' %}</button>
+  </div>
+  <div class="body">
+    <span class="brand">{% if brand != blank %}{{ brand | escape }}{% else %}{{ store.name | escape }}{% endif %}</span>
+    <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {%- if has_options and variant.title != blank and variant.title != product.title -%}<span class="size">{{ variant.title | escape }}</span>{%- endif -%}
+    <div class="price">
+      <b>{{ variant.price_formatted | default: product.price_min_formatted }}</b>
+      {%- if on_sale -%}<s>{{ variant.label_price_formatted }}</s><em>{{ 'products.save' | t }} {{ saving }}%</em>{%- endif -%}
+    </div>
+    <div class="add">
+      {%- if product.available == false -%}
+        <button class="btn btn-outline btn-sm" type="button" disabled>{{ 'products.sold_out' | t }}</button>
+      {%- elsif has_options -%}
+        <a class="btn btn-outline btn-sm" href="{{ product.url }}">{{ 'products.choose_options' | t }}</a>
+      {%- else -%}
+        <button class="btn btn-outline btn-sm" type="button" data-add-to-cart data-variant-id="{{ variant.id }}" data-product-id="{{ product.id }}" aria-label="{{ 'products.add_to_cart' | t }}: {{ product.title | escape }}">{{ 'products.add_short' | t }}</button>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

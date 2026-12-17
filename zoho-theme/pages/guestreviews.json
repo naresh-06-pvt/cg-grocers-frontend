@@ -1,0 +1,15 @@
+{
+  "layout": "guest-review",
+  "sections": {
+    "main": {
+      "type": "guest-review",
+      "settings": {
+        "heading": "Review your purchase",
+        "text": "<p>Thank you for shopping with Chennai Grocers. Your feedback helps other shoppers.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

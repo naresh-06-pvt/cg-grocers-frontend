@@ -1,0 +1,120 @@
+{%- comment -%} Footer: about column (logo, text, social), up to three link columns, then the meta line. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign logo_src = s.logo.url | default: s.logo.image.url
+  if logo_src == blank
+    assign logo_src = store.logo.url
+  endif
+  unless logo_src contains '://' or logo_src == blank
+    assign logo_src = logo_src | asset_url
+  endunless
+  assign wa_href = 'https://wa.me/' | append: settings.whatsapp_number
+-%}
+<footer class="footer sec-{{ section.id }}">
+  <div class="container footer-grid">
+    <div class="about">
+      {%- if logo_src != blank -%}<img src="{{ logo_src }}" alt="{{ store.name | escape }}" loading="lazy">{%- endif -%}
+      {%- if s.about != blank -%}<p>{{ s.about | escape }}</p>{%- endif -%}
+      <div class="social">
+        {%- if s.instagram != blank -%}<a href="{{ s.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>{%- endif -%}
+        {%- if settings.whatsapp_number != blank -%}<a href="{{ wa_href }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp', class: 'icon icon--sm' %}</a>{%- endif -%}
+        {%- if store.email != blank -%}<a href="mailto:{{ store.email }}" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>{%- endif -%}
+        {%- for profile in store.social_profiles -%}
+          {%- unless profile.link contains 'instagram' -%}<a href="{{ profile.link }}" target="_blank" rel="noopener" aria-label="{{ profile.name | escape }}"><span style="font-size:11px;font-weight:700">{{ profile.name | slice: 0, 2 | upcase }}</span></a>{%- endunless -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- for block in section.blocks -%}
+      <div {{ block.zcommerce_attributes }}>
+        {%- if block.settings.heading != blank -%}<h4>{{ block.settings.heading | escape }}</h4>{%- endif -%}
+        <ul>
+          {%- case block.type -%}
+            {%- when 'menu_column' -%}
+              {%- assign column_items = block.settings.menu.menu_items | default: menu.menu_items -%}
+              {%- for item in column_items limit: 8 -%}
+                <li><a href="{{ item.url }}">{{ item.name | escape }}</a></li>
+              {%- endfor -%}
+            {%- when 'links_column' -%}
+              {%- for i in (1..6) -%}
+                {%- assign label_key = 'label_' | append: i -%}
+                {%- assign link_key = 'link_' | append: i -%}
+                {%- assign label = block.settings[label_key] -%}
+                {%- assign link = block.settings[link_key].handle -%}
+                {%- if label != blank -%}
+                  <li><a href="{{ link | default: '#' | relative_url }}">{{ label | escape }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- when 'visit_column' -%}
+              {%- if settings.store_address != blank -%}
+                <li><a href="{{ settings.map_link.handle | default: '#' | relative_url }}">{{ settings.store_address | newline_to_br }}</a></li>
+              {%- endif -%}
+              {%- if settings.phone_display != blank -%}<li><a href="tel:+{{ settings.whatsapp_number }}">{{ settings.phone_display | escape }}</a></li>{%- endif -%}
+              {%- if store.email != blank -%}<li><a href="mailto:{{ store.email }}">{{ store.email | escape }}</a></li>{%- endif -%}
+              {%- if settings.store_hours != blank -%}<li><a href="{{ settings.map_link.handle | default: '#' | relative_url }}">{{ 'header.open' | t }} {{ settings.store_hours | escape }}</a></li>{%- endif -%}
+              {%- if block.settings.extra_label != blank -%}<li><a href="{{ block.settings.extra_link.handle | default: '#' | relative_url }}">{{ block.settings.extra_label | escape }}</a></li>{%- endif -%}
+          {%- endcase -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="container meta">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ s.copyright | default: store.name | escape }}</span>
+    {%- if s.meta_note != blank -%}<span>{{ s.meta_note | escape }}</span>{%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "category": "Footer",
+  "available_in": { "templates": ["footer-group"] },
+  "settings": [
+    { "type": "media_picker", "id": "logo", "label": "Logo (empty = store logo)", "default": { "url": "cg-logo.svg", "enable_customisation": false, "is_video": false } },
+    { "type": "textarea", "id": "about", "label": "About text", "default": "Purveyors of the freshest and finest produce with flavours sourced from across the globe. From everyday essentials to the most exotic ingredients, everything under one roof at Poes Garden." },
+    { "type": "text", "id": "instagram", "label": "Instagram link", "default": "https://www.instagram.com/chennaigrocers" },
+    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Chennai Grocers. Everyday Gourmet." },
+    { "type": "text", "id": "meta_note", "label": "Note on the right of the copyright line", "default": "GST and delivery calculated at checkout · UPI, cards and cash on delivery accepted" }
+  ],
+  "blocks": [
+    {
+      "type": "menu_column",
+      "name": "Menu column",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "menu", "id": "menu", "label": "Menu (empty = default menu)", "default": { "display_name": "Default menu", "handle": "" } }
+      ]
+    },
+    {
+      "type": "links_column",
+      "name": "Links column",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Help" },
+        { "type": "text", "id": "label_1", "label": "Link 1 text", "default": "" },
+        { "type": "url", "id": "link_1", "label": "Link 1", "default": { "display_name": "None", "handle": "" } },
+        { "type": "text", "id": "label_2", "label": "Link 2 text", "default": "" },
+        { "type": "url", "id": "link_2", "label": "Link 2", "default": { "display_name": "None", "handle": "" } },
+        { "type": "text", "id": "label_3", "label": "Link 3 text", "default": "" },
+        { "type": "url", "id": "link_3", "label": "Link 3", "default": { "display_name": "None", "handle": "" } },
+        { "type": "text", "id": "label_4", "label": "Link 4 text", "default": "" },
+        { "type": "url", "id": "link_4", "label": "Link 4", "default": { "display_name": "None", "handle": "" } },
+        { "type": "text", "id": "label_5", "label": "Link 5 text", "default": "" },
+        { "type": "url", "id": "link_5", "label": "Link 5", "default": { "display_name": "None", "handle": "" } },
+        { "type": "text", "id": "label_6", "label": "Link 6 text", "default": "" },
+        { "type": "url", "id": "link_6", "label": "Link 6", "default": { "display_name": "None", "handle": "" } }
+      ]
+    },
+    {
+      "type": "visit_column",
+      "name": "Visit us (address, phone, hours from theme settings)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Visit us" },
+        { "type": "text", "id": "extra_label", "label": "Extra link text", "default": "Bite Café by Chennai Grocers" },
+        { "type": "url", "id": "extra_link", "label": "Extra link", "default": { "display_name": "None", "handle": "" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

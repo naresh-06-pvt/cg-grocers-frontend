@@ -1,0 +1,14 @@
+{
+  "layout": "theme",
+  "sections": {
+    "main": {
+      "type": "order-status",
+      "settings": {
+        "heading": "Order details"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

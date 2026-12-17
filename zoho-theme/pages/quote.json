@@ -1,0 +1,20 @@
+{
+  "layout": "theme",
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "mode": {
+          "display_name": "Quote cart",
+          "value": "quote"
+        },
+        "heading": "Your quote",
+        "note": "We will get back to you with the best price.",
+        "checkout_label": "Request quote"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "layout": "theme",
+  "sections": {
+    "account_nav": {
+      "type": "account-tab-navigation",
+      "settings": {}
+    },
+    "wishlist": {
+      "type": "account-wishlist",
+      "settings": {}
+    }
+  },
+  "order": [
+    "account_nav",
+    "wishlist"
+  ]
+}

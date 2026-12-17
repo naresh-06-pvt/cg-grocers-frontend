@@ -1,0 +1,14 @@
+{
+  "layout": "theme",
+  "sections": {
+    "main": {
+      "type": "main-blogs",
+      "settings": {
+        "heading": "Blog"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

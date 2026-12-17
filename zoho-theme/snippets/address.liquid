@@ -1,0 +1,11 @@
+{%- comment -%} Formats an address object from the orders / contacts APIs. Params: address {%- endcomment -%}
+{%- if address != blank -%}
+<address style="font-style:normal;line-height:1.6">
+  {%- if address.attention != blank -%}{{ address.attention | escape }}<br>{%- endif -%}
+  {%- if address.address != blank -%}{{ address.address | escape }}<br>{%- endif -%}
+  {%- if address.street2 != blank -%}{{ address.street2 | escape }}<br>{%- endif -%}
+  {{ address.city | escape }}{% if address.state != blank %}, {{ address.state | escape }}{% endif %} {{ address.zip | default: address.postal_code | escape }}<br>
+  {{ address.country | escape }}
+  {%- if address.phone != blank -%}<br>{{ address.phone | escape }}{%- endif -%}
+</address>
+{%- endif -%}

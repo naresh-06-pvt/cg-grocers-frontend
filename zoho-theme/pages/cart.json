@@ -1,0 +1,20 @@
+{
+  "layout": "theme",
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "mode": {
+          "display_name": "Shopping cart",
+          "value": "cart"
+        },
+        "heading": "Your cart",
+        "note": "Taxes and shipping calculated at checkout. Free delivery on orders above Rs.2000.",
+        "checkout_label": "Check out"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

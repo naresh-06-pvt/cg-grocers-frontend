@@ -1,0 +1,84 @@
+{%- comment -%}
+  Home hero: a muted looping video (or a picture) inside a rounded frame with
+  the welcome copy, plus the optional one-time intro (logo + store name on a
+  cream screen, then the frame opens). The video is uploaded through the media
+  picker in the editor (theme assets cannot hold .mp4 files); until then the
+  poster picture shows.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign media = s.media
+  assign media_src = media.url | default: media.video.url | default: media.image.url
+  assign is_video = media.is_video
+  if media.video.url != blank
+    assign is_video = true
+  endif
+  unless media_src contains '://' or media_src == blank
+    assign media_src = media_src | asset_url
+  endunless
+  assign poster_src = s.poster.url | default: s.poster.image.url
+  unless poster_src contains '://' or poster_src == blank
+    assign poster_src = poster_src | asset_url
+  endunless
+  assign logo_src = s.intro_logo.url | default: s.intro_logo.image.url
+  if logo_src == blank
+    assign logo_src = store.logo.url
+  endif
+  unless logo_src contains '://' or logo_src == blank
+    assign logo_src = logo_src | asset_url
+  endunless
+-%}
+{%- if s.show_intro -%}
+<div class="site-intro" data-intro aria-hidden="true"><div class="intro-brand">{% if logo_src != blank %}<img src="{{ logo_src }}" alt="">{% endif %}<span class="intro-word">{{ s.intro_text | default: store.name | escape }}</span></div></div>
+{%- endif -%}
+<section class="container vhero sec-{{ section.id }}" aria-label="{{ s.label | escape }}">
+  <div class="vhero-frame">
+    {%- if is_video and media_src != blank -%}
+      <video class="vhero-video" autoplay muted loop playsinline preload="metadata"{% if poster_src != blank %} poster="{{ poster_src }}"{% endif %} aria-hidden="true">
+        <source src="{{ media_src }}" type="video/mp4">
+      </video>
+    {%- elsif media_src != blank -%}
+      <img class="vhero-video" src="{{ media_src }}" alt="" loading="eager">
+    {%- elsif poster_src != blank -%}
+      <img class="vhero-video" src="{{ poster_src }}" alt="" loading="eager">
+    {%- endif -%}
+    <div class="vhero-copy">
+      {%- if s.tag != blank -%}<span class="tag">{{ s.tag | escape }}</span>{%- endif -%}
+      <h1>{{ s.heading | escape }}</h1>
+      {%- if s.text != blank -%}<p class="lead">{{ s.text | escape }}</p>{%- endif -%}
+      <div class="row">
+        {%- if s.button_1 != blank -%}<a class="btn btn-primary btn-lg" href="{{ s.link_1.handle | default: 'collections/all-products' | relative_url }}">{{ s.button_1 | escape }}</a>{%- endif -%}
+        {%- if s.button_2 != blank -%}<a class="btn btn-light btn-lg" href="{{ s.link_2.handle | default: 'collections/all-products' | relative_url }}">{{ s.button_2 | escape }}</a>{%- endif -%}
+      </div>
+    </div>
+    {%- if is_video and media_src != blank -%}
+      <button class="vhero-toggle" type="button" aria-label="{{ 'hero.pause' | t }}" data-video-toggle><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video hero",
+  "category": "Banner",
+  "available_in": { "templates": ["index", "page", "collection", "category"] },
+  "limit": 1,
+  "settings": [
+    { "type": "media_picker", "id": "media", "label": "Video (upload an MP4 here) or picture", "default": { "url": "hero-poster.jpg", "enable_customisation": false, "is_video": false } },
+    { "type": "media_picker", "id": "poster", "label": "Poster picture (shows until the video plays)", "default": { "url": "hero-poster.jpg", "enable_customisation": false, "is_video": false } },
+    { "type": "text", "id": "label", "label": "Accessible name", "default": "Welcome" },
+    { "type": "text", "id": "tag", "label": "Small line above the heading", "default": "Everyday Gourmet" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Chennai's gourmet food destination" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Imported cheese, fresh produce, meats and pantry staples from across the globe, delivered to your door." },
+    { "type": "text", "id": "button_1", "label": "Red button label", "default": "Shop all products" },
+    { "type": "url", "id": "link_1", "label": "Red button link", "default": { "display_name": "All products", "handle": "collections/all-products" } },
+    { "type": "text", "id": "button_2", "label": "White button label", "default": "The cheese counter" },
+    { "type": "url", "id": "link_2", "label": "White button link", "default": { "display_name": "All products", "handle": "collections/all-products" } },
+    { "type": "header", "content": "Welcome intro (plays once per visit, skipped for reduced-motion settings)" },
+    { "type": "checkbox", "id": "show_intro", "label": "Show the intro", "default": true },
+    { "type": "media_picker", "id": "intro_logo", "label": "Intro logo (empty = store logo)", "default": { "url": "cg-logo.svg", "enable_customisation": false, "is_video": false } },
+    { "type": "text", "id": "intro_text", "label": "Intro text", "default": "CHENNAI GROCERS" }
+  ],
+  "presets": [{ "name": "Video hero" }]
+}
+{% endschema %}

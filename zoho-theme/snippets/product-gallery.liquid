@@ -1,0 +1,26 @@
+{%- comment -%} Product image gallery with thumbnails. Params: product {%- endcomment -%}
+{%- liquid
+  assign media_list = product.media | default: product.images
+  assign first = media_list.first | default: product.cover_media
+-%}
+<div class="product__gallery" data-gallery>
+  <div class="product__main-media" style="position:relative">
+    {%- if first.url != blank -%}
+      <img data-main-media src="{% render 'img-src', media: first, width: 1000 %}" alt="{{ first.alt | default: product.title | escape }}" width="1000" height="1000" loading="eager">
+    {%- else -%}
+      <span class="no-image">{% render 'icon', name: 'image' %}</span>
+    {%- endif -%}
+    {%- if media_list.size > 1 -%}
+      <span class="product__counter" data-media-counter>1 / {{ media_list.size }}</span>
+    {%- endif -%}
+  </div>
+  {%- if media_list.size > 1 -%}
+    <div class="product__thumbs">
+      {%- for m in media_list -%}
+        <button class="product__thumb" type="button" data-thumb data-src="{% render 'img-src', media: m, width: 1000 %}" data-alt="{{ m.alt | default: product.title | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'products.image_of' | t: index: forloop.index, count: media_list.size }}">
+          <img src="{% render 'img-src', media: m, width: 150 %}" alt="" width="72" height="72" loading="lazy">
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

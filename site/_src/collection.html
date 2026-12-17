@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop all | Chennai Grocers</title>
+<link rel="icon" href="img/logo/cg-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="collection">
+{{header}}
+<main class="container">
+  <nav class="crumb" aria-label="Breadcrumb" data-crumb></nav>
+  <div class="coll-head"><div><h1 data-coll-title>Shop all</h1><p data-coll-sub>Delivered across Chennai from our Poes Garden store.</p></div><button class="btn btn-outline btn-sm filter-toggle" type="button" data-filter-toggle>Filters</button></div>
+  <div class="cat-row" data-sub-row aria-label="Sub-categories"></div>
+  <div class="coll-layout">
+    <aside class="filters" aria-label="Filters" data-filters></aside>
+    <div>
+      <div class="toolbar"><span class="count" data-count></span><label><span class="sr">Sort by</span><select data-sort><option value="featured">Featured</option><option value="discount">Biggest discount</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A–Z</option></select></label></div>
+      <div class="active-chips" data-active></div>
+      <div class="p-grid" data-grid></div>
+      <div class="pager" data-pager></div>
+    </div>
+  </div>
+</main>
+{{footer}}
+</body>
+</html>

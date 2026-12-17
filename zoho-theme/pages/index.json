@@ -1,0 +1,1470 @@
+{
+  "layout": "theme",
+  "sections": {
+    "hero": {
+      "type": "video-hero",
+      "settings": {
+        "media": {
+          "url": "hero-poster.jpg",
+          "enable_customisation": false,
+          "is_video": false
+        },
+        "poster": {
+          "url": "hero-poster.jpg",
+          "enable_customisation": false,
+          "is_video": false
+        },
+        "label": "Welcome",
+        "tag": "Everyday Gourmet",
+        "heading": "Chennai's gourmet food destination",
+        "text": "Imported cheese, fresh produce, meats and pantry staples from across the globe, delivered to your door.",
+        "button_1": "Shop all products",
+        "link_1": {
+          "display_name": "All products",
+          "handle": "collections/all-products"
+        },
+        "button_2": "The cheese counter",
+        "link_2": {
+          "display_name": "All products",
+          "handle": "collections/all-products"
+        },
+        "show_intro": true,
+        "intro_logo": {
+          "url": "cg-logo.svg",
+          "enable_customisation": false,
+          "is_video": false
+        },
+        "intro_text": "CHENNAI GROCERS"
+      }
+    },
+    "categories_row": {
+      "type": "category-row",
+      "settings": {
+        "label": "Shop by category",
+        "heading": ""
+      },
+      "blocks": {
+        "c1": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Fruits & Veggies",
+            "image": {
+              "url": "cat-fresh-fruits-and-veggies.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c2": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Artisanal Cheese",
+            "image": {
+              "url": "cat-artisanal-cheese.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c3": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Dairy & Eggs",
+            "image": {
+              "url": "cat-dairy-and-eggs.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c4": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Meat & Seafood",
+            "image": {
+              "url": "cat-meat-and-seafood.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c5": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Bakery & Breads",
+            "image": {
+              "url": "cat-bakery-and-breads.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c6": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Chocolates",
+            "image": {
+              "url": "cat-chocolates-and-candy.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c7": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Chips & Snacks",
+            "image": {
+              "url": "cat-chips-and-snacks.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c8": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Tea & Coffee",
+            "image": {
+              "url": "cat-tea-coffee-and-kombucha.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c9": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Cold Drinks",
+            "image": {
+              "url": "cat-cold-drinks-and-juices.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c10": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Ice Cream",
+            "image": {
+              "url": "cat-ice-cream-and-desserts.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c11": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Sauces & Dips",
+            "image": {
+              "url": "cat-sauces-and-dips.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c12": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Pasta & Noodles",
+            "image": {
+              "url": "cat-pasta-and-noodles.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c13": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Breakfast",
+            "image": {
+              "url": "cat-breakfast-and-spreads.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c14": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Spices",
+            "image": {
+              "url": "cat-spices-and-seasonings.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c15": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Oils & Ghee",
+            "image": {
+              "url": "cat-oils-and-ghee.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c16": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Health",
+            "image": {
+              "url": "cat-health-and-wellness.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c17": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Personal Care",
+            "image": {
+              "url": "cat-personal-care.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c18": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Italian",
+            "image": {
+              "url": "cat-italian.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c19": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Korean",
+            "image": {
+              "url": "cat-korean.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "c20": {
+          "type": "item",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Japanese",
+            "image": {
+              "url": "cat-japanese.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c20"
+      ]
+    },
+    "trending": {
+      "type": "product-row",
+      "settings": {
+        "heading": "Trending this week",
+        "text": "Best deals and most-added products right now.",
+        "source": {
+          "display_name": "A collection",
+          "value": "collection"
+        },
+        "collection": {
+          "display_name": "All Products",
+          "handle": "all-products"
+        },
+        "category": {
+          "display_name": "None",
+          "handle": ""
+        },
+        "limit": 14,
+        "link_label": "See all offers",
+        "link": {
+          "display_name": "None",
+          "handle": ""
+        }
+      }
+    },
+    "cheese_band": {
+      "type": "collection-band",
+      "settings": {
+        "colour": {
+          "display_name": "Mustard",
+          "value": "mustard"
+        },
+        "heading": "Say cheese",
+        "text": "Find your new favourite at the only cheese counter of its kind in Chennai.",
+        "source": {
+          "display_name": "A collection",
+          "value": "collection"
+        },
+        "collection": {
+          "display_name": "All Products",
+          "handle": "all-products"
+        },
+        "category": {
+          "display_name": "None",
+          "handle": ""
+        },
+        "limit": 10,
+        "button_label": "Explore dairy & cheese",
+        "button_link": {
+          "display_name": "None",
+          "handle": ""
+        }
+      },
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Artisanal & Table Cheese",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Butter & Cream",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Curd & Yogurt",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Milk & Nut Milk",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Paneer & Tofu",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5"
+      ]
+    },
+    "category_grid": {
+      "type": "category-grid",
+      "settings": {
+        "heading": "Shop by category",
+        "text": "Over 2,000 products across 36 aisles.",
+        "link_label": "Discover all",
+        "link": {
+          "display_name": "All products",
+          "handle": "collections/all-products"
+        },
+        "anchor": "categories"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Artisanal Cheese",
+            "image": {
+              "url": "cat-artisanal-cheese.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Meat & Seafood",
+            "image": {
+              "url": "cat-meat-and-seafood.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Chips & Snacks",
+            "image": {
+              "url": "cat-chips-and-snacks.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Chocolates & Candy",
+            "image": {
+              "url": "cat-chocolates-and-candy.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t5": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Indian Snacks",
+            "image": {
+              "url": "cat-indian-snacks.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t6": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Nuts & Dry Fruits",
+            "image": {
+              "url": "cat-nuts-and-dry-fruits.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t7": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Tea, Coffee & Kombucha",
+            "image": {
+              "url": "cat-tea-coffee-and-kombucha.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t8": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Energy & Health Drinks",
+            "image": {
+              "url": "cat-energy-and-health-drinks.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t9": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Baking Essentials",
+            "image": {
+              "url": "cat-baking-essentials.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t10": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Grains & Staples",
+            "image": {
+              "url": "cat-grains-and-staples.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t11": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Pickles & Chutneys",
+            "image": {
+              "url": "cat-pickles-and-chutneys.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t12": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Ready Meals & Canned",
+            "image": {
+              "url": "cat-ready-meals-and-canned.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t13": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Frozen Foods",
+            "image": {
+              "url": "cat-frozen-foods.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t14": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Home & Kitchen",
+            "image": {
+              "url": "cat-home-and-kitchen.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t15": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Thai",
+            "image": {
+              "url": "cat-thai.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "t16": {
+          "type": "tile",
+          "settings": {
+            "category": {
+              "display_name": "None",
+              "handle": ""
+            },
+            "label": "Mexican",
+            "image": {
+              "url": "cat-mexican.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16"
+      ]
+    },
+    "promo": {
+      "type": "promo-duo",
+      "settings": {},
+      "blocks": {
+        "chiller": {
+          "type": "panel",
+          "settings": {
+            "image": {
+              "url": "store-chiller.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "heading": "Meat & seafood",
+            "text": "Cold cuts, sausages, chicken, fish and plant-based meats, kept chilled from counter to door.",
+            "button_label": "Shop the chiller",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "pantry": {
+          "type": "panel",
+          "settings": {
+            "image": {
+              "url": "store-sauces.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "heading": "The pantry",
+            "text": "Sauces, pasta, oils, spices and rice from Italy, Thailand, Korea, Japan and Mexico.",
+            "button_label": "Stock up",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "chiller",
+        "pantry"
+      ]
+    },
+    "snacks_band": {
+      "type": "collection-band",
+      "settings": {
+        "colour": {
+          "display_name": "Marsala",
+          "value": "marsala"
+        },
+        "heading": "Snack o'clock",
+        "text": "Chips, chocolates, cookies and drinks from India and the world.",
+        "source": {
+          "display_name": "A collection",
+          "value": "collection"
+        },
+        "collection": {
+          "display_name": "All Products",
+          "handle": "all-products"
+        },
+        "category": {
+          "display_name": "None",
+          "handle": ""
+        },
+        "limit": 10,
+        "button_label": "Explore snacks & beverages",
+        "button_link": {
+          "display_name": "None",
+          "handle": ""
+        }
+      },
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Chips, Wafers & Popcorn",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Chocolates, Candy & Mints",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Indian Snacks & Namkeen",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Ice Cream & Frozen Desserts",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Sodas & Mixers",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Tea, Coffee & Kombucha",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ]
+    },
+    "brands": {
+      "type": "brand-row",
+      "settings": {
+        "heading": "Brands we stock",
+        "text": "Over 400 brands on the shelves. A few you asked for most.",
+        "link_label": "All brands",
+        "link": {
+          "display_name": "All products",
+          "handle": "collections/all-products"
+        },
+        "anchor": "brands"
+      },
+      "blocks": {
+        "b1": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-rite-bite.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Rite Bite",
+            "note": "12 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b2": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-tasty-nibbles.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Tasty Nibbles",
+            "note": "10 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b3": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-la-carne.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "La Carne",
+            "note": "8 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b4": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-meron.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Meron",
+            "note": "7 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b5": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-fast-up.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "FAST&UP",
+            "note": "7 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b6": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-sebamed.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Sebamed",
+            "note": "6 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b7": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-minus-30.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Minus 30",
+            "note": "6 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b8": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-big-sams.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Big Sams",
+            "note": "5 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b9": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-akshayakalpa.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Akshayakalpa",
+            "note": "5 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b10": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-epigamia.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Epigamia",
+            "note": "5 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b11": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-toyo-kombucha.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Toyo Kombucha",
+            "note": "5 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "b12": {
+          "type": "brand",
+          "settings": {
+            "image": {
+              "url": "brand-baskin-robbins.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "name": "Baskin Robbins",
+            "note": "4 products",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ]
+    },
+    "pantry_band": {
+      "type": "collection-band",
+      "settings": {
+        "colour": {
+          "display_name": "Green",
+          "value": "green"
+        },
+        "heading": "The pantry",
+        "text": "Everything for your restock, from everyday staples to truffle oil.",
+        "source": {
+          "display_name": "A collection",
+          "value": "collection"
+        },
+        "collection": {
+          "display_name": "All Products",
+          "handle": "all-products"
+        },
+        "category": {
+          "display_name": "None",
+          "handle": ""
+        },
+        "limit": 10,
+        "button_label": "Explore the pantry",
+        "button_link": {
+          "display_name": "None",
+          "handle": ""
+        }
+      },
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "label": "Sauces, Dips & Dressings",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "label": "Pasta, Noodles, Wraps & Instant",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "label": "Oils, Ghee, Vinegar & Truffle",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "label": "Spices, Seasonings & Salt",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_5": {
+          "type": "chip",
+          "settings": {
+            "label": "Grains, Rice, Flour & Pulses",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        },
+        "chip_6": {
+          "type": "chip",
+          "settings": {
+            "label": "Canned & Preserved Foods",
+            "link": {
+              "display_name": "All products",
+              "handle": "collections/all-products"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4",
+        "chip_5",
+        "chip_6"
+      ]
+    },
+    "bite": {
+      "type": "bite-band",
+      "settings": {
+        "image": {
+          "url": "store-bite.jpg",
+          "enable_customisation": false,
+          "is_video": false
+        },
+        "image_alt": "Bite café counter inside Chennai Grocers",
+        "tag": "Inside the store",
+        "heading": "Grab a Bite at Chennai Grocers",
+        "text": "Espresso, mocha latte, mango matcha, tofu kimchi sandwiches and fresh bakes at our in-store café, No 51 Kasthuri Rangan Road, Poes Garden.",
+        "button_label": "Find the store",
+        "link": {
+          "display_name": "None",
+          "handle": ""
+        },
+        "anchor": "bite"
+      }
+    },
+    "facts": {
+      "type": "value-props",
+      "settings": {},
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": {
+              "display_name": "Delivery van",
+              "value": "truck"
+            },
+            "colour": {
+              "display_name": "Green",
+              "value": "green"
+            },
+            "title": "Delivery across Chennai",
+            "text": "Order online or on WhatsApp, delivered by us."
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": {
+              "display_name": "Clock",
+              "value": "clock"
+            },
+            "colour": {
+              "display_name": "Mustard",
+              "value": "mustard"
+            },
+            "title": "Open 9 AM to 9 PM",
+            "text": "Every day at Poes Garden, Chennai 600018."
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": {
+              "display_name": "Box",
+              "value": "box"
+            },
+            "colour": {
+              "display_name": "Marsala",
+              "value": "marsala"
+            },
+            "title": "Over 2,000 products",
+            "text": "From everyday essentials to the most exotic ingredients."
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "icon": {
+              "display_name": "Chat bubble",
+              "value": "chat"
+            },
+            "colour": {
+              "display_name": "Red",
+              "value": "red"
+            },
+            "title": "Help on WhatsApp",
+            "text": "Call or message 98844 43064 for any query."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "categories_row",
+    "trending",
+    "cheese_band",
+    "category_grid",
+    "promo",
+    "snacks_band",
+    "brands",
+    "pantry_band",
+    "bite",
+    "facts"
+  ]
+}

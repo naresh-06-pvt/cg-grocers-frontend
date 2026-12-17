@@ -1,0 +1,168 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "general": {
+    "close": "Close",
+    "view_all": "View all",
+    "chat_whatsapp": "Chat with us on WhatsApp",
+    "error": "Something went wrong. Please try again.",
+    "home": "Home",
+    "continue_shopping": "Continue shopping",
+    "shop": "Shop"
+  },
+  "header": {
+    "menu": "Menu",
+    "main_menu": "Main menu",
+    "search": "Search",
+    "search_placeholder": "Search for products",
+    "sign_in": "Log in",
+    "my_account": "My account",
+    "cart": "Cart",
+    "shop_all_in": "Shop all {{ name }}",
+    "call": "Call",
+    "open": "Open"
+  },
+  "footer": {
+    "back_to_top": "Back to top"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "add_short": "Add",
+    "buy_now": "Buy it now",
+    "sold_out": "Sold out",
+    "sale": "Sale",
+    "in_stock": "In stock",
+    "choose_options": "Choose options",
+    "quantity": "Quantity",
+    "tax_note": "Tax included, shipping and discounts calculated at checkout.",
+    "order_whatsapp": "Order On Whatsapp",
+    "description": "Description",
+    "specifications": "Specifications",
+    "reviews": "Reviews",
+    "no_reviews": "No reviews yet.",
+    "you_may_also_like": "You may also like",
+    "image_of": "Image {{ index }} of {{ count }}",
+    "percent_off": "{{ percent }}% off",
+    "save": "Save",
+    "pairs_with": "Pairs well with"
+  },
+  "collections": {
+    "filter": "Filter",
+    "sort_by": "Sort by",
+    "apply": "Apply",
+    "clear_all": "Clear all",
+    "price_from": "From",
+    "price_to": "To",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "empty": "No products found.",
+    "empty_filtered": "No products match these filters.",
+    "search_filter": "Search",
+    "no_filter_match": "No matches",
+    "load_failed": "Could not load more products. Please try again.",
+    "loading_more": "Loading more products…",
+    "load_more": "Load more products",
+    "all_loaded": "You have seen all the products.",
+    "subcategories": "Sub-categories"
+  },
+  "search": {
+    "title": "Search results",
+    "results_for": "Results for “{{ terms }}”",
+    "no_results": "No results found. Try a different search.",
+    "placeholder": "Search our store"
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{ number }}"
+  },
+  "cart": {
+    "title": "Your cart",
+    "added": "Added to cart",
+    "view_cart": "View cart",
+    "empty": "Your cart is empty.",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "total": "Total",
+    "checkout": "Check out",
+    "note": "Taxes and shipping calculated at checkout.",
+    "item": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "saved_for_later": "Saved for later"
+  },
+  "account": {
+    "title": "My account",
+    "profile": "Profile",
+    "orders": "Orders",
+    "addresses": "Addresses",
+    "wishlist": "Wishlist",
+    "quotes": "Quotes",
+    "sign_out": "Log out",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "order": "Order",
+    "date": "Date",
+    "status": "Status",
+    "total": "Total",
+    "view": "View",
+    "no_orders": "You haven't placed any orders yet.",
+    "no_addresses": "You haven't saved any addresses yet.",
+    "no_wishlist": "Your wishlist is empty.",
+    "no_quotes": "No quotes yet.",
+    "back_to_orders": "Back to orders",
+    "items": "Items",
+    "shipping_address": "Shipping address",
+    "billing_address": "Billing address",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "tax": "Tax",
+    "payment": "Payment"
+  },
+  "auth": {
+    "sign_in_title": "Log in",
+    "sign_in_text": "Log in to see your orders, addresses and wishlist.",
+    "sign_in_button": "Continue to log in",
+    "sign_up_title": "Create account",
+    "sign_up_text": "Create an account to check out faster and track your orders.",
+    "sign_up_button": "Create account",
+    "forgot_title": "Reset your password",
+    "forgot_text": "We'll take you to a secure page to reset your password.",
+    "forgot_button": "Reset password",
+    "no_account": "New here?",
+    "have_account": "Already have an account?"
+  },
+  "payment": {
+    "success_title": "Thank you for your order!",
+    "failed_title": "Payment was not completed",
+    "order_number": "Order number",
+    "continue": "Continue shopping"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "The page you were looking for doesn't exist."
+  },
+  "blog": {
+    "read_more": "Read more",
+    "by": "By {{ author }}",
+    "back": "Back to blog",
+    "comments": "Comments",
+    "no_posts": "No posts yet."
+  },
+  "wishlist": {
+    "save": "Save to wishlist",
+    "saved": "Saved to your wishlist",
+    "login": "Log in to save products to your wishlist"
+  },
+  "hero": {
+    "pause": "Pause video",
+    "play": "Play video"
+  }
+}

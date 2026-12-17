@@ -1,0 +1,26 @@
+{
+  "selected": { "preset_name": "Default" },
+  "presets": {
+    "Default": {
+      "color_green": "#959759",
+      "color_mustard": "#C7A046",
+      "color_marsala": "#986868",
+      "color_red": "#BF2026",
+      "color_ink": "#231F20",
+      "color_cream": "#FAF7F0",
+      "color_line": "#E6E0D3",
+      "heading_font": { "display_name": "Outfit (closest free match to Cherione)", "value": "Outfit" },
+      "body_font": { "display_name": "Montserrat", "value": "Montserrat" },
+      "page_width": 1360,
+      "card_radius": 14,
+      "panel_radius": 22,
+      "whatsapp_number": "919884443064",
+      "whatsapp_message": "Hello, I have a question about",
+      "whatsapp_float": true,
+      "phone_display": "98844 43064",
+      "store_hours": "9 AM – 9 PM, every day",
+      "store_address": "No 51, Kasthuri Rangan Road,\nPoes Garden, Chennai 600018",
+      "map_link": { "display_name": "None", "handle": "" }
+    }
+  }
+}

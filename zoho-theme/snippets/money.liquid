@@ -1,0 +1,2 @@
+{%- comment -%} Prints a pre-formatted amount, or symbol + raw amount. Params: formatted, value, symbol {%- endcomment -%}
+{%- if formatted != blank -%}{{ formatted }}{%- else -%}{{ symbol }}{{ value }}{%- endif -%}

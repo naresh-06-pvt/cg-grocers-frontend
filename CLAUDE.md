@@ -1,0 +1,47 @@
+# CG Grocers frontend (Chennai Grocers)
+
+Goal: build the Chennai Grocers storefront as plain HTML/CSS/vanilla JS here, then convert it
+into a Zoho Commerce Liquid theme and upload it to the live store.
+
+## Hard rules
+- Plain HTML, CSS and vanilla JavaScript only. No React/Vue, no Tailwind build, no npm bundler.
+  Zoho Commerce serves static assets only.
+- One self-contained HTML block per section (header, hero, category tiles, product grid,
+  product page, cart, footer). Each block becomes one Liquid section later.
+- Only show data Zoho Commerce can provide (product, category, variant, cart, customer).
+- Cart, search, filters, login and checkout use Zoho widgets, never custom logic.
+- Use real Chennai Grocers products and photos in mock data (from the Zoho exports).
+- Zoho Liquid is NOT Shopify Liquid. Before writing any .liquid file, read the reference in
+  `E:\CG_Handoff_Naresh\Zoho_Commerce_Theme\_docs\` (theme-structure, sections, pages,
+  reference_filters, reference_global-objects, reference_tags, reference_schema-types, widgets-development).
+- Product lists must paginate or use the listing widget; a big Liquid loop blanks the page.
+- Test uploads on a theme copy, never the live theme. No change to the live Zoho store without the user's OK.
+
+## Skills to use, by stage
+1. Design direction and build: `hallmark` (new pages), `ui-ux-pro-max` (palette, fonts, UX rules),
+   `impeccable` (design system DESIGN.md, critique, polish), `design-taste-frontend` (final gate).
+2. Motion: `emil-kowalski-skills` for what/when to animate, `gsap-skills` only if GSAP is chosen.
+3. Review: `unslop-anything` to remove generic/AI-looking UI; `unslop` for site copy.
+4. Preview and testing: `built-in-browser` (preview_start on this folder).
+5. Liquid conversion: `zoho-commerce-help` (Zoho knowledge base at
+   `E:\CG_Handoff_Naresh\Zoho_Commerce_Help\`) plus the `_docs` folder above.
+   `liquid-skills:*` are Shopify-based; use them only for HTML/CSS/a11y patterns, not for
+   objects, filters or schema (check those against the Zoho docs).
+6. Skip for this project: superdesign, genjutsu, threejs-skills (no 3D), docs/pptx/xlsx unless asked.
+
+## Folder layout
+- `site/_src/`  page sources (index, collection, product) + partials header.html / footer.html
+- `site/*.html` built pages: run `python _work/build_site.py` after editing anything in `_src/`
+- `site/css/tokens.css` brand tokens (4 colours, fonts, radii); `site/css/site.css` all styles
+- `site/js/site.js` cards, mega menu, hero carousel, filters, product page, cart drawer (localStorage stand-in)
+- `site/data/products.json` + `products.js` (240 real Zoho products with photos); `site/img/` logo, products, categories, store photos
+- Preview: dev server config in `D:\.claude\launch.json` (name `cg-site`, python http.server on port 8765)
+- `zoho-theme/` the Zoho Commerce Liquid theme (package name `chennai`): layouts, sections, snippets, pages, settings, i18n,
+  assets (style.css = tokens + site.css + shared UI; theme.js; network-adapter.js). Build the upload zip with
+  `powershell _work/build_theme.ps1` (runs `zcommerce theme build`, output `zoho-theme/chennai.zip`). Local preview
+  with Zoho mock data: launch.json name `cg-zoho` (`_work/dev_theme.cmd`, port 3100). The hero video is uploaded
+  through the section's media picker in the editor (.mp4 is not an allowed theme asset); `hero-poster.jpg` shows until then.
+  Base for cart/account/checkout/search pages: the earlier theme at `E:\CG_Handoff_Naresh\Zoho_Commerce_Theme\chennai-grocers\`.
+- `_work/`     scripts and notes (BRAND_ASSETS_ANALYSIS.md = brand facts and colours)
+- Design reference: foodstories.shop layout (announcement bar, logo + big search + location, menu bar with mega menus,
+  hero carousel, round category row, trending, collection bands with sub-category chips, brand row), in CG colours only.

@@ -1,0 +1,12 @@
+{
+  "layout": "theme",
+  "sections": {
+    "quotes": {
+      "type": "account-quotes",
+      "settings": {}
+    }
+  },
+  "order": [
+    "quotes"
+  ]
+}

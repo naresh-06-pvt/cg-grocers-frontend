@@ -1,0 +1,106 @@
+{%- liquid
+  assign s = section.settings
+  assign is_quote = false
+  if s.mode.value == 'quote'
+    assign is_quote = true
+    assign c = quote
+  else
+    assign c = cart
+  endif
+  assign has_discount = false
+  for n in (1..9)
+    assign digit = n | append: ''
+    if c.total_discount_formatted contains digit
+      assign has_discount = true
+    endif
+  endfor
+-%}
+<section class="sec-{{ section.id }}">
+  <div class="container">
+    <h1 class="page-title">{{ s.heading | escape }}</h1>
+    {%- if c.item_count > 0 -%}
+      <div class="cart" data-cart>
+        <ul class="cart-items" role="list">
+          {%- for item in c.items -%}
+            {%- liquid
+              assign v = item.selected_variant
+              assign img = v.cover_media | default: item.product.cover_media
+              assign on_sale = false
+              if item.label_rate > item.rate
+                assign on_sale = true
+              endif
+            -%}
+            <li class="cart-item">
+              <a class="cart-item__media" href="{{ item.product.url }}">
+                {%- if img.url != blank -%}<img src="{% render 'img-src', media: img, width: 220 %}" alt="{{ item.product.title | escape }}" width="110" height="110" loading="lazy">{%- endif -%}
+              </a>
+              <div>
+                <a class="cart-item__title" href="{{ item.product.url }}">{{ item.product.title | escape }}</a>
+                {%- if v.title != blank and v.title != item.product.title -%}<p class="cart-item__meta" style="margin:2px 0 0">{{ v.title | escape }}</p>{%- endif -%}
+                <p class="cart-item__meta" style="margin:4px 0 0">
+                  <span class="price{% if on_sale %} price--sale{% endif %}">{{ item.rate_formatted }}</span>
+                  {%- if on_sale -%}<s class="price--compare">{{ item.label_rate_formatted }}</s>{%- endif -%}
+                </p>
+                <div class="cart-item__actions">
+                  <div class="qty" data-qty>
+                    <button type="button" data-qty-step="-1" aria-label="-">&minus;</button>
+                    <input type="number" min="1" value="{{ item.quantity }}" aria-label="{{ 'cart.quantity' | t }}" data-line-qty data-current="{{ item.quantity }}" data-variant-id="{{ v.id }}" data-line-id="{{ item.id }}">
+                    <button type="button" data-qty-step="1" aria-label="+">+</button>
+                  </div>
+                  <button class="cart-item__remove" type="button" data-line-remove data-variant-id="{{ v.id }}" data-line-id="{{ item.id }}" data-product-id="{{ item.product.id }}" data-qty="{{ item.quantity }}">{{ 'cart.remove' | t }}</button>
+                </div>
+              </div>
+              <p class="cart-item__total" style="margin:0">{{ item.item_total_formatted }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <aside class="cart-summary" aria-label="{{ 'cart.total' | t }}">
+          <div class="cart-summary__row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ c.items_subtotal_price_formatted | default: c.total_price_formatted }}</span></div>
+          {%- if has_discount -%}
+            <div class="cart-summary__row"><span>{{ 'cart.discount' | t }}</span><span>{{ c.total_discount_formatted }}</span></div>
+          {%- endif -%}
+          <div class="cart-summary__row cart-summary__row--total"><span>{{ 'cart.total' | t }}</span><span>{{ c.total_price_formatted }}</span></div>
+          <p class="cart-summary__note">{{ s.note | escape }}</p>
+          {%- if is_quote -%}
+            <a class="btn btn--block" href="/checkout/quote">{{ s.checkout_label | escape }}</a>
+          {%- else -%}
+            <a class="btn btn--block" href="/checkout">{{ s.checkout_label | escape }}</a>
+          {%- endif -%}
+          <a class="link" href="{{ routes.root_url | default: '/' }}" style="display:block;text-align:center;margin-top:14px">{{ 'general.continue_shopping' | t }}</a>
+        </aside>
+      </div>
+    {%- else -%}
+      <div class="empty-state">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="btn" href="{{ routes.root_url | default: '/' }}">{{ 'general.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- if save_for_later.size > 0 and is_quote == false -%}
+      <h2 style="margin-top:40px">{{ 'cart.saved_for_later' | t }}</h2>
+      <ul class="product-grid" role="list">
+        {%- for item in save_for_later -%}
+          <li>{% render 'product-card', product: item.product %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "category": "Cart",
+  "settings": [
+    {
+      "type": "select", "id": "mode", "label": "Show",
+      "options": [ { "value": "cart", "label": "Shopping cart" }, { "value": "quote", "label": "Quote cart" } ],
+      "default": { "display_name": "Shopping cart", "value": "cart" }
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your cart" },
+    { "type": "text", "id": "note", "label": "Note under the total", "default": "Taxes and shipping calculated at checkout. Free delivery on orders above Rs.2000." },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button label", "default": "Check out" }
+  ]
+}
+{% endschema %}

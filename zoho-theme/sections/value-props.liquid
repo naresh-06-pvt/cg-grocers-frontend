@@ -1,0 +1,43 @@
+{%- comment -%} Four small fact cards (icon, title, line). Keep to facts from the brand assets. {%- endcomment -%}
+<section class="container section-tight reveal sec-{{ section.id }}">
+  <div class="props">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <div class="prop" {{ block.zcommerce_attributes }}>
+        <i style="background:var(--c-{{ b.colour.value | default: 'green' }})">{% render 'icon', name: b.icon.value %}</i>
+        <div><b>{{ b.title | escape }}</b><span>{{ b.text | escape }}</span></div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fact cards",
+  "category": "Content",
+  "available_in": { "templates": ["index", "page", "collection", "category", "product", "cart"] },
+  "settings": [],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [ { "value": "truck", "label": "Delivery van" }, { "value": "clock", "label": "Clock" }, { "value": "box", "label": "Box" }, { "value": "chat", "label": "Chat bubble" }, { "value": "pin", "label": "Map pin" }, { "value": "check", "label": "Tick" } ],
+          "default": { "display_name": "Delivery van", "value": "truck" }
+        },
+        {
+          "type": "select", "id": "colour", "label": "Icon colour",
+          "options": [ { "value": "green", "label": "Green" }, { "value": "mustard", "label": "Mustard" }, { "value": "marsala", "label": "Marsala" }, { "value": "red", "label": "Red" } ],
+          "default": { "display_name": "Green", "value": "green" }
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Delivery across Chennai" },
+        { "type": "text", "id": "text", "label": "Line", "default": "Order online or on WhatsApp, delivered by us." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Fact cards" }]
+}
+{% endschema %}

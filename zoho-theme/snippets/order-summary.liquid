@@ -1,0 +1,44 @@
+{%- comment -%}
+  Order details from the sales-order API (account order pages, guest order and payment status).
+  Params: order
+{%- endcomment -%}
+{%- assign symbol = order.currency_symbol -%}
+<div class="card-box">
+  <h2 style="font-size:1.2rem;margin-bottom:4px">{{ 'account.order' | t }} {{ order.salesorder_number | escape }}</h2>
+  <p class="product__tax" style="margin:0 0 16px">
+    {{ order.date_formatted | default: order.date }} · <span class="status-pill">{{ order.order_status_formatted | default: order.order_status | default: order.status | escape }}</span>
+  </p>
+  <table class="data-table">
+    <thead><tr><th scope="col">{{ 'cart.item' | t }}</th><th scope="col">{{ 'cart.quantity' | t }}</th><th scope="col">{{ 'cart.price' | t }}</th><th scope="col">{{ 'account.total' | t }}</th></tr></thead>
+    <tbody>
+      {%- for line in order.line_items -%}
+        <tr>
+          <td data-label="{{ 'cart.item' | t }}">
+            {%- if line.image.url != blank -%}<img src="{% render 'img-src', media: line.image, width: 120 %}" alt="" width="48" height="48" style="display:inline-block;vertical-align:middle;margin-right:8px;object-fit:contain">{%- endif -%}
+            {{ line.name | escape }}
+          </td>
+          <td data-label="{{ 'cart.quantity' | t }}">{{ line.quantity }}</td>
+          <td data-label="{{ 'cart.price' | t }}">{% render 'money', formatted: line.rate_formatted, value: line.rate, symbol: symbol %}</td>
+          <td data-label="{{ 'account.total' | t }}">{% render 'money', formatted: line.item_total_formatted, value: line.item_total, symbol: symbol %}</td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+  <div style="max-width:320px;margin:16px 0 0 auto">
+    <div class="cart-summary__row"><span>{{ 'account.subtotal' | t }}</span><span>{% render 'money', formatted: order.sub_total_formatted, value: order.sub_total, symbol: symbol %}</span></div>
+    {%- if order.shipping_charge != blank -%}<div class="cart-summary__row"><span>{{ 'account.shipping' | t }}</span><span>{% render 'money', formatted: order.shipping_charge_formatted, value: order.shipping_charge, symbol: symbol %}</span></div>{%- endif -%}
+    {%- if order.tax_total != blank and order.tax_total != 0 -%}<div class="cart-summary__row"><span>{{ 'account.tax' | t }}</span><span>{% render 'money', formatted: order.tax_total_formatted, value: order.tax_total, symbol: symbol %}</span></div>{%- endif -%}
+    <div class="cart-summary__row cart-summary__row--total"><span>{{ 'account.total' | t }}</span><span>{% render 'money', formatted: order.total_formatted, value: order.total, symbol: symbol %}</span></div>
+  </div>
+</div>
+<div class="card-grid" style="margin-top:16px">
+  {%- if order.shipping_address != blank -%}
+    <div class="card-box"><h3>{{ 'account.shipping_address' | t }}</h3>{% render 'address', address: order.shipping_address %}</div>
+  {%- endif -%}
+  {%- if order.billing_address != blank -%}
+    <div class="card-box"><h3>{{ 'account.billing_address' | t }}</h3>{% render 'address', address: order.billing_address %}</div>
+  {%- endif -%}
+  {%- if order.payment_mode_formatted != blank or order.payment_mode != blank -%}
+    <div class="card-box"><h3>{{ 'account.payment' | t }}</h3><p style="margin:0">{{ order.payment_mode_formatted | default: order.payment_mode | escape }}</p></div>
+  {%- endif -%}
+</div>

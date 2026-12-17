@@ -1,0 +1,42 @@
+<section class="sec-{{ section.id }}">
+  <div class="container page-body">
+    {%- if wishlists.size > 0 -%}
+      <ul class="product-grid" role="list">
+        {%- for variant in wishlists -%}
+          {%- assign product_url = '/products/' | append: variant.product_id -%}
+          <li>
+            <article class="product-card">
+              <a class="product-card__media" href="{{ product_url }}" tabindex="-1" aria-hidden="true">
+                {%- if variant.cover_media.url != blank -%}<img src="{% render 'img-src', media: variant.cover_media, width: 400 %}" alt="" width="400" height="400" loading="lazy">{%- endif -%}
+              </a>
+              <div class="product-card__body">
+                <h3 class="product-card__title"><a href="{{ product_url }}">{{ variant.title | escape }}</a></h3>
+                <p class="product-card__price"><span class="price">{{ variant.price_formatted }}</span></p>
+                <div class="product-card__action">
+                  {%- if variant.available == false -%}
+                    <button class="btn btn--outline" type="button" disabled>{{ 'products.sold_out' | t }}</button>
+                  {%- else -%}
+                    <button class="btn" type="button" data-add-to-cart data-variant-id="{{ variant.id }}" data-product-id="{{ variant.product_id }}">{{ 'products.add_short' | t }}</button>
+                  {%- endif -%}
+                </div>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="empty-state">
+        <p>{{ 'account.no_wishlist' | t }}</p>
+        <a class="btn" href="{{ routes.root_url | default: '/' }}">{{ 'general.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "category": "Account",
+  "settings": []
+}
+{% endschema %}

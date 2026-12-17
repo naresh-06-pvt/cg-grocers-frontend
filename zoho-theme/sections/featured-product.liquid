@@ -1,0 +1,35 @@
+{%- liquid
+  assign s = section.settings
+  assign featured = s.product
+-%}
+{%- if featured != blank and featured.id != blank -%}
+<section class="section sec-{{ section.id }}{% if s.cream_bg %} section--cream{% endif %}" data-product>
+  <div class="container product">
+    {% render 'product-gallery', product: featured %}
+    <div class="product__info">
+      <h2 class="product__title"><a href="{{ featured.url }}" style="text-decoration:none">{{ featured.title | escape }}</a></h2>
+      {% render 'product-form', product: featured, form_id: section.id, show_buy_now: s.show_buy_now, show_whatsapp: s.show_whatsapp, show_tax_note: true %}
+      {%- if s.show_description and featured.short_description != blank -%}
+        <div class="rte">{{ featured.short_description }}</div>
+      {%- endif -%}
+      <a class="link" href="{{ featured.url }}">{{ 'general.view_all' | t }}</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "category": "Product",
+  "available_in": { "templates": ["index", "page", "collection", "category"] },
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "default": { "display_name": "Choose a product", "handle": "" } },
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show 'Buy it now' button", "default": true },
+    { "type": "checkbox", "id": "show_whatsapp", "label": "Show 'Order on WhatsApp' button", "default": false },
+    { "type": "checkbox", "id": "show_description", "label": "Show short description", "default": true },
+    { "type": "checkbox", "id": "cream_bg", "label": "Cream background", "default": false }
+  ],
+  "presets": [{ "name": "Featured product" }]
+}
+{% endschema %}

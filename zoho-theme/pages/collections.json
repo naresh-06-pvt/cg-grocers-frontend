@@ -1,0 +1,14 @@
+{
+  "layout": "theme",
+  "sections": {
+    "main": {
+      "type": "main-collections",
+      "settings": {
+        "heading": "Shop by collection"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

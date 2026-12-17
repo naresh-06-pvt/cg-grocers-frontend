@@ -1,0 +1,14 @@
+<div class="section-header" {{ block.zcommerce_attributes }}>
+  <h2>{{ block.settings.heading | escape }}</h2>
+  {%- if block.settings.subheading != blank -%}<p style="margin:0">{{ block.settings.subheading | escape }}</p>{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Heading",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "" }
+  ]
+}
+{% endschema %}

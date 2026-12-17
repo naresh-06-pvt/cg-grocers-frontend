@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chennai Grocers – Everyday Gourmet | Gourmet grocery delivery in Chennai</title>
+<meta name="description" content="Chennai's gourmet food destination. Imported cheese, fresh produce, meats, snacks and pantry staples from across the globe, delivered across Chennai from Poes Garden.">
+<link rel="icon" href="img/logo/cg-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<!-- INTRO: brand name splits to the corners, then the video hero is revealed. Plays once per visit. -->
+<div class="site-intro" data-intro aria-hidden="true"><div class="intro-brand"><img src="img/logo/cg-logo.svg" alt=""><span class="intro-word">CHENNAI GROCERS</span></div></div>
+<div class="announce"><span><b>Free delivery</b> across Chennai on orders above ₹999</span><span>Store open <b>9 AM – 9 PM</b>, every day</span><span>Call or WhatsApp <b>98844 43064</b></span></div>
+<header class="header">
+  <div class="container header-main">
+    <a class="logo" href="index.html" aria-label="Chennai Grocers home"><img src="img/logo/cg-logo.svg" alt="Chennai Grocers – Everyday Gourmet" width="220" height="80"></a>
+    <form class="search" role="search" action="collection.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" name="q" placeholder="Search “cheese”" aria-label="Search products" autocomplete="off">
+      <button class="btn btn-dark btn-sm" type="submit">Search</button>
+    </form>
+    <div class="actions">
+      <button class="icon-btn loc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Deliver to</small><b>Chennai, 600018</b></span></button>
+      <a class="icon-btn" href="collection.html" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="badge-count" data-wish-count hidden>0</span></a>
+      <a class="icon-btn" href="#" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lbl">Login</span></a>
+      <a class="icon-btn" href="#" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 8h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="lbl">Cart</span><span class="badge-count" data-cart-count hidden>0</span></a>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Main menu">
+    <ul class="container menu-list">
+      <li><a class="menu-link shop-all" href="collection.html">Shop all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega cols-4" data-mega></div></li>
+      <li><a class="menu-link" href="collection.html?parent=Dairy%20%26%20Cheese">Dairy &amp; Cheese<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega cols-2" data-sub-mega="Dairy & Cheese"></div></li>
+      <li><a class="menu-link" href="collection.html?parent=Meat%20%26%20Seafood">Meat &amp; Seafood<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega cols-2" data-sub-mega="Meat & Seafood"></div></li>
+      <li><a class="menu-link" href="collection.html?parent=Snacks%20%26%20Beverages">Snacks &amp; Beverages<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega cols-2" data-sub-mega="Snacks & Beverages"></div></li>
+      <li><a class="menu-link" href="collection.html?parent=The%20Pantry">The Pantry<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega cols-2" data-sub-mega="The Pantry"></div></li>
+      <li><a class="menu-link" href="collection.html?parent=Breakfast%20Cereals%20%26%20Spreads">Breakfast<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="mega cols-2" data-sub-mega="Breakfast Cereals & Spreads"></div></li>
+      <li><a class="menu-link" href="collection.html?parent=Health%20%26%20Wellness">Health</a></li>
+      <li><a class="menu-link" href="collection.html?parent=Household%20%26%20Baby">Home Care</a></li>
+      <li><a class="menu-link" href="index.html#brands">Brands</a></li>
+      <li><a class="menu-link" href="index.html#bite">Bite Café</a></li>
+      <li><a class="menu-link hot" href="collection.html?sort=discount">Offers</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- VIDEO HERO (one Liquid section later: video + poster + text + 2 buttons from schema) -->
+  <section class="container vhero" aria-label="Welcome">
+    <div class="vhero-frame">
+      <video class="vhero-video" autoplay muted loop playsinline preload="metadata" poster="img/store/hero-poster.jpg" aria-hidden="true">
+        <source src="img/store/hero.mp4" type="video/mp4">
+      </video>
+      <div class="vhero-copy">
+        <span class="tag">Everyday Gourmet</span>
+        <h1>Chennai's gourmet food destination</h1>
+        <p class="lead">Imported cheese, fresh produce, meats and pantry staples from across the globe, delivered to your door.</p>
+        <div class="row"><a class="btn btn-primary btn-lg" href="collection.html">Shop all products</a><a class="btn btn-light btn-lg" href="collection.html?parent=Dairy%20%26%20Cheese">The cheese counter</a></div>
+      </div>
+      <button class="vhero-toggle" type="button" aria-label="Pause video" data-video-toggle><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ROUND CATEGORY ROW -->
+  <section class="container section-tight" aria-label="Shop by category">
+    <div class="cat-row">
+      <a href="collection.html"><span class="ring"><img src="img/categories/01-fresh-fruits-and-veggies.jpg" alt=""></span><span>Fruits &amp; Veggies</span></a>
+      <a href="collection.html?cat=Artisanal%20%26%20Table%20Cheese"><span class="ring"><img src="img/categories/05-artisanal-cheese.jpg" alt=""></span><span>Artisanal Cheese</span></a>
+      <a href="collection.html?parent=Dairy%20%26%20Cheese"><span class="ring"><img src="img/categories/04-dairy-and-eggs.jpg" alt=""></span><span>Dairy &amp; Eggs</span></a>
+      <a href="collection.html?parent=Meat%20%26%20Seafood"><span class="ring"><img src="img/categories/02-meat-and-seafood.jpg" alt=""></span><span>Meat &amp; Seafood</span></a>
+      <a href="collection.html"><span class="ring"><img src="img/categories/03-bakery-and-breads.jpg" alt=""></span><span>Bakery &amp; Breads</span></a>
+      <a href="collection.html?cat=Chocolates%2C%20Candy%20%26%20Mints"><span class="ring"><img src="img/categories/06-chocolates-and-candy.jpg" alt=""></span><span>Chocolates</span></a>
+      <a href="collection.html?cat=Chips%2C%20Wafers%20%26%20Popcorn"><span class="ring"><img src="img/categories/07-chips-and-snacks.jpg" alt=""></span><span>Chips &amp; Snacks</span></a>
+      <a href="collection.html?cat=Tea%2C%20Coffee%20%26%20Kombucha"><span class="ring"><img src="img/categories/11-tea-coffee-and-kombucha.jpg" alt=""></span><span>Tea &amp; Coffee</span></a>
+      <a href="collection.html?cat=Sodas%20%26%20Mixers"><span class="ring"><img src="img/categories/12-cold-drinks-and-juices.jpg" alt=""></span><span>Cold Drinks</span></a>
+      <a href="collection.html?cat=Ice%20Cream%20%26%20Frozen%20Desserts"><span class="ring"><img src="img/categories/14-ice-cream-and-desserts.jpg" alt=""></span><span>Ice Cream</span></a>
+      <a href="collection.html?cat=Sauces%2C%20Dips%20%26%20Dressings"><span class="ring"><img src="img/categories/18-sauces-and-dips.jpg" alt=""></span><span>Sauces &amp; Dips</span></a>
+      <a href="collection.html?cat=Pasta%2C%20Noodles%2C%20Wraps%20%26%20Instant"><span class="ring"><img src="img/categories/23-pasta-and-noodles.jpg" alt=""></span><span>Pasta &amp; Noodles</span></a>
+      <a href="collection.html?cat=Cereals%2C%20Muesli%20%26%20Oats"><span class="ring"><img src="img/categories/22-breakfast-and-spreads.jpg" alt=""></span><span>Breakfast</span></a>
+      <a href="collection.html?cat=Spices%2C%20Seasonings%20%26%20Salt"><span class="ring"><img src="img/categories/19-spices-and-seasonings.jpg" alt=""></span><span>Spices</span></a>
+      <a href="collection.html?cat=Oils%2C%20Ghee%2C%20Vinegar%20%26%20Truffle"><span class="ring"><img src="img/categories/17-oils-and-ghee.jpg" alt=""></span><span>Oils &amp; Ghee</span></a>
+      <a href="collection.html?parent=Health%20%26%20Wellness"><span class="ring"><img src="img/categories/26-health-and-wellness.jpg" alt=""></span><span>Health</span></a>
+      <a href="collection.html?cat=Personal%20Care%20%26%20Hygiene"><span class="ring"><img src="img/categories/28-personal-care.jpg" alt=""></span><span>Personal Care</span></a>
+      <a href="collection.html?q=italian"><span class="ring"><img src="img/categories/30-italian.jpg" alt=""></span><span>Italian</span></a>
+      <a href="collection.html?q=korean"><span class="ring"><img src="img/categories/32-korean.jpg" alt=""></span><span>Korean</span></a>
+      <a href="collection.html?q=japanese"><span class="ring"><img src="img/categories/33-japanese.jpg" alt=""></span><span>Japanese</span></a>
+    </div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="container section-tight reveal">
+    <div class="section-head"><div><h2>Trending this week</h2><p>Best deals and most-added products right now.</p></div><a class="link" href="collection.html?sort=discount">See all offers</a></div>
+    <div class="p-row" data-trending></div>
+  </section>
+
+  <!-- COLLECTION BAND: CHEESE -->
+  <section class="container section-tight reveal">
+    <div class="coll-band band-mustard">
+      <div class="intro"><h2>Say cheese</h2><p>Find your new favourite at the only cheese counter of its kind in Chennai.</p><div class="chips"></div><a class="btn btn-dark" href="collection.html?parent=Dairy%20%26%20Cheese">Explore dairy &amp; cheese</a></div>
+      <div class="p-row" data-collection="Dairy & Cheese"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORY GRID -->
+  <section class="container section reveal" id="categories">
+    <div class="section-head"><div><h2>Shop by category</h2><p>Over 2,000 products across 36 aisles.</p></div><a class="link" href="collection.html">Discover all</a></div>
+    <div class="cat-grid">
+      <a class="cat-tile" href="collection.html?parent=Dairy%20%26%20Cheese"><img src="img/categories/05-artisanal-cheese.jpg" alt=""><span>Artisanal Cheese</span></a>
+      <a class="cat-tile" href="collection.html?parent=Meat%20%26%20Seafood"><img src="img/categories/02-meat-and-seafood.jpg" alt=""><span>Meat &amp; Seafood</span></a>
+      <a class="cat-tile" href="collection.html?parent=Snacks%20%26%20Beverages"><img src="img/categories/07-chips-and-snacks.jpg" alt=""><span>Chips &amp; Snacks</span></a>
+      <a class="cat-tile" href="collection.html?cat=Chocolates%2C%20Candy%20%26%20Mints"><img src="img/categories/06-chocolates-and-candy.jpg" alt=""><span>Chocolates &amp; Candy</span></a>
+      <a class="cat-tile" href="collection.html?cat=Indian%20Snacks%20%26%20Namkeen"><img src="img/categories/09-indian-snacks.jpg" alt=""><span>Indian Snacks</span></a>
+      <a class="cat-tile" href="collection.html?q=nuts"><img src="img/categories/10-nuts-and-dry-fruits.jpg" alt=""><span>Nuts &amp; Dry Fruits</span></a>
+      <a class="cat-tile" href="collection.html?cat=Tea%2C%20Coffee%20%26%20Kombucha"><img src="img/categories/11-tea-coffee-and-kombucha.jpg" alt=""><span>Tea, Coffee &amp; Kombucha</span></a>
+      <a class="cat-tile" href="collection.html?cat=Energy%20%26%20Malt%20Beverages"><img src="img/categories/13-energy-and-health-drinks.jpg" alt=""><span>Energy &amp; Health Drinks</span></a>
+      <a class="cat-tile" href="collection.html?parent=Baking%20Ingredients%20%26%20Mixes"><img src="img/categories/15-baking-essentials.jpg" alt=""><span>Baking Essentials</span></a>
+      <a class="cat-tile" href="collection.html?cat=Grains%2C%20Rice%2C%20Flour%20%26%20Pulses"><img src="img/categories/16-grains-and-staples.jpg" alt=""><span>Grains &amp; Staples</span></a>
+      <a class="cat-tile" href="collection.html?cat=Pickles%2C%20Chutneys%20%26%20Papads"><img src="img/categories/21-pickles-and-chutneys.jpg" alt=""><span>Pickles &amp; Chutneys</span></a>
+      <a class="cat-tile" href="collection.html?cat=Canned%20%26%20Preserved%20Foods"><img src="img/categories/24-ready-meals-and-canned.jpg" alt=""><span>Ready Meals &amp; Canned</span></a>
+      <a class="cat-tile" href="collection.html?cat=Frozen%20Snacks"><img src="img/categories/25-frozen-foods.jpg" alt=""><span>Frozen Foods</span></a>
+      <a class="cat-tile" href="collection.html?cat=Home%20Care%20%26%20Cleaning"><img src="img/categories/29-home-and-kitchen.jpg" alt=""><span>Home &amp; Kitchen</span></a>
+      <a class="cat-tile" href="collection.html?q=thai"><img src="img/categories/31-thai.jpg" alt=""><span>Thai</span></a>
+      <a class="cat-tile" href="collection.html?q=mexican"><img src="img/categories/36-mexican.jpg" alt=""><span>Mexican</span></a>
+    </div>
+  </section>
+
+  <!-- PROMO DUO -->
+  <section class="container section-tight reveal">
+    <div class="promo-duo">
+      <a class="promo" href="collection.html?parent=Meat%20%26%20Seafood"><img src="img/store/chiller.jpg" alt=""><div class="copy"><h3>Meat &amp; seafood</h3><p>Cold cuts, sausages, chicken, fish and plant-based meats, kept chilled from counter to door.</p><span class="btn btn-light btn-sm">Shop the chiller</span></div></a>
+      <a class="promo" href="collection.html?parent=The%20Pantry"><img src="img/store/sauces.jpg" alt=""><div class="copy"><h3>The pantry</h3><p>Sauces, pasta, oils, spices and rice from Italy, Thailand, Korea, Japan and Mexico.</p><span class="btn btn-light btn-sm">Stock up</span></div></a>
+    </div>
+  </section>
+
+  <!-- COLLECTION BAND: SNACKS -->
+  <section class="container section-tight reveal">
+    <div class="coll-band band-marsala">
+      <div class="intro"><h2>Snack o'clock</h2><p>Chips, chocolates, cookies and drinks from India and the world.</p><div class="chips"></div><a class="btn btn-dark" href="collection.html?parent=Snacks%20%26%20Beverages">Explore snacks &amp; beverages</a></div>
+      <div class="p-row" data-collection="Snacks & Beverages"></div>
+    </div>
+  </section>
+
+  <!-- BRANDS (cross-selling) -->
+  <section class="container section reveal" id="brands">
+    <div class="section-head"><div><h2>Brands we stock</h2><p>Over 400 brands on the shelves. A few you asked for most.</p></div><a class="link" href="collection.html">All brands</a></div>
+    <div class="brand-row" data-brands></div>
+  </section>
+
+  <!-- COLLECTION BAND: PANTRY -->
+  <section class="container section-tight reveal">
+    <div class="coll-band band-green">
+      <div class="intro"><h2>The pantry</h2><p>Everything for your restock, from everyday staples to truffle oil.</p><div class="chips"></div><a class="btn btn-dark" href="collection.html?parent=The%20Pantry">Explore the pantry</a></div>
+      <div class="p-row" data-collection="The Pantry"></div>
+    </div>
+  </section>
+
+  <!-- BITE CAFE -->
+  <section class="container section reveal" id="bite">
+    <div class="bite">
+      <img src="img/store/bite.jpg" alt="Bite café counter inside Chennai Grocers">
+      <div class="copy"><span class="tag">Inside the store</span><h2>Grab a Bite at Chennai Grocers</h2><p>Espresso, mocha latte, mango matcha, tofu kimchi sandwiches and fresh bakes at our in-store café, No 51 Kasthuri Rangan Road, Poes Garden.</p><a class="btn btn-light" href="https://maps.google.com/?q=Chennai+Grocers+Poes+Garden">Find the store</a></div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS (facts from the brand assets only) -->
+  <section class="container section-tight reveal">
+    <div class="props">
+      <div class="prop"><i style="background:var(--c-green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg></i><div><b>Delivery across Chennai</b><span>Order online or on WhatsApp, delivered by us.</span></div></div>
+      <div class="prop"><i style="background:var(--c-mustard)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>Open 9 AM to 9 PM</b><span>Every day at Poes Garden, Chennai 600018.</span></div></div>
+      <div class="prop"><i style="background:var(--c-marsala)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></i><div><b>Over 2,000 products</b><span>From everyday essentials to the most exotic ingredients.</span></div></div>
+      <div class="prop"><i style="background:var(--c-red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/></svg></i><div><b>Help on WhatsApp</b><span>Call or message 98844 43064 for any query.</span></div></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="about">
+      <img src="img/logo/cg-logo.svg" alt="Chennai Grocers">
+      <p>Purveyors of the freshest and finest produce with flavours sourced from across the globe. From everyday essentials to the most exotic ingredients, everything under one roof at Poes Garden.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/chennaigrocers" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://wa.me/919884443064" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.3 2 2.5 4.2 4.8 4.8l1.2-1.2-1.6-.8-.8.8c-.8-.4-1.6-1.2-2-2l.8-.8-.8-1.6z"/></svg></a>
+        <a href="mailto:support@chennaigrocers.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Shop</h4><ul>
+      <li><a href="collection.html?parent=Dairy%20%26%20Cheese">Dairy &amp; Cheese</a></li>
+      <li><a href="collection.html?parent=Meat%20%26%20Seafood">Meat &amp; Seafood</a></li>
+      <li><a href="collection.html?parent=Snacks%20%26%20Beverages">Snacks &amp; Beverages</a></li>
+      <li><a href="collection.html?parent=The%20Pantry">The Pantry</a></li>
+      <li><a href="collection.html?parent=Health%20%26%20Wellness">Health &amp; Wellness</a></li>
+      <li><a href="collection.html">Shop all</a></li></ul></div>
+    <div><h4>Help</h4><ul>
+      <li><a href="#">Track my order</a></li>
+      <li><a href="#">Delivery areas &amp; charges</a></li>
+      <li><a href="#">Returns &amp; refunds</a></li>
+      <li><a href="#">FAQs</a></li>
+      <li><a href="#">Privacy policy</a></li>
+      <li><a href="#">Terms of use</a></li></ul></div>
+    <div><h4>Visit us</h4><ul>
+      <li><a href="https://maps.google.com/?q=Chennai+Grocers+Poes+Garden">No 51, Kasthuri Rangan Road,<br>Poes Garden, Chennai 600018</a></li>
+      <li><a href="tel:+919884443064">98844 43064</a></li>
+      <li><a href="mailto:support@chennaigrocers.com">support@chennaigrocers.com</a></li>
+      <li><a href="#">Open 9 AM – 9 PM, every day</a></li>
+      <li><a href="index.html#bite">Bite Café by Chennai Grocers</a></li></ul></div>
+  </div>
+  <div class="container meta"><span>© 2026 Chennai Grocers. Everyday Gourmet.</span><span>GST and delivery calculated at checkout · UPI, cards and cash on delivery accepted</span></div>
+</footer>
+<script src="data/products.js"></script>
+<script src="js/site.js"></script>
+
+</body>
+</html>

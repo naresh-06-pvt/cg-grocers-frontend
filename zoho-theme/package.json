@@ -1,0 +1,15 @@
+{
+  "name": "chennai",
+  "version": "1.1.1",
+  "type": "module",
+  "zcommerce": {
+    "thumbnail_images": {
+      "desktop_image": "thumbnail_images/desktop.png",
+      "mobile_image": "thumbnail_images/mobile.png"
+    }
+  },
+  "scripts": {
+    "build": "zcommerce theme build --prod",
+    "dev": "zcommerce theme dev"
+  }
+}

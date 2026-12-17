@@ -1,0 +1,59 @@
+{%- comment -%}
+  Sign in / sign up / forgot password. Zoho Commerce hosts the secure
+  customer-portal forms; this page sends the shopper there.
+{%- endcomment -%}
+{%- liquid
+  assign mode = section.settings.mode.value | default: 'signin'
+  assign portal = store.customer_portal
+  case mode
+    when 'signup'
+      assign title_key = 'auth.sign_up_title'
+      assign text_key = 'auth.sign_up_text'
+      assign button_key = 'auth.sign_up_button'
+      assign target = portal.signin_url
+    when 'forgot'
+      assign title_key = 'auth.forgot_title'
+      assign text_key = 'auth.forgot_text'
+      assign button_key = 'auth.forgot_button'
+      assign target = portal.forgot_password_url
+    else
+      assign title_key = 'auth.sign_in_title'
+      assign text_key = 'auth.sign_in_text'
+      assign button_key = 'auth.sign_in_button'
+      assign target = portal.signin_url
+  endcase
+-%}
+<section class="sec-{{ section.id }}">
+  <div class="container">
+    <h1 class="page-title">{{ title_key | t }}</h1>
+    <div class="auth-box card-box">
+      <p>{{ text_key | t }}</p>
+      {%- if target != blank -%}
+        <a class="btn btn--block" href="{{ target }}">{{ button_key | t }}</a>
+      {%- endif -%}
+      {%- if mode == 'signin' and portal.signup_enabled -%}
+        <p style="margin:18px 0 0">{{ 'auth.no_account' | t }} <a class="link" href="{{ routes.signup_url | default: '/signup' }}">{{ 'auth.sign_up_button' | t }}</a></p>
+      {%- elsif mode != 'signin' -%}
+        <p style="margin:18px 0 0">{{ 'auth.have_account' | t }} <a class="link" href="{{ routes.signin_url | default: '/signin' }}">{{ 'auth.sign_in_title' | t }}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Account access",
+  "category": "Account",
+  "settings": [
+    {
+      "type": "select", "id": "mode", "label": "Page",
+      "options": [
+        { "value": "signin", "label": "Log in" },
+        { "value": "signup", "label": "Create account" },
+        { "value": "forgot", "label": "Forgot password" }
+      ],
+      "default": { "display_name": "Log in", "value": "signin" }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,69 @@
+[
+  {
+    "name": "Colors",
+    "meta": "global_settings",
+    "settings": [
+      { "type": "header", "content": "Brand colours (from the Chennai Grocers brand guideline)", "meta": "global_settings" },
+      { "type": "color", "id": "color_green", "label": "Asparagus green", "default": "#959759" },
+      { "type": "color", "id": "color_mustard", "label": "Mustard yellow", "default": "#C7A046" },
+      { "type": "color", "id": "color_marsala", "label": "Marsala", "default": "#986868" },
+      { "type": "color", "id": "color_red", "label": "Chilli red (primary buttons, offers)", "default": "#BF2026" },
+      { "type": "header", "content": "Text and surfaces", "meta": "global_settings" },
+      { "type": "color", "id": "color_ink", "label": "Text (charcoal)", "default": "#231F20" },
+      { "type": "color", "id": "color_cream", "label": "Cream background (header search, footer)", "default": "#FAF7F0" },
+      { "type": "color", "id": "color_line", "label": "Borders", "default": "#E6E0D3" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "meta": "global_settings",
+    "settings": [
+      {
+        "type": "select",
+        "id": "heading_font",
+        "label": "Heading font (Google Fonts)",
+        "options": [
+          { "value": "Outfit", "label": "Outfit (closest free match to Cherione)" },
+          { "value": "Montserrat", "label": "Montserrat" },
+          { "value": "Poppins", "label": "Poppins" },
+          { "value": "Lato", "label": "Lato" }
+        ],
+        "default": { "display_name": "Outfit (closest free match to Cherione)", "value": "Outfit" }
+      },
+      {
+        "type": "select",
+        "id": "body_font",
+        "label": "Body font (Google Fonts)",
+        "options": [
+          { "value": "Montserrat", "label": "Montserrat" },
+          { "value": "Outfit", "label": "Outfit" },
+          { "value": "Open Sans", "label": "Open Sans" },
+          { "value": "Lato", "label": "Lato" }
+        ],
+        "default": { "display_name": "Montserrat", "value": "Montserrat" }
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "meta": "global_settings",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1100, "max": 1600, "step": 20, "unit": "px", "default": 1360 },
+      { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 14 },
+      { "type": "range", "id": "panel_radius", "label": "Banner and band corner radius", "min": 0, "max": 32, "step": 1, "unit": "px", "default": 22 }
+    ]
+  },
+  {
+    "name": "Store contact",
+    "meta": "component_settings",
+    "settings": [
+      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number (country code, digits only)", "default": "919884443064" },
+      { "type": "text", "id": "whatsapp_message", "label": "Default WhatsApp message", "default": "Hello, I have a question about" },
+      { "type": "checkbox", "id": "whatsapp_float", "label": "Show the floating WhatsApp button", "default": true },
+      { "type": "text", "id": "phone_display", "label": "Phone number as shown on the site", "default": "98844 43064" },
+      { "type": "text", "id": "store_hours", "label": "Opening hours", "default": "9 AM – 9 PM, every day" },
+      { "type": "textarea", "id": "store_address", "label": "Store address", "default": "No 51, Kasthuri Rangan Road,\nPoes Garden, Chennai 600018" },
+      { "type": "url", "id": "map_link", "label": "Map link", "default": { "display_name": "None", "handle": "" } }
+    ]
+  }
+]

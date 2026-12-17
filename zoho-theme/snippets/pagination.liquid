@@ -1,0 +1,42 @@
+{%- comment -%}
+  Params: page_context. Links carry data-page; theme.js merges them with the
+  current filters/sort in the URL (Liquid has no request object) and adds per_page,
+  because the store only honours ?page=N when per_page is sent with it.
+{%- endcomment -%}
+{%- liquid
+  assign current = page_context.current_page | plus: 0
+  assign total = page_context.total_pages | plus: 0
+  assign param = page_context.page_param | default: 'page'
+  assign window_start = current | minus: 2 | at_least: 1
+  assign window_end = current | plus: 2 | at_most: total
+  assign pp = ''
+  if page_context.per_page != blank
+    assign pp = '&per_page=' | append: page_context.per_page
+  endif
+-%}
+{%- if total > 1 -%}
+  <nav class="pagination" aria-label="Pagination" data-pagination data-param="{{ param }}" data-per-page="{{ page_context.per_page }}">
+    {%- if current > 1 -%}
+      <a href="?{{ param }}={{ current | minus: 1 }}{{ pp }}" data-page="{{ current | minus: 1 }}" aria-label="{{ 'pagination.previous' | t }}">&lsaquo;</a>
+    {%- endif -%}
+    {%- if window_start > 1 -%}
+      <a href="?{{ param }}=1{{ pp }}" data-page="1">1</a>
+      {%- if window_start > 2 -%}<span aria-hidden="true">&hellip;</span>{%- endif -%}
+    {%- endif -%}
+    {%- for n in (window_start..window_end) -%}
+      {%- if n == current -%}
+        <span aria-current="page">{{ n }}</span>
+      {%- else -%}
+        <a href="?{{ param }}={{ n }}{{ pp }}" data-page="{{ n }}" aria-label="{{ 'pagination.page' | t: number: n }}">{{ n }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if window_end < total -%}
+      {%- assign before_last = total | minus: 1 -%}
+      {%- if window_end < before_last -%}<span aria-hidden="true">&hellip;</span>{%- endif -%}
+      <a href="?{{ param }}={{ total }}{{ pp }}" data-page="{{ total }}">{{ total }}</a>
+    {%- endif -%}
+    {%- if current < total -%}
+      <a href="?{{ param }}={{ current | plus: 1 }}{{ pp }}" data-page="{{ current | plus: 1 }}" aria-label="{{ 'pagination.next' | t }}">&rsaquo;</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ page_title | default: store.name }}{% unless page_title contains store.name %} &ndash; {{ store.name }}{% endunless %}</title>
+  {%- if store.favicon.url != blank %}
+  <link rel="icon" href="{{ store.favicon.url }}">
+  {%- endif %}
+  {% render 'theme-settings' %}
+  <link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
+  {{ scripts }}
+  {{ content_for_header }}
+  <script type="module" src="{{ 'network-adapter.js' | asset_url }}" defer></script>
+  <script type="module" src="{{ 'theme.js' | asset_url }}" defer></script>
+</head>
+<body>
+  {{ content_for_body }}
+  <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+  {% sections 'header-group' %}
+  <main id="MainContent" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  {% render 'whatsapp-float' %}
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <script type="application/json" id="ThemeStrings">
+    {
+      "added": "{{ 'cart.added' | t }}",
+      "view_cart": "{{ 'cart.view_cart' | t }}",
+      "add_to_cart": "{{ 'products.add_to_cart' | t }}",
+      "sold_out": "{{ 'products.sold_out' | t }}",
+      "in_stock": "{{ 'products.in_stock' | t }}",
+      "account": "{{ 'header.my_account' | t }}",
+      "error": "{{ 'general.error' | t }}",
+      "wishlist_saved": "{{ 'wishlist.saved' | t }}",
+      "wishlist_login": "{{ 'wishlist.login' | t }}",
+      "sign_in": "{{ 'header.sign_in' | t }}",
+      "pause_video": "{{ 'hero.pause' | t }}",
+      "play_video": "{{ 'hero.play' | t }}"
+    }
+  </script>
+  {{ content_for_footer }}
+</body>
+</html>

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Zoho Commerce renders the secure checkout itself; the theme only places it.
+  content_for_checkout is the hosted checkout app markup.
+{%- endcomment -%}
+<section class="sec-{{ section.id }}">
+  <div class="container" style="padding-top:24px;padding-bottom:48px">
+    {%- if section.settings.heading != blank -%}<h1 class="page-title" style="padding-top:0">{{ section.settings.heading | escape }}</h1>{%- endif -%}
+    {{ content_for_checkout }}
+  </div>
+</section>
+<script>window.checkout_data = {{ checkout | json }};</script>
+
+{% schema %}
+{
+  "name": "Checkout",
+  "category": "Checkout",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+<div class="sec-{{ section.id }}">
+  <div class="container">
+    <h1 class="page-title">{{ 'account.title' | t }}</h1>
+    <nav class="account-nav" aria-label="{{ 'account.title' | t }}" style="justify-content:center;margin-bottom:24px" data-account-nav>
+      <a href="/account/profile">{{ 'account.profile' | t }}</a>
+      <a href="/account/orders">{{ 'account.orders' | t }}</a>
+      <a href="/account/addresses">{{ 'account.addresses' | t }}</a>
+      {%- if store.preferences.is_wishlist_enabled -%}<a href="/wishlists">{{ 'account.wishlist' | t }}</a>{%- endif -%}
+      {%- if store.preferences.is_quotes_enabled -%}<a href="/account/quotes">{{ 'account.quotes' | t }}</a>{%- endif -%}
+    </nav>
+  </div>
+</div>
+<script>
+  (function () {
+    var here = window.location.pathname.replace(/\/$/, '');
+    document.querySelectorAll('[data-account-nav] a').forEach(function (a) {
+      var path = a.getAttribute('href');
+      if (here === path || (path !== '/wishlists' && here.indexOf(path + '/') === 0)) a.setAttribute('aria-current', 'page');
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Account menu",
+  "category": "Account",
+  "settings": []
+}
+{% endschema %}

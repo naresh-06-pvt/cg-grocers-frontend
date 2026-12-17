@@ -1,0 +1,33 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "bold_1": "Free delivery", "text_1": "across Chennai on orders above ₹999", "link_1": { "display_name": "None", "handle": "" },
+        "bold_2": "9 AM – 9 PM", "text_2": "store open every day",
+        "bold_3": "98844 43064", "text_3": "call or WhatsApp",
+        "bg_color": "#231F20", "text_color": "#FAF7F0", "accent_color": "#C7A046"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo": { "url": "cg-logo.svg", "enable_customisation": false, "is_video": false },
+        "main_menu": { "display_name": "Default menu", "handle": "" },
+        "search_placeholder": "Search “cheese”",
+        "location_label": "Deliver to",
+        "location_text": "Chennai, 600018",
+        "all_label": "Shop all",
+        "all_link": { "display_name": "All products", "handle": "collections/all-products" },
+        "offers_label": "Offers",
+        "offers_link": { "display_name": "All products", "handle": "collections/all-products" },
+        "promo_image": { "url": "store-cheese.jpg", "enable_customisation": false, "is_video": false },
+        "promo_text": "The cheese counter at Poes Garden",
+        "promo_link": { "display_name": "All products", "handle": "collections/all-products" }
+      }
+    }
+  },
+  "order": ["announcement", "header"]
+}
