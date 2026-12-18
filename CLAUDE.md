@@ -62,3 +62,6 @@ Zoho docs show it, never from Shopify habit. Confirmed failures on the hosted ed
   `…\@zohofinance\commerce\ts-dist\mocks\page.js` was pointed at handle `our-stores`; original saved as `page.js.orig`).
   The theme ships the photo wall inside `pages/page.json`, restricted to that handle, so on Zoho the merchant only creates
   a page with handle `our-stores`.
+- `select` settings: options are `{ "value", "label" }`; the saved value (page JSON, defaults) is an object
+  `{ "display_name", "value" }` and is read in Liquid as `setting.value`. A plain string saved value raises
+  "The saved value for the … setting is invalid" in the editor. Never use an empty-string option value.

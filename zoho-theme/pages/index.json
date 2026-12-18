@@ -1495,7 +1495,10 @@
         "loc_one": "Poes Garden",
         "loc_two": "Palladium Mall",
         "show_tabs": false,
-        "start_with": "all",
+        "start_with": {
+          "display_name": "Location 2",
+          "value": "two"
+        },
         "link_label": "See all photos",
         "link": {
           "display_name": "Our stores",
@@ -1514,8 +1517,14 @@
               "is_video": false
             },
             "caption": "The entrance, Palladium Mall",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "p2": {
@@ -1527,8 +1536,14 @@
               "is_video": false
             },
             "caption": "Poes Garden storefront",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "p3": {
@@ -1540,8 +1555,14 @@
               "is_video": false
             },
             "caption": "Cheese counter, Palladium Mall",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "p4": {
@@ -1553,8 +1574,14 @@
               "is_video": false
             },
             "caption": "Fresh produce, Poes Garden",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "p5": {
@@ -1566,8 +1593,14 @@
               "is_video": false
             },
             "caption": "Bite café, Palladium Mall",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "p6": {
@@ -1579,8 +1612,14 @@
               "is_video": false
             },
             "caption": "Bite café, Poes Garden",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         }
       },

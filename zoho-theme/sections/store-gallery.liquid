@@ -1,7 +1,7 @@
 {%- comment -%} Store photo wall: photos as blocks, each tagged with one of two locations; optional tabs and a lightbox (theme.js). {%- endcomment -%}
 {% liquid
   assign s = section.settings
-  assign start_loc = s.start_with
+  assign start_loc = s.start_with.value | default: s.start_with | default: 'two'
   if s.show_tabs == false
     assign start_loc = 'all'
   endif
@@ -37,13 +37,15 @@
         unless img_src contains '://' or img_src == blank
           assign img_src = img_src | asset_url
         endunless
+        assign loc = b.location.value | default: b.location | default: 'one'
+        assign size = b.size.value | default: b.size | default: 'normal'
         assign loc_name = s.loc_one
-        if b.location == 'two'
+        if loc == 'two'
           assign loc_name = s.loc_two
         endif
       %}
       {%- if img_src != blank -%}
-      <figure class="loc-{{ b.location }} {{ b.size }}" data-full="{{ img_src }}" {{ block.zcommerce_attributes }}>
+      <figure class="loc-{{ loc }} size-{{ size }}" data-full="{{ img_src }}" {{ block.zcommerce_attributes }}>
         <img src="{{ img_src }}" alt="{{ b.caption | escape }}, {{ loc_name | escape }}" loading="lazy">
         <figcaption>{{ b.caption | escape }}<small>{{ loc_name | escape }}</small></figcaption>
       </figure>
@@ -65,7 +67,7 @@
     { "type": "text", "id": "loc_one", "label": "Location 1 name", "default": "Poes Garden" },
     { "type": "text", "id": "loc_two", "label": "Location 2 name", "default": "Palladium Mall" },
     { "type": "checkbox", "id": "show_tabs", "label": "Show location tabs", "default": true },
-    { "type": "select", "id": "start_with", "label": "Show first", "default": { "display_name": "Location 2", "value": "two" }, "options": [ { "display_name": "Location 2", "value": "two" }, { "display_name": "Location 1", "value": "one" } ] },
+    { "type": "select", "id": "start_with", "label": "Show first", "options": [ { "value": "two", "label": "Location 2" }, { "value": "one", "label": "Location 1" } ], "default": { "display_name": "Location 2", "value": "two" } },
     { "type": "text", "id": "link_label", "label": "Link text (top right, when not a page title)", "default": "See all photos" },
     { "type": "url", "id": "link", "label": "Link", "default": { "display_name": "None", "handle": "" } },
     { "type": "checkbox", "id": "show_addresses", "label": "Show address cards above the photos", "default": false },
@@ -87,8 +89,8 @@
       "settings": [
         { "type": "media_picker", "id": "image", "label": "Photo", "default": { "url": "store-palladium-sign.jpg", "enable_customisation": false, "is_video": false } },
         { "type": "text", "id": "caption", "label": "Caption", "default": "The entrance" },
-        { "type": "select", "id": "location", "label": "Location", "default": { "display_name": "Location 2", "value": "two" }, "options": [ { "display_name": "Location 1", "value": "one" }, { "display_name": "Location 2", "value": "two" } ] },
-        { "type": "select", "id": "size", "label": "Size in the grid", "default": { "display_name": "Normal", "value": "" }, "options": [ { "display_name": "Normal", "value": "" }, { "display_name": "Wide (2 columns)", "value": "wide" }, { "display_name": "Tall (2 rows)", "value": "tall" } ] }
+        { "type": "select", "id": "location", "label": "Location", "options": [ { "value": "one", "label": "Location 1" }, { "value": "two", "label": "Location 2" } ], "default": { "display_name": "Location 2", "value": "two" } },
+        { "type": "select", "id": "size", "label": "Size in the grid", "options": [ { "value": "normal", "label": "Normal" }, { "value": "wide", "label": "Wide (2 columns)" }, { "value": "tall", "label": "Tall (2 rows)" } ], "default": { "display_name": "Normal", "value": "normal" } }
       ]
     }
   ],

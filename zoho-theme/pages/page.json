@@ -16,7 +16,10 @@
         "loc_one": "Poes Garden",
         "loc_two": "Palladium Mall",
         "show_tabs": true,
-        "start_with": "two",
+        "start_with": {
+          "display_name": "Location 2",
+          "value": "two"
+        },
         "link_label": "",
         "link": {
           "display_name": "None",
@@ -49,8 +52,14 @@
               "is_video": false
             },
             "caption": "The shop floor",
-            "location": "two",
-            "size": "wide"
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
+            }
           }
         },
         "pal2": {
@@ -62,8 +71,14 @@
               "is_video": false
             },
             "caption": "Artisan cheese counter",
-            "location": "two",
-            "size": "tall"
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Tall (2 rows)",
+              "value": "tall"
+            }
           }
         },
         "pal3": {
@@ -75,8 +90,14 @@
               "is_video": false
             },
             "caption": "Bite, grab & go",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "pal4": {
@@ -88,8 +109,14 @@
               "is_video": false
             },
             "caption": "Frozen & chilled",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "pal5": {
@@ -101,8 +128,14 @@
               "is_video": false
             },
             "caption": "Health, noodles, beverages",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "pal6": {
@@ -114,8 +147,14 @@
               "is_video": false
             },
             "caption": "Cheese board at the launch",
-            "location": "two",
-            "size": "wide"
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
+            }
           }
         },
         "pal7": {
@@ -127,8 +166,14 @@
               "is_video": false
             },
             "caption": "Chocolates & snacks",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "pal8": {
@@ -140,8 +185,14 @@
               "is_video": false
             },
             "caption": "Fresh sandwiches at Bite",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "pal9": {
@@ -153,8 +204,14 @@
               "is_video": false
             },
             "caption": "The entrance",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "pal10": {
@@ -166,8 +223,14 @@
               "is_video": false
             },
             "caption": "World aisle",
-            "location": "two",
-            "size": ""
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "alw1": {
@@ -179,8 +242,14 @@
               "is_video": false
             },
             "caption": "Kasthuri Rangan Road, Poes Garden",
-            "location": "one",
-            "size": "wide"
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
+            }
           }
         },
         "alw2": {
@@ -192,8 +261,14 @@
               "is_video": false
             },
             "caption": "Fresh produce",
-            "location": "one",
-            "size": "tall"
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Tall (2 rows)",
+              "value": "tall"
+            }
           }
         },
         "alw3": {
@@ -205,8 +280,14 @@
               "is_video": false
             },
             "caption": "The cheese counter",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "alw4": {
@@ -218,8 +299,14 @@
               "is_video": false
             },
             "caption": "Bite café",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "alw5": {
@@ -231,8 +318,14 @@
               "is_video": false
             },
             "caption": "Dairy & chilled",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "alw6": {
@@ -244,8 +337,14 @@
               "is_video": false
             },
             "caption": "Open till 9 PM",
-            "location": "one",
-            "size": "wide"
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
+            }
           }
         },
         "alw7": {
@@ -257,8 +356,14 @@
               "is_video": false
             },
             "caption": "Sauces & condiments",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         },
         "alw8": {
@@ -270,8 +375,14 @@
               "is_video": false
             },
             "caption": "World snacks",
-            "location": "one",
-            "size": ""
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
           }
         }
       },
