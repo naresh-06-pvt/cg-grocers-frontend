@@ -7,7 +7,7 @@
         "narrow": true
       }
     },
-    "store_photos": {
+    "our_stores_wall": {
       "type": "store-gallery",
       "settings": {
         "heading": "Inside Chennai Grocers",
@@ -43,7 +43,7 @@
         "only_on_handle": "our-stores"
       },
       "blocks": {
-        "pal1": {
+        "wall_pal1": {
           "type": "photo",
           "settings": {
             "image": {
@@ -62,7 +62,7 @@
             }
           }
         },
-        "pal2": {
+        "wall_pal2": {
           "type": "photo",
           "settings": {
             "image": {
@@ -81,7 +81,7 @@
             }
           }
         },
-        "pal3": {
+        "wall_pal3": {
           "type": "photo",
           "settings": {
             "image": {
@@ -100,7 +100,7 @@
             }
           }
         },
-        "pal4": {
+        "wall_pal4": {
           "type": "photo",
           "settings": {
             "image": {
@@ -119,7 +119,7 @@
             }
           }
         },
-        "pal5": {
+        "wall_pal5": {
           "type": "photo",
           "settings": {
             "image": {
@@ -138,7 +138,7 @@
             }
           }
         },
-        "pal6": {
+        "wall_pal6": {
           "type": "photo",
           "settings": {
             "image": {
@@ -157,7 +157,7 @@
             }
           }
         },
-        "pal7": {
+        "wall_pal7": {
           "type": "photo",
           "settings": {
             "image": {
@@ -176,7 +176,7 @@
             }
           }
         },
-        "pal8": {
+        "wall_pal8": {
           "type": "photo",
           "settings": {
             "image": {
@@ -195,7 +195,7 @@
             }
           }
         },
-        "pal9": {
+        "wall_pal9": {
           "type": "photo",
           "settings": {
             "image": {
@@ -214,7 +214,7 @@
             }
           }
         },
-        "pal10": {
+        "wall_pal10": {
           "type": "photo",
           "settings": {
             "image": {
@@ -233,7 +233,7 @@
             }
           }
         },
-        "alw1": {
+        "wall_alw1": {
           "type": "photo",
           "settings": {
             "image": {
@@ -252,7 +252,7 @@
             }
           }
         },
-        "alw2": {
+        "wall_alw2": {
           "type": "photo",
           "settings": {
             "image": {
@@ -271,7 +271,7 @@
             }
           }
         },
-        "alw3": {
+        "wall_alw3": {
           "type": "photo",
           "settings": {
             "image": {
@@ -290,7 +290,7 @@
             }
           }
         },
-        "alw4": {
+        "wall_alw4": {
           "type": "photo",
           "settings": {
             "image": {
@@ -309,7 +309,7 @@
             }
           }
         },
-        "alw5": {
+        "wall_alw5": {
           "type": "photo",
           "settings": {
             "image": {
@@ -328,7 +328,7 @@
             }
           }
         },
-        "alw6": {
+        "wall_alw6": {
           "type": "photo",
           "settings": {
             "image": {
@@ -347,7 +347,7 @@
             }
           }
         },
-        "alw7": {
+        "wall_alw7": {
           "type": "photo",
           "settings": {
             "image": {
@@ -366,7 +366,7 @@
             }
           }
         },
-        "alw8": {
+        "wall_alw8": {
           "type": "photo",
           "settings": {
             "image": {
@@ -387,29 +387,29 @@
         }
       },
       "block_order": [
-        "pal1",
-        "pal2",
-        "pal3",
-        "pal4",
-        "pal5",
-        "pal6",
-        "pal7",
-        "pal8",
-        "pal9",
-        "pal10",
-        "alw1",
-        "alw2",
-        "alw3",
-        "alw4",
-        "alw5",
-        "alw6",
-        "alw7",
-        "alw8"
+        "wall_pal1",
+        "wall_pal2",
+        "wall_pal3",
+        "wall_pal4",
+        "wall_pal5",
+        "wall_pal6",
+        "wall_pal7",
+        "wall_pal8",
+        "wall_pal9",
+        "wall_pal10",
+        "wall_alw1",
+        "wall_alw2",
+        "wall_alw3",
+        "wall_alw4",
+        "wall_alw5",
+        "wall_alw6",
+        "wall_alw7",
+        "wall_alw8"
       ]
     }
   },
   "order": [
     "main",
-    "store_photos"
+    "our_stores_wall"
   ]
 }
