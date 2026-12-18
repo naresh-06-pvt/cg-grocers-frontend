@@ -1364,22 +1364,55 @@
     "bite": {
       "type": "bite-band",
       "settings": {
-        "image": {
-          "url": "store-bite.jpg",
-          "enable_customisation": false,
-          "is_video": false
-        },
-        "image_alt": "Bite café counter inside Chennai Grocers",
-        "tag": "Inside the store",
-        "heading": "Grab a Bite at Chennai Grocers",
-        "text": "Espresso, mocha latte, mango matcha, tofu kimchi sandwiches and fresh bakes at our in-store café, No 51 Kasthuri Rangan Road, Poes Garden.",
-        "button_label": "Find the store",
-        "link": {
-          "display_name": "None",
-          "handle": ""
-        },
+        "tag": "Bite by Chennai Grocers",
+        "heading": "Grab a Bite at either store",
+        "text": "Espresso, mocha latte, mango matcha, tofu kimchi sandwiches and fresh bakes at our in-store cafés.",
         "anchor": "bite"
-      }
+      },
+      "blocks": {
+        "poes": {
+          "type": "location",
+          "settings": {
+            "image": {
+              "url": "store-bite.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "image_alt": "Bite café counter at Chennai Grocers, Poes Garden",
+            "name": "Poes Garden, Alwarpet",
+            "address": "No 51 Kasthuri Rangan Road, Poes Garden, Chennai 600018",
+            "hours": "Open 9 AM – 9 PM, every day",
+            "button_label": "Find on map",
+            "link": {
+              "display_name": "Google Maps",
+              "handle": "https://maps.google.com/?q=Chennai+Grocers+Poes+Garden"
+            }
+          }
+        },
+        "palladium": {
+          "type": "location",
+          "settings": {
+            "image": {
+              "url": "store-bite-palladium.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "image_alt": "Bite café and Chennai Grocers at Palladium Mall",
+            "name": "Palladium Mall, Velachery",
+            "address": "Chennai Grocers, Palladium Mall, Velachery, Chennai",
+            "hours": "Open mall hours, every day",
+            "button_label": "Find on map",
+            "link": {
+              "display_name": "Google Maps",
+              "handle": "https://maps.google.com/?q=Chennai+Grocers+Palladium+Mall+Chennai"
+            }
+          }
+        }
+      },
+      "block_order": [
+        "poes",
+        "palladium"
+      ]
     },
     "facts": {
       "type": "value-props",

@@ -245,14 +245,20 @@ ul{list-style:none;margin:0;padding:0}
 @media (max-width:960px){.props{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- bite band ---------- */
-.bite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--r-lg);overflow:hidden;background:var(--c-ink);color:var(--c-cream);min-height:380px}
-.bite img{width:100%;height:100%;object-fit:cover}
-.bite .copy{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-4);align-items:flex-start}
-.bite h2{color:var(--c-white);font-size:var(--fs-3xl);max-width:16ch}
-.bite p{color:rgba(250,247,240,.85);max-width:44ch;font-size:var(--fs-lg);line-height:1.5}
+.bite{display:grid;gap:var(--sp-6);border-radius:var(--r-lg);background:var(--c-ink);color:var(--c-cream);padding:clamp(24px,3.5vw,48px)}
+.bite-head{display:flex;flex-direction:column;gap:var(--sp-2);max-width:60ch}
+.bite h2{color:var(--c-white);font-size:var(--fs-3xl);max-width:18ch}
+.bite-head p{color:rgba(250,247,240,.85);font-size:var(--fs-lg);line-height:1.5}
 .bite .tag{color:var(--c-mustard);font-weight:600;font-size:var(--fs-sm)}
-.bite .btn{margin-top:var(--sp-2)}
-@media (max-width:760px){.bite{grid-template-columns:1fr}.bite img{max-height:260px}}
+.bite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5)}
+.bite-card{display:grid;grid-template-rows:auto 1fr;border-radius:var(--r-md);overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.bite-card img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;display:block}
+.bite-card .copy{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-2);align-items:flex-start}
+.bite-card h3{color:var(--c-white);font-size:var(--fs-xl);margin:0}
+.bite-card p{color:rgba(250,247,240,.85);line-height:1.5;margin:0}
+.bite-card .meta{color:var(--c-mustard);font-size:var(--fs-sm);font-weight:600}
+.bite-card .btn{margin-top:var(--sp-2)}
+@media (max-width:760px){.bite-grid{grid-template-columns:1fr}}
 
 /* ---------- footer ---------- */
 .footer{background:var(--c-cream);border-top:1px solid var(--c-line);margin-top:40px}
