@@ -1,5 +1,5 @@
 {%- comment -%} A scrolling row of product cards from one collection or category (max 24, so the page never loops over a whole catalogue). {%- endcomment -%}
-{%- liquid
+{% liquid
   assign s = section.settings
   if s.source.value == 'category'
     assign source = s.category
@@ -8,7 +8,7 @@
   endif
   assign products = source.products
   assign view_all = s.link.handle | default: source.url
--%}
+%}
 <section class="container section-tight reveal sec-{{ section.id }}">
   <div class="section-head">
     <div>

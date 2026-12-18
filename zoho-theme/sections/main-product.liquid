@@ -1,4 +1,4 @@
-{%- liquid
+{% liquid
   assign s = section.settings
   assign brand = product.brand | default: product.vendor
   assign has_specs = false
@@ -6,7 +6,7 @@
     assign has_specs = true
   endif
   assign cat = product.categories.first | default: product.category
--%}
+%}
 <section class="sec-{{ section.id }}" data-product>
   <div class="container">
     {%- if s.show_breadcrumb -%}

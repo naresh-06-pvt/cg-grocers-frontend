@@ -6,7 +6,7 @@
   "customisation" is enabled.
   Params: media (required), alt, loading ('lazy' | 'eager'), width, height
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign m = media
   assign is_video = media.is_video
   if media.video.url != blank
@@ -25,7 +25,7 @@
     assign opacity = opacity | divided_by: 100.0
   endif
   assign alt_text = m.alt_text | default: m.alt | default: alt
--%}
+%}
 {%- if src != blank -%}
   {%- if is_video -%}
     <video src="{{ src }}" autoplay muted loop playsinline preload="metadata"></video>

@@ -10,7 +10,7 @@
   </div>
   <div class="cat-grid">
     {%- for block in section.blocks -%}
-      {%- liquid
+      {% liquid
         assign b = block.settings
         assign cat = b.category
         assign href = b.link.handle | default: cat.url | default: '#' | relative_url
@@ -19,7 +19,7 @@
         unless img_src contains '://' or img_src == blank
           assign img_src = img_src | asset_url
         endunless
-      -%}
+      %}
       <a class="cat-tile" href="{{ href }}" {{ block.zcommerce_attributes }}>
         {%- if img_src != blank -%}
           <img src="{{ img_src }}" alt="" width="300" height="300" loading="lazy">

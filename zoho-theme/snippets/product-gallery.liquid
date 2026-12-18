@@ -1,8 +1,8 @@
 {%- comment -%} Product image gallery with thumbnails. Params: product {%- endcomment -%}
-{%- liquid
+{% liquid
   assign media_list = product.media | default: product.images
   assign first = media_list.first | default: product.cover_media
--%}
+%}
 <div class="product__gallery" data-gallery>
   <div class="product__main-media" style="position:relative">
     {%- if first.url != blank -%}

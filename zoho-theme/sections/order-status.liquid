@@ -1,11 +1,11 @@
 {%- comment -%} Guest order page (/orders/{id}) and payment result page (/paymentstatus/{id}). {%- endcomment -%}
-{%- liquid
+{% liquid
   assign order = payment_status | default: orders
   assign failed = false
   if order.payment_status == 'failed' or order.status == 'failed'
     assign failed = true
   endif
--%}
+%}
 <section class="sec-{{ section.id }}">
   <div class="container narrow page-body">
     <h1 class="page-title">{% if failed %}{{ 'payment.failed_title' | t }}{% else %}{{ section.settings.heading | escape }}{% endif %}</h1>

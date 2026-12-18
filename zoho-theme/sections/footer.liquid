@@ -1,5 +1,5 @@
 {%- comment -%} Footer: about column (logo, text, social), up to three link columns, then the meta line. {%- endcomment -%}
-{%- liquid
+{% liquid
   assign s = section.settings
   assign logo_src = s.logo.url | default: s.logo.image.url
   if logo_src == blank
@@ -9,7 +9,7 @@
     assign logo_src = logo_src | asset_url
   endunless
   assign wa_href = 'https://wa.me/' | append: settings.whatsapp_number
--%}
+%}
 <footer class="footer sec-{{ section.id }}">
   <div class="container footer-grid">
     <div class="about">

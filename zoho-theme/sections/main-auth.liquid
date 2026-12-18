@@ -2,7 +2,7 @@
   Sign in / sign up / forgot password. Zoho Commerce hosts the secure
   customer-portal forms; this page sends the shopper there.
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign mode = section.settings.mode.value | default: 'signin'
   assign portal = store.customer_portal
   case mode
@@ -22,7 +22,7 @@
       assign button_key = 'auth.sign_in_button'
       assign target = portal.signin_url
   endcase
--%}
+%}
 <section class="sec-{{ section.id }}">
   <div class="container">
     <h1 class="page-title">{{ title_key | t }}</h1>

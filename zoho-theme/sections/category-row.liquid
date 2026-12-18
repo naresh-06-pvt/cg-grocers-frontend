@@ -5,7 +5,7 @@
   {%- endif -%}
   <div class="cat-row">
     {%- for block in section.blocks -%}
-      {%- liquid
+      {% liquid
         assign b = block.settings
         assign cat = b.category
         assign href = b.link.handle | default: cat.url | default: '#' | relative_url
@@ -14,7 +14,7 @@
         unless img_src contains '://' or img_src == blank
           assign img_src = img_src | asset_url
         endunless
-      -%}
+      %}
       <a href="{{ href }}" {{ block.zcommerce_attributes }}>
         <span class="ring">
           {%- if img_src != blank -%}

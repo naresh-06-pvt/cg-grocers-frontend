@@ -4,7 +4,7 @@
   media object's `resolutions` list; falls back to the original image.
   Params: media, width
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign best = ''
   for r in media.resolutions
     if best == '' and r.width >= width
@@ -14,5 +14,5 @@
   if best == ''
     assign best = media | image_url
   endif
--%}
+%}
 {{- best -}}

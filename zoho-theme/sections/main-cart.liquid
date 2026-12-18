@@ -1,4 +1,4 @@
-{%- liquid
+{% liquid
   assign s = section.settings
   assign is_quote = false
   if s.mode.value == 'quote'
@@ -14,7 +14,7 @@
       assign has_discount = true
     endif
   endfor
--%}
+%}
 <section class="sec-{{ section.id }}">
   <div class="container">
     <h1 class="page-title">{{ s.heading | escape }}</h1>
@@ -22,14 +22,14 @@
       <div class="cart" data-cart>
         <ul class="cart-items" role="list">
           {%- for item in c.items -%}
-            {%- liquid
+            {% liquid
               assign v = item.selected_variant
               assign img = v.cover_media | default: item.product.cover_media
               assign on_sale = false
               if item.label_rate > item.rate
                 assign on_sale = true
               endif
-            -%}
+            %}
             <li class="cart-item">
               <a class="cart-item__media" href="{{ item.product.url }}">
                 {%- if img.url != blank -%}<img src="{% render 'img-src', media: img, width: 220 %}" alt="{{ item.product.title | escape }}" width="110" height="110" loading="lazy">{%- endif -%}

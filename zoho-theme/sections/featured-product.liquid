@@ -1,7 +1,7 @@
-{%- liquid
+{% liquid
   assign s = section.settings
   assign featured = s.product
--%}
+%}
 {%- if featured != blank and featured.id != blank -%}
 <section class="section sec-{{ section.id }}{% if s.cream_bg %} section--cream{% endif %}" data-product>
   <div class="container product">

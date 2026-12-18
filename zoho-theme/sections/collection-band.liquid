@@ -3,7 +3,7 @@
   product row from one category or collection. Chips come from the chip blocks,
   or from the category's own sub-categories when no chip blocks are added.
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign s = section.settings
   if s.source.value == 'category'
     assign source = s.category
@@ -12,7 +12,7 @@
   endif
   assign products = source.products
   assign button_url = s.button_link.handle | default: source.url | default: 'collections/all-products'
--%}
+%}
 <section class="container section-tight reveal sec-{{ section.id }}">
   <div class="coll-band band-{{ s.colour.value | default: 'mustard' }}">
     <div class="intro">

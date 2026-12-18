@@ -3,7 +3,7 @@
   The menu bar and every mega menu come from the Zoho menu the merchant picks
   (menu > menu items > child items), so nothing here loops over products.
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign s = section.settings
   assign nav = s.main_menu.menu_items | default: menu.menu_items
   assign logo_src = s.logo.url | default: s.logo.image.url
@@ -21,7 +21,7 @@
   unless promo_src contains '://' or promo_src == blank
     assign promo_src = promo_src | asset_url
   endunless
--%}
+%}
 <header class="header sec-{{ section.id }}" data-header>
   <div class="container header-main">
     <button class="menu-toggle" type="button" aria-controls="NavDrawer" aria-expanded="false" data-drawer-open="NavDrawer">

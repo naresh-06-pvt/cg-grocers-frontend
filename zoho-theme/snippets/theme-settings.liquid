@@ -2,7 +2,7 @@
   Turns theme settings (settings/theme.json) into the CSS custom properties that
   style.css reads. Brand tokens mirror site/css/tokens.css of the static build.
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign heading_font = settings.heading_font.value | default: settings.heading_font | default: 'Outfit'
   assign body_font = settings.body_font.value | default: settings.body_font | default: 'Montserrat'
   assign font_families = heading_font | append: ':wght@600;700'
@@ -12,7 +12,7 @@
     assign font_families = heading_font | append: ':wght@400;500;600;700'
   endif
   assign font_families = font_families | replace: ' ', '+'
--%}
+%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ font_families }}&display=swap">

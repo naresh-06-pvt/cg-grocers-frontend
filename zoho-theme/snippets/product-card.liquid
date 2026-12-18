@@ -2,7 +2,7 @@
   Product card (home rows, listing grid, search, cart "saved for later").
   Params: product (required), lazy (default true)
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign variant = product.initial_variant | default: product.variants.first
   assign brand = product.brand | default: product.vendor
   assign on_sale = false
@@ -20,7 +20,7 @@
   if lazy == false
     assign loading = 'eager'
   endif
--%}
+%}
 <article class="card" data-product-id="{{ product.id }}">
   <div class="media">
     <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">

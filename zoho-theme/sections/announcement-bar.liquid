@@ -1,11 +1,11 @@
 {%- comment -%} Dark strip above the header: up to three short messages (only the first shows on phones). {%- endcomment -%}
-{%- liquid
+{% liquid
   assign s = section.settings
   assign has_text = false
   if s.text_1 != blank or s.text_2 != blank or s.text_3 != blank
     assign has_text = true
   endif
--%}
+%}
 {%- if has_text -%}
 <div class="announce sec-{{ section.id }}">
   {%- if s.text_1 != blank -%}<span>{% if s.link_1.handle != blank %}<a href="{{ s.link_1.handle | relative_url }}">{% endif %}{% if s.bold_1 != blank %}<b>{{ s.bold_1 | escape }}</b> {% endif %}{{ s.text_1 | escape }}{% if s.link_1.handle != blank %}</a>{% endif %}</span>{%- endif -%}

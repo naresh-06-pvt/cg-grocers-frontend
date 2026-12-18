@@ -2,13 +2,13 @@
 <section class="container section-tight reveal sec-{{ section.id }}">
   <div class="promo-duo">
     {%- for block in section.blocks -%}
-      {%- liquid
+      {% liquid
         assign b = block.settings
         assign img_src = b.image.url | default: b.image.image.url
         unless img_src contains '://' or img_src == blank
           assign img_src = img_src | asset_url
         endunless
-      -%}
+      %}
       <a class="promo" href="{{ b.link.handle | default: 'collections/all-products' | relative_url }}" {{ block.zcommerce_attributes }}>
         {%- if img_src != blank -%}<img src="{{ img_src }}" alt="" loading="lazy">{%- endif -%}
         <div class="copy">

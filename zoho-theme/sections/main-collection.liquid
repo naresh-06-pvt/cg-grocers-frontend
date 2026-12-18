@@ -5,7 +5,7 @@
   Otherwise it stays hidden (its space is kept) until the endless scroll has loaded the last page and theme.js
   writes the real number.
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign s = section.settings
   assign is_search = false
   assign page_type = s.page_type.value | default: 'auto'
@@ -61,7 +61,7 @@
   elsif source.handle != blank
     assign listing_url = '/collections/' | append: source.handle
   endif
--%}
+%}
 <section class="sec-{{ section.id }}">
   <div class="container">
     <nav class="crumb" aria-label="Breadcrumb">

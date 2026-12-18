@@ -5,7 +5,7 @@
   picker in the editor (theme assets cannot hold .mp4 files); until then the
   poster picture shows.
 {%- endcomment -%}
-{%- liquid
+{% liquid
   assign s = section.settings
   assign media = s.media
   assign media_src = media.url | default: media.video.url | default: media.image.url
@@ -27,7 +27,7 @@
   unless logo_src contains '://' or logo_src == blank
     assign logo_src = logo_src | asset_url
   endunless
--%}
+%}
 {%- if s.show_intro -%}
 <div class="site-intro" data-intro aria-hidden="true"><div class="intro-brand">{% if logo_src != blank %}<img src="{{ logo_src }}" alt="">{% endif %}<span class="intro-word">{{ s.intro_text | default: store.name | escape }}</span></div></div>
 {%- endif -%}
