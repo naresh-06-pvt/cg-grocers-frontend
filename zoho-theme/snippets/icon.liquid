@@ -1,6 +1,6 @@
-{%- comment -%} Inline SVG icons. Usage: {% render 'icon', name: 'cart' %} (optional: class) {%- endcomment -%}
-{%- assign icon_class = class | default: 'icon' -%}
-{%- case name -%}
+{%- comment -%} Inline SVG icons. Usage: {% assign ic = 'cart' %}{% render 'icon', icon: ic %} (optional: icon_class via a variable too). On the hosted store a string literal passed to render arrives EMPTY (the CLI preview passes it); only variables arrive. {%- endcomment -%}
+{%- assign icon_class = icon_class | default: 'icon' -%}
+{%- case icon -%}
   {%- when 'heart' -%}
     <svg class="{{ icon_class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
   {%- when 'truck' -%}

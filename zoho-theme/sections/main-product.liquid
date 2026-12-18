@@ -25,21 +25,21 @@
         {% render 'product-form', product: product, form_id: 'ProductForm', show_buy_now: s.show_buy_now, show_whatsapp: s.show_whatsapp, whatsapp_label: s.whatsapp_label, show_tax_note: s.show_tax_note, show_wishlist: true %}
         {%- if s.delivery_1 != blank or s.delivery_2 != blank or s.delivery_3 != blank -%}
           <div class="delivery">
-            {%- if s.delivery_1 != blank -%}<div>{% render 'icon', name: 'truck' %}<span><b>{{ s.delivery_1_bold | escape }}</b> {{ s.delivery_1 | escape }}</span></div>{%- endif -%}
-            {%- if s.delivery_2 != blank -%}<div>{% render 'icon', name: 'pin' %}<span><b>{{ s.delivery_2_bold | escape }}</b> {{ s.delivery_2 | escape }}</span></div>{%- endif -%}
-            {%- if s.delivery_3 != blank -%}<div>{% render 'icon', name: 'chat' %}<span><b>{{ s.delivery_3_bold | escape }}</b> {{ s.delivery_3 | escape }}</span></div>{%- endif -%}
+            {%- if s.delivery_1 != blank -%}<div>{% assign ic = 'truck' %}{% render 'icon', icon: ic %}<span><b>{{ s.delivery_1_bold | escape }}</b> {{ s.delivery_1 | escape }}</span></div>{%- endif -%}
+            {%- if s.delivery_2 != blank -%}<div>{% assign ic = 'pin' %}{% render 'icon', icon: ic %}<span><b>{{ s.delivery_2_bold | escape }}</b> {{ s.delivery_2 | escape }}</span></div>{%- endif -%}
+            {%- if s.delivery_3 != blank -%}<div>{% assign ic = 'chat' %}{% render 'icon', icon: ic %}<span><b>{{ s.delivery_3_bold | escape }}</b> {{ s.delivery_3 | escape }}</span></div>{%- endif -%}
           </div>
         {%- endif -%}
         <div class="accordion">
           {%- if product.description != blank or product.short_description != blank -%}
             <details{% if s.open_description %} open{% endif %}>
-              <summary>{{ 'products.description' | t }} {% render 'icon', name: 'chevron' %}</summary>
+              <summary>{{ 'products.description' | t }} {% assign ic = 'chevron' %}{% render 'icon', icon: ic %}</summary>
               <div class="accordion__content rte">{{ product.description | default: product.short_description }}</div>
             </details>
           {%- endif -%}
           {%- if has_specs -%}
             <details>
-              <summary>{{ 'products.specifications' | t }} {% render 'icon', name: 'chevron' %}</summary>
+              <summary>{{ 'products.specifications' | t }} {% assign ic = 'chevron' %}{% render 'icon', icon: ic %}</summary>
               <div class="accordion__content">
                 {%- for group in product.specification_group -%}
                   {%- if group.name != blank -%}<h3 style="font-size:var(--fs-md);margin-bottom:8px">{{ group.name | escape }}</h3>{%- endif -%}
@@ -54,7 +54,7 @@
           {%- endif -%}
           {%- if s.returns_text != blank -%}
             <details>
-              <summary>{{ s.returns_title | escape }} {% render 'icon', name: 'chevron' %}</summary>
+              <summary>{{ s.returns_title | escape }} {% assign ic = 'chevron' %}{% render 'icon', icon: ic %}</summary>
               <div class="accordion__content">{{ s.returns_text | escape }}</div>
             </details>
           {%- endif -%}

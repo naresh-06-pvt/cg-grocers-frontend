@@ -27,7 +27,7 @@
       {%- if img.url != blank -%}
         <img src="{% render 'img-src', media: img, width: 400 %}" alt="" width="400" height="400" loading="{{ loading }}">
       {%- else -%}
-        <span class="no-image">{% render 'icon', name: 'image' %}</span>
+        <span class="no-image">{% assign ic = 'image' %}{% render 'icon', icon: ic %}</span>
       {%- endif -%}
     </a>
     <div class="tags">
@@ -37,7 +37,7 @@
         <span class="tag-pill off">{{ 'products.percent_off' | t | replace: '[percent]', saving }}</span>
       {%- endif -%}
     </div>
-    <button class="wish" type="button" data-wish data-variant-id="{{ variant.id }}" aria-label="{{ 'wishlist.save' | t }}: {{ product.title | escape }}">{% render 'icon', name: 'heart' %}</button>
+    <button class="wish" type="button" data-wish data-variant-id="{{ variant.id }}" aria-label="{{ 'wishlist.save' | t }}: {{ product.title | escape }}">{% assign ic = 'heart' %}{% render 'icon', icon: ic %}</button>
   </div>
   <div class="body">
     <span class="brand">{% if brand != blank %}{{ brand | escape }}{% else %}{{ store.name | escape }}{% endif %}</span>

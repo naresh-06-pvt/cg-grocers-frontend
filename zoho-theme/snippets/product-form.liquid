@@ -56,7 +56,7 @@
     {%- if available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
   </button>
   {%- if show_wishlist -%}
-    <button class="wish-lg" type="button" data-wish data-variant-id="{{ variant.id }}" aria-label="{{ 'wishlist.save' | t }}">{% render 'icon', name: 'heart' %}</button>
+    <button class="wish-lg" type="button" data-wish data-variant-id="{{ variant.id }}" aria-label="{{ 'wishlist.save' | t }}">{% assign ic = 'heart' %}{% render 'icon', icon: ic %}</button>
   {%- endif -%}
   {%- if show_buy_now -%}
     <button class="btn btn--outline btn--buy" type="button" data-buy-btn{% unless available %} disabled{% endunless %}>{{ 'products.buy_now' | t }}</button>
@@ -65,7 +65,7 @@
 
 {%- if show_whatsapp and settings.whatsapp_number != blank -%}
   <a class="btn btn--whatsapp btn--block" href="{{ wa_href }}" target="_blank" rel="noopener">
-    {% if whatsapp_label != blank %}{{ whatsapp_label | escape }}{% else %}{{ 'products.order_whatsapp' | t }}{% endif %} {% render 'icon', name: 'whatsapp', class: 'icon icon--sm' %}
+    {% if whatsapp_label != blank %}{{ whatsapp_label | escape }}{% else %}{{ 'products.order_whatsapp' | t }}{% endif %} {% assign ic = 'whatsapp' %}{% assign icc = 'icon icon--sm' %}{% render 'icon', icon: ic, icon_class: icc %}
   </a>
 {%- endif -%}
 

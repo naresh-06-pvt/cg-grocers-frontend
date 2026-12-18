@@ -25,7 +25,7 @@
 <header class="header sec-{{ section.id }}" data-header>
   <div class="container header-main">
     <button class="menu-toggle" type="button" aria-controls="NavDrawer" aria-expanded="false" data-drawer-open="NavDrawer">
-      {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'header.menu' | t }}</span>
+      {% assign ic = 'menu' %}{% render 'icon', icon: ic %}<span class="visually-hidden">{{ 'header.menu' | t }}</span>
     </button>
     <a class="logo" href="{{ routes.root_url | default: '/' }}" aria-label="{{ store.name | escape }}">
       {%- if logo_src != blank -%}
@@ -129,7 +129,7 @@
   <div class="nav-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'header.menu' | t }}">
     <div class="nav-drawer__close">
       {%- if logo_src != blank -%}<img src="{{ logo_src }}" alt="">{%- endif -%}
-      <button class="menu-toggle" type="button" data-drawer-close style="display:inline-flex">{% render 'icon', name: 'close' %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
+      <button class="menu-toggle" type="button" data-drawer-close style="display:inline-flex">{% assign ic = 'close' %}{% render 'icon', icon: ic %}<span class="visually-hidden">{{ 'general.close' | t }}</span></button>
     </div>
     <ul class="mobile-nav">
       <li><a href="{{ all_url }}">{{ s.all_label | escape }}</a></li>

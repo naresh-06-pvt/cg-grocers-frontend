@@ -4,7 +4,7 @@
     {%- for block in section.blocks -%}
       {%- assign b = block.settings -%}
       <div class="prop" {{ block.zcommerce_attributes }}>
-        <i style="background:var(--c-{{ b.colour.value | default: 'green' }})">{% render 'icon', name: b.icon.value %}</i>
+        <i style="background:var(--c-{{ b.colour.value | default: 'green' }})">{% assign ic = b.icon.value %}{% render 'icon', icon: ic %}</i>
         <div><b>{{ b.title | escape }}</b><span>{{ b.text | escape }}</span></div>
       </div>
     {%- endfor -%}

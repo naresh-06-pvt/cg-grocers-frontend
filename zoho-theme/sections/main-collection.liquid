@@ -82,7 +82,7 @@
         {%- endif -%}
       </div>
       {%- if show_filters -%}
-        <button class="btn btn-outline btn-sm filter-toggle" type="button" aria-expanded="false" aria-controls="Filters-{{ section.id }}" data-toggle-open="Filters-{{ section.id }}">{% render 'icon', name: 'filter', class: 'icon icon--sm' %} {{ 'collections.filter' | t }}</button>
+        <button class="btn btn-outline btn-sm filter-toggle" type="button" aria-expanded="false" aria-controls="Filters-{{ section.id }}" data-toggle-open="Filters-{{ section.id }}">{% assign ic = 'filter' %}{% assign icc = 'icon icon--sm' %}{% render 'icon', icon: ic, icon_class: icc %} {{ 'collections.filter' | t }}</button>
       {%- endif -%}
     </div>
     {%- if is_search -%}
@@ -111,7 +111,7 @@
             {%- for filter in filters -%}
               {%- if filter.values.size > 0 -%}
                 <details class="filter-group"{% unless filter.collapse_by_default %} open{% endunless %}>
-                  <summary>{{ filter.label | default: filter.name | escape }} {% render 'icon', name: 'chevron' %}</summary>
+                  <summary>{{ filter.label | default: filter.name | escape }} {% assign ic = 'chevron' %}{% render 'icon', icon: ic %}</summary>
                   <div class="filter-group__body">
                     {%- if filter.values.size > 12 -%}
                       <input class="input filter-search" type="search" placeholder="{{ 'collections.search_filter' | t }} {{ filter.label | default: filter.name | escape }}" aria-label="{{ 'collections.search_filter' | t }} {{ filter.label | default: filter.name | escape }}" data-filter-search data-no-autosubmit>

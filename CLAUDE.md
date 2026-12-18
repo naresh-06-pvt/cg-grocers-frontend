@@ -70,3 +70,7 @@ Zoho docs show it, never from Shopify habit. Confirmed failures on the hosted ed
   no tabs). Use `globalThis.zcAdapter` (set by Zoho's common-assets network-adapter.js, and by ours for the CLI
   preview). The CLI build runs terser without module mode: no top-level await.
 - Zoho allows 5 installed themes; "Upload New Version" on a theme also needs a free slot.
+- `render` parameters on the hosted store: a STRING LITERAL argument (`name: 'menu'`, `class: 'x'`) and a
+  property path (`b.icon.value`) arrive EMPTY in the snippet; only a plain variable arrives (the CLI preview
+  passes all of them, so it hides this). Always `{% assign ic = 'menu' %}{% render 'icon', icon: ic %}`.
+  Found 18 Dec 2026: every icon rendered the empty fallback svg, so the mobile hamburger and WhatsApp icons vanished.

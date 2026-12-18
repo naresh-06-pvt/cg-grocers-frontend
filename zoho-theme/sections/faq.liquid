@@ -6,7 +6,7 @@
     <div class="accordion">
       {%- for block in section.blocks -%}
         <details {{ block.zcommerce_attributes }}>
-          <summary>{{ block.settings.question | escape }} {% render 'icon', name: 'chevron' %}</summary>
+          <summary>{{ block.settings.question | escape }} {% assign ic = 'chevron' %}{% render 'icon', icon: ic %}</summary>
           <div class="accordion__content rte">{{ block.settings.answer }}</div>
         </details>
       {%- endfor -%}

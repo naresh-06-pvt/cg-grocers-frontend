@@ -8,7 +8,7 @@
     {%- if first.url != blank -%}
       <img data-main-media src="{% render 'img-src', media: first, width: 1000 %}" alt="{{ first.alt | default: product.title | escape }}" width="1000" height="1000" loading="eager">
     {%- else -%}
-      <span class="no-image">{% render 'icon', name: 'image' %}</span>
+      <span class="no-image">{% assign ic = 'image' %}{% render 'icon', icon: ic %}</span>
     {%- endif -%}
     {%- if media_list.size > 1 -%}
       <span class="product__counter" data-media-counter>1 / {{ media_list.size }}</span>

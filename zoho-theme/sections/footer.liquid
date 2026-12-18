@@ -17,7 +17,7 @@
       {%- if s.about != blank -%}<p>{{ s.about | escape }}</p>{%- endif -%}
       <div class="social">
         {%- if s.instagram != blank -%}<a href="{{ s.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>{%- endif -%}
-        {%- if settings.whatsapp_number != blank -%}<a href="{{ wa_href }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp', class: 'icon icon--sm' %}</a>{%- endif -%}
+        {%- if settings.whatsapp_number != blank -%}<a href="{{ wa_href }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% assign ic = 'whatsapp' %}{% assign icc = 'icon icon--sm' %}{% render 'icon', icon: ic, icon_class: icc %}</a>{%- endif -%}
         {%- if store.email != blank -%}<a href="mailto:{{ store.email }}" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>{%- endif -%}
         {%- for profile in store.social_profiles -%}
           {%- unless profile.link contains 'instagram' -%}<a href="{{ profile.link }}" target="_blank" rel="noopener" aria-label="{{ profile.name | escape }}"><span style="font-size:11px;font-weight:700">{{ profile.name | slice: 0, 2 | upcase }}</span></a>{%- endunless -%}
