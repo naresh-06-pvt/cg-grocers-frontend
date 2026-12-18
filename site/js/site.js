@@ -331,7 +331,7 @@ function initStoreGallery(root) {
     const open = () => {
       const img = box.querySelector('img'); const cap = box.querySelector('figcaption'); const src = f.querySelector('img');
       img.src = f.dataset.full; img.alt = src ? src.alt : '';
-      cap.textContent = f.querySelector('figcaption') ? f.querySelector('figcaption').textContent : '';
+      const fc = f.querySelector('figcaption'); const small = fc ? fc.querySelector('small') : null; const title = fc ? Array.from(fc.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim() : ''; cap.textContent = small && small.textContent.trim() ? (title ? title + ' · ' + small.textContent.trim() : small.textContent.trim()) : title;
       box.hidden = false; document.body.style.overflow = 'hidden'; box.querySelector('.lightbox__close').focus();
     };
     f.addEventListener('click', open);
