@@ -6,8 +6,12 @@
     assign start_loc = 'all'
   endif
   assign show_here = true
-  if s.only_on_handle != blank and page.handle != s.only_on_handle
+  if s.only_on_handle != blank
     assign show_here = false
+    assign page_title_lc = page.title | downcase
+    if page.handle == s.only_on_handle or page.handle == blank or page_title_lc contains 'store'
+      assign show_here = true
+    endif
   endif
 %}
 {%- if show_here -%}
