@@ -3,7 +3,7 @@
   "settings": {
     "heading": "Inside Chennai Grocers",
     "text": "Two stores, one idea: the best everyday and gourmet groceries in Chennai, with a Bite café in each.",
-    "title_as_h1": true,
+    "title_as_h1": false,
     "loc_one": "Poes Garden",
     "loc_two": "Palladium Mall",
     "show_tabs": true,
@@ -27,7 +27,8 @@
       "handle": "https://maps.google.com/?q=Chennai+Grocers+Palladium+Mall+Chennai"
     },
     "map_label": "Get directions",
-    "anchor": "stores"
+    "anchor": "stores",
+    "only_on_handle": "our-stores"
   },
   "blocks": {
     "pal1": {

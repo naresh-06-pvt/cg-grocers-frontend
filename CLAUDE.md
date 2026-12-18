@@ -58,3 +58,7 @@ Zoho docs show it, never from Shopify habit. Confirmed failures on the hosted ed
 - `_work/`     scripts and notes (BRAND_ASSETS_ANALYSIS.md = brand facts and colours)
 - Design reference: foodstories.shop layout (announcement bar, logo + big search + location, menu bar with mega menus,
   hero carousel, round category row, trending, collection bands with sub-category chips, brand row), in CG colours only.
+- Local preview of the Our stores page: `http://localhost:3100/page/our-stores` (the CLI mock page at
+  `…\@zohofinance\commerce\ts-dist\mocks\page.js` was pointed at handle `our-stores`; original saved as `page.js.orig`).
+  The theme ships the photo wall inside `pages/page.json`, restricted to that handle, so on Zoho the merchant only creates
+  a page with handle `our-stores`.

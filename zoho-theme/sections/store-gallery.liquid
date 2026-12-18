@@ -5,7 +5,12 @@
   if s.show_tabs == false
     assign start_loc = 'all'
   endif
+  assign show_here = true
+  if s.only_on_handle != blank and page.handle != s.only_on_handle
+    assign show_here = false
+  endif
 %}
+{%- if show_here -%}
 <section class="container section reveal sec-{{ section.id }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} data-store-gallery>
   {%- if s.title_as_h1 -%}
     <div class="coll-head"><div><h1>{{ s.heading | escape }}</h1>{% if s.text != blank %}<p>{{ s.text | escape }}</p>{% endif %}</div></div>
@@ -46,6 +51,7 @@
     {%- endfor -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
@@ -70,7 +76,8 @@
     { "type": "textarea", "id": "loc_two_address", "label": "Location 2 address", "default": "First Floor, Palladium Mall, Phoenix Market City, Indira Gandhi Nagar, Velachery, Chennai 600042" },
     { "type": "url", "id": "loc_two_map", "label": "Location 2 map link", "default": { "display_name": "None", "handle": "" } },
     { "type": "text", "id": "map_label", "label": "Map link text", "default": "Get directions" },
-    { "type": "text", "id": "anchor", "label": "Anchor id for menu links", "default": "stores" }
+    { "type": "text", "id": "anchor", "label": "Anchor id for menu links", "default": "stores" },
+    { "type": "text", "id": "only_on_handle", "label": "Only show on the page with this URL handle (leave blank to show wherever placed)", "default": "" }
   ],
   "blocks": [
     {
