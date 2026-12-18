@@ -104,7 +104,7 @@ ul{list-style:none;margin:0;padding:0}
 
 /* ---------- menu bar ---------- */
 .menu{border-top:1px solid var(--c-line)}
-.menu-list{display:flex;align-items:center;gap:.25rem;overflow-x:auto;scrollbar-width:none}.menu-list::-webkit-scrollbar{display:none}
+.menu-list{display:flex;align-items:center;gap:.25rem}
 @media (max-width:900px){.menu-list{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}.menu-list::-webkit-scrollbar{display:none}.mega{display:none}}
 .menu-list>li{flex:none;position:relative}
 .menu-link{display:inline-flex;align-items:center;gap:.4rem;padding:.8rem .7rem;font-size:var(--fs-sm);font-weight:600;color:var(--c-ink-2);border-bottom:2.5px solid transparent;transition:color var(--t-fast),border-color var(--t-fast);white-space:nowrap}
