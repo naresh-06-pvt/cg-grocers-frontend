@@ -1485,6 +1485,114 @@
         "f3",
         "f4"
       ]
+    },
+    "store_photos": {
+      "type": "store-gallery",
+      "settings": {
+        "heading": "Inside our stores",
+        "text": "Poes Garden and Palladium Mall. Come for the cheese counter, stay for a coffee at Bite.",
+        "title_as_h1": false,
+        "loc_one": "Poes Garden",
+        "loc_two": "Palladium Mall",
+        "show_tabs": false,
+        "start_with": "all",
+        "both_label": "Both stores",
+        "link_label": "See all photos",
+        "link": {
+          "display_name": "Our stores",
+          "handle": "page/our-stores"
+        },
+        "show_addresses": false,
+        "anchor": "stores"
+      },
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-sign.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "The entrance, Palladium Mall",
+            "location": "two",
+            "size": ""
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-storefront.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Poes Garden storefront",
+            "location": "one",
+            "size": ""
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-cheese-counter.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Cheese counter, Palladium Mall",
+            "location": "two",
+            "size": ""
+          }
+        },
+        "p4": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-fruits.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Fresh produce, Poes Garden",
+            "location": "one",
+            "size": ""
+          }
+        },
+        "p5": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-bite-drinks.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Bite café, Palladium Mall",
+            "location": "two",
+            "size": ""
+          }
+        },
+        "p6": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-bite.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Bite café, Poes Garden",
+            "location": "one",
+            "size": ""
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ]
     }
   },
   "order": [
@@ -1496,6 +1604,7 @@
     "promo",
     "snacks_band",
     "brands",
+    "store_photos",
     "pantry_band",
     "bite",
     "facts"

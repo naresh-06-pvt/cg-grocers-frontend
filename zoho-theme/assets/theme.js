@@ -680,3 +680,35 @@ $$('[data-cart]').forEach(initCart);
 $$('[data-recommendations]').forEach(initRecommendations);
 
 window.CG = { addToCart, refreshCartCount, toast };
+
+/* Store photo wall: location tabs + a shared lightbox for every [data-store-gallery] on the page. */
+function initStoreGallery(root) {
+  const tabs = Array.from(root.querySelectorAll('[data-loc-tab]'));
+  const grid = root.querySelector('[data-gallery-grid]');
+  tabs.forEach((b) => b.addEventListener('click', () => {
+    tabs.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    if (grid) grid.dataset.loc = b.dataset.locTab;
+  }));
+  let box = document.querySelector('[data-lightbox]');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'lightbox'; box.hidden = true; box.setAttribute('data-lightbox', ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<button type="button" class="lightbox__close" aria-label="Close">&times;</button><figure><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(box);
+    const close = () => { box.hidden = true; document.body.style.overflow = ''; };
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.lightbox__close')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+  }
+  root.querySelectorAll('figure[data-full]').forEach((f) => {
+    f.tabIndex = 0; f.setAttribute('role', 'button');
+    const open = () => {
+      const img = box.querySelector('img'); const cap = box.querySelector('figcaption'); const src = f.querySelector('img');
+      img.src = f.dataset.full; img.alt = src ? src.alt : '';
+      cap.textContent = f.querySelector('figcaption') ? f.querySelector('figcaption').textContent : '';
+      box.hidden = false; document.body.style.overflow = 'hidden'; box.querySelector('.lightbox__close').focus();
+    };
+    f.addEventListener('click', open);
+    f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+}
+document.querySelectorAll('[data-store-gallery]').forEach(initStoreGallery);

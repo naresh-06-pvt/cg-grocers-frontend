@@ -25,7 +25,7 @@
             "label_6": "Terms of use", "link_6": { "display_name": "Terms & Conditions", "handle": "page/terms-conditions" }
           }
         },
-        "visit": { "type": "visit_column", "settings": { "heading": "Visit us", "extra_label": "Bite Café by Chennai Grocers", "extra_link": { "display_name": "None", "handle": "" } } }
+        "visit": { "type": "visit_column", "settings": { "heading": "Visit us", "extra_label": "Our stores: Poes Garden & Palladium Mall", "extra_link": { "display_name": "Our stores", "handle": "page/our-stores" } } }
       },
       "block_order": ["shop", "help", "visit"]
     }

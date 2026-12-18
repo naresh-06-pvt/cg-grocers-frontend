@@ -1,0 +1,92 @@
+{%- comment -%} Store photo wall: photos as blocks, each tagged with one of two locations; optional tabs and a lightbox (theme.js). {%- endcomment -%}
+{% liquid
+  assign s = section.settings
+  assign start_loc = s.start_with
+  if s.show_tabs == false
+    assign start_loc = 'all'
+  endif
+%}
+<section class="container section reveal sec-{{ section.id }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} data-store-gallery>
+  {%- if s.title_as_h1 -%}
+    <div class="coll-head"><div><h1>{{ s.heading | escape }}</h1>{% if s.text != blank %}<p>{{ s.text | escape }}</p>{% endif %}</div></div>
+  {%- else -%}
+    <div class="section-head"><div><h2>{{ s.heading | escape }}</h2>{% if s.text != blank %}<p>{{ s.text | escape }}</p>{% endif %}</div>{% if s.link_label != blank %}<a class="link" href="{{ s.link.handle | default: '#' | relative_url }}">{{ s.link_label | escape }}</a>{% endif %}</div>
+  {%- endif -%}
+  {%- if s.show_addresses -%}
+  <div class="stores-intro">
+    <div class="card-box"><span class="meta">{{ s.loc_one_meta | escape }}</span><h3>{{ s.loc_one | escape }}</h3><p>{{ s.loc_one_address | escape }}</p>{% if s.loc_one_map.handle != blank %}<p><a class="link" href="{{ s.loc_one_map.handle }}" target="_blank" rel="noopener">{{ s.map_label | escape }}</a></p>{% endif %}</div>
+    <div class="card-box"><span class="meta">{{ s.loc_two_meta | escape }}</span><h3>{{ s.loc_two | escape }}</h3><p>{{ s.loc_two_address | escape }}</p>{% if s.loc_two_map.handle != blank %}<p><a class="link" href="{{ s.loc_two_map.handle }}" target="_blank" rel="noopener">{{ s.map_label | escape }}</a></p>{% endif %}</div>
+  </div>
+  {%- endif -%}
+  {%- if s.show_tabs -%}
+  <div class="sg-tabs" role="tablist">
+    <button type="button" role="tab" class="{% if start_loc == 'two' %}on{% endif %}" aria-selected="{% if start_loc == 'two' %}true{% else %}false{% endif %}" data-loc-tab="two">{{ s.loc_two | escape }}</button>
+    <button type="button" role="tab" class="{% if start_loc == 'one' %}on{% endif %}" aria-selected="{% if start_loc == 'one' %}true{% else %}false{% endif %}" data-loc-tab="one">{{ s.loc_one | escape }}</button>
+    <button type="button" role="tab" class="{% if start_loc == 'all' %}on{% endif %}" aria-selected="{% if start_loc == 'all' %}true{% else %}false{% endif %}" data-loc-tab="all">{{ s.both_label | escape }}</button>
+  </div>
+  {%- endif -%}
+  <div class="sg-grid" data-gallery-grid data-loc="{{ start_loc }}">
+    {%- for block in section.blocks limit: 24 -%}
+      {% liquid
+        assign b = block.settings
+        assign img_src = b.image.url | default: b.image.image.url
+        unless img_src contains '://' or img_src == blank
+          assign img_src = img_src | asset_url
+        endunless
+        assign loc_name = s.loc_one
+        if b.location == 'two'
+          assign loc_name = s.loc_two
+        endif
+      %}
+      {%- if img_src != blank -%}
+      <figure class="loc-{{ b.location }} {{ b.size }}" data-full="{{ img_src }}" {{ block.zcommerce_attributes }}>
+        <img src="{{ img_src }}" alt="{{ b.caption | escape }}, {{ loc_name | escape }}" loading="lazy">
+        <figcaption>{{ b.caption | escape }}<small>{{ loc_name | escape }}</small></figcaption>
+      </figure>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Store photo wall",
+  "category": "Gallery",
+  "available_in": { "templates": ["index", "page", "collection", "category", "product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Inside our stores" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Poes Garden and Palladium Mall. Come for the cheese counter, stay for a coffee at Bite." },
+    { "type": "checkbox", "id": "title_as_h1", "label": "Use as page title (H1) on the Our stores page", "default": false },
+    { "type": "text", "id": "loc_one", "label": "Location 1 name", "default": "Poes Garden" },
+    { "type": "text", "id": "loc_two", "label": "Location 2 name", "default": "Palladium Mall" },
+    { "type": "checkbox", "id": "show_tabs", "label": "Show location tabs", "default": true },
+    { "type": "select", "id": "start_with", "label": "Show first", "default": { "display_name": "Location 2", "value": "two" }, "options": [ { "display_name": "Location 2", "value": "two" }, { "display_name": "Location 1", "value": "one" }, { "display_name": "Both", "value": "all" } ] },
+    { "type": "text", "id": "both_label", "label": "Tab label for both", "default": "Both stores" },
+    { "type": "text", "id": "link_label", "label": "Link text (top right, when not a page title)", "default": "See all photos" },
+    { "type": "url", "id": "link", "label": "Link", "default": { "display_name": "None", "handle": "" } },
+    { "type": "checkbox", "id": "show_addresses", "label": "Show address cards above the photos", "default": false },
+    { "type": "text", "id": "loc_one_meta", "label": "Location 1 small line", "default": "Flagship · open 9 AM – 9 PM, every day" },
+    { "type": "textarea", "id": "loc_one_address", "label": "Location 1 address", "default": "No 51 Kasthuri Rangan Road, Poes Garden, Chennai 600018" },
+    { "type": "url", "id": "loc_one_map", "label": "Location 1 map link", "default": { "display_name": "None", "handle": "" } },
+    { "type": "text", "id": "loc_two_meta", "label": "Location 2 small line", "default": "Phoenix Market City · open mall hours, every day" },
+    { "type": "textarea", "id": "loc_two_address", "label": "Location 2 address", "default": "First Floor, Palladium Mall, Phoenix Market City, Indira Gandhi Nagar, Velachery, Chennai 600042" },
+    { "type": "url", "id": "loc_two_map", "label": "Location 2 map link", "default": { "display_name": "None", "handle": "" } },
+    { "type": "text", "id": "map_label", "label": "Map link text", "default": "Get directions" },
+    { "type": "text", "id": "anchor", "label": "Anchor id for menu links", "default": "stores" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "limit": 24,
+      "settings": [
+        { "type": "media_picker", "id": "image", "label": "Photo", "default": { "url": "store-palladium-sign.jpg", "enable_customisation": false, "is_video": false } },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "The entrance" },
+        { "type": "select", "id": "location", "label": "Location", "default": { "display_name": "Location 2", "value": "two" }, "options": [ { "display_name": "Location 1", "value": "one" }, { "display_name": "Location 2", "value": "two" } ] },
+        { "type": "select", "id": "size", "label": "Size in the grid", "default": { "display_name": "Normal", "value": "" }, "options": [ { "display_name": "Normal", "value": "" }, { "display_name": "Wide (2 columns)", "value": "wide" }, { "display_name": "Tall (2 rows)", "value": "tall" } ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Store photo wall", "blocks": [{ "type": "photo" }, { "type": "photo" }, { "type": "photo" }, { "type": "photo" }] }]
+}
+{% endschema %}
