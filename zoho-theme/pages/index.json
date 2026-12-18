@@ -707,25 +707,6 @@
             }
           }
         },
-        "t8": {
-          "type": "tile",
-          "settings": {
-            "category": {
-              "display_name": "None",
-              "handle": ""
-            },
-            "label": "Energy & Health Drinks",
-            "image": {
-              "url": "cat-energy-and-health-drinks.jpg",
-              "enable_customisation": false,
-              "is_video": false
-            },
-            "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
-            }
-          }
-        },
         "t9": {
           "type": "tile",
           "settings": {
@@ -820,63 +801,6 @@
               "handle": "collections/all-products"
             }
           }
-        },
-        "t14": {
-          "type": "tile",
-          "settings": {
-            "category": {
-              "display_name": "None",
-              "handle": ""
-            },
-            "label": "Home & Kitchen",
-            "image": {
-              "url": "cat-home-and-kitchen.jpg",
-              "enable_customisation": false,
-              "is_video": false
-            },
-            "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
-            }
-          }
-        },
-        "t15": {
-          "type": "tile",
-          "settings": {
-            "category": {
-              "display_name": "None",
-              "handle": ""
-            },
-            "label": "Thai",
-            "image": {
-              "url": "cat-thai.jpg",
-              "enable_customisation": false,
-              "is_video": false
-            },
-            "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
-            }
-          }
-        },
-        "t16": {
-          "type": "tile",
-          "settings": {
-            "category": {
-              "display_name": "None",
-              "handle": ""
-            },
-            "label": "Mexican",
-            "image": {
-              "url": "cat-mexican.jpg",
-              "enable_customisation": false,
-              "is_video": false
-            },
-            "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
-            }
-          }
         }
       },
       "block_order": [
@@ -887,15 +811,11 @@
         "t5",
         "t6",
         "t7",
-        "t8",
         "t9",
         "t10",
         "t11",
         "t12",
-        "t13",
-        "t14",
-        "t15",
-        "t16"
+        "t13"
       ]
     },
     "promo": {
@@ -1650,8 +1570,8 @@
               "value": "two"
             },
             "size": {
-              "display_name": "Normal",
-              "value": "normal"
+              "display_name": "Wide",
+              "value": "wide"
             }
           }
         },
@@ -1669,8 +1589,8 @@
               "value": "two"
             },
             "size": {
-              "display_name": "Normal",
-              "value": "normal"
+              "display_name": "Wide",
+              "value": "wide"
             }
           }
         },
@@ -1707,8 +1627,8 @@
               "value": "two"
             },
             "size": {
-              "display_name": "Normal",
-              "value": "normal"
+              "display_name": "Wide",
+              "value": "wide"
             }
           }
         },
@@ -1859,8 +1779,8 @@
               "value": "one"
             },
             "size": {
-              "display_name": "Normal",
-              "value": "normal"
+              "display_name": "Wide",
+              "value": "wide"
             }
           }
         }
