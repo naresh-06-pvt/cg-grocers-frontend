@@ -82,3 +82,6 @@ export const zcAdapter = {
     });
   }
 };
+
+// Also expose it globally, as the Zoho platform does, so theme.js can pick it up without a relative import.
+if (!globalThis.zcAdapter) globalThis.zcAdapter = zcAdapter;

@@ -1,4 +1,8 @@
-import { zcAdapter } from './network-adapter.js';
+/* Zoho hosts theme assets under fingerprinted names, so a static `import './network-adapter.js'` 404s on the
+   live store and the whole module dies. The platform exposes the adapter as `window.zcAdapter` (common-assets
+   network-adapter.js); our own assets/network-adapter.js, loaded first, sets the same global for the CLI preview. */
+const zcAdapter = globalThis.zcAdapter
+  || { fetch: (r, i) => fetch(r, i), getStorefrontCart: () => fetch('/storefront/api/v1/cart'), getPortalUser: () => fetch('/storefront/api/v1/portal/user'), postWishlistVariants: () => Promise.reject(new Error('no adapter')) };
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));

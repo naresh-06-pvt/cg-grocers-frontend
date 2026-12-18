@@ -65,3 +65,8 @@ Zoho docs show it, never from Shopify habit. Confirmed failures on the hosted ed
 - `select` settings: options are `{ "value", "label" }`; the saved value (page JSON, defaults) is an object
   `{ "display_name", "value" }` and is read in Liquid as `setting.value`. A plain string saved value raises
   "The saved value for the … setting is invalid" in the editor. Never use an empty-string option value.
+- Theme JS on the hosted store: assets are served under fingerprinted names, so a static
+  `import './network-adapter.js'` 404s and the whole theme.js module silently dies (no-js stays, no cart drawer,
+  no tabs). Use `globalThis.zcAdapter` (set by Zoho's common-assets network-adapter.js, and by ours for the CLI
+  preview). The CLI build runs terser without module mode: no top-level await.
+- Zoho allows 5 installed themes; "Upload New Version" on a theme also needs a free slot.
