@@ -8,7 +8,6 @@
     "loc_two": "Palladium Mall",
     "show_tabs": true,
     "start_with": "two",
-    "both_label": "Both stores",
     "link_label": "",
     "link": {
       "display_name": "None",

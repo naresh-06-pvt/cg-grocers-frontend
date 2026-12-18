@@ -1496,7 +1496,6 @@
         "loc_two": "Palladium Mall",
         "show_tabs": false,
         "start_with": "all",
-        "both_label": "Both stores",
         "link_label": "See all photos",
         "link": {
           "display_name": "Our stores",

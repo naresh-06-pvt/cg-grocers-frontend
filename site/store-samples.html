@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store photo showcase – 3 sample ideas | Chennai Grocers</title>
+<link rel="icon" href="img/logo/cg-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.sample-label{display:inline-block;background:var(--c-red);color:#fff;font-weight:700;font-size:var(--fs-sm);padding:6px 14px;border-radius:999px;margin-bottom:var(--sp-3)}
+.sample-divider{border:0;border-top:2px dashed var(--c-line);margin:var(--sp-8) 0}
+.stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5)}
+.store{border-radius:var(--r-lg);overflow:hidden;background:var(--c-cream-2);border:1px solid var(--c-line)}
+.store .mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:200px 200px;gap:4px}
+.store .mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.store .mosaic img:first-child{grid-row:1/3}
+.store .info{padding:var(--sp-5);display:grid;gap:var(--sp-2)}
+.store .info h3{font-size:var(--fs-xl);margin:0}
+.store .info p{margin:0;color:var(--c-ink-2);line-height:1.5}
+.store .info .meta{color:var(--c-green);font-weight:600;font-size:var(--fs-sm)}
+.store .info .row{display:flex;gap:var(--sp-2);margin-top:var(--sp-2);flex-wrap:wrap}
+.reel-wrap{background:var(--c-ink);color:var(--c-cream);border-radius:var(--r-lg);padding:var(--sp-6) 0}
+.reel-head{padding:0 var(--sp-6);margin-bottom:var(--sp-5)}
+.reel-head h2{color:#fff;margin:0;font-size:var(--fs-3xl)}
+.reel-head p{color:rgba(250,247,240,.8);margin:0;max-width:60ch}
+.reel{display:flex;gap:var(--sp-3);overflow-x:auto;padding:0 var(--sp-6) var(--sp-3);scroll-snap-type:x mandatory;scrollbar-width:thin}
+.reel figure{flex:0 0 420px;margin:0;scroll-snap-align:start;border-radius:var(--r-md);overflow:hidden;background:#000}
+.reel img{width:100%;height:300px;object-fit:cover;display:block}
+.reel figcaption{padding:12px 14px;font-size:var(--fs-sm);display:flex;justify-content:space-between;gap:8px}
+.reel figcaption b{color:#fff}.reel figcaption span{color:var(--c-mustard);font-weight:600}
+@media (max-width:860px){.stores{grid-template-columns:1fr}.reel figure{flex-basis:300px}}
+</style>
+</head>
+<body>
+<main>
+<section class="container section">
+  <span class="sample-label">Idea 1 of 3</span>
+  <div class="section-head"><div><h2>Our stores</h2><p>One card per branch, three photos each, address, hours and buttons. Sits on the home page after the brand row.</p></div></div>
+  <div class="stores">
+    <article class="store">
+      <div class="mosaic"><img src="img/stores/alwarpet-storefront.jpg" alt=""><img src="img/stores/alwarpet-cheese.jpg" alt=""><img src="img/stores/alwarpet-bite.jpg" alt=""></div>
+      <div class="info"><span class="meta">Flagship · open 9 AM – 9 PM, every day</span><h3>Poes Garden, Alwarpet</h3><p>No 51 Kasthuri Rangan Road, Poes Garden, Chennai 600018</p><div class="row"><a class="btn btn-dark" href="#">Get directions</a><a class="btn btn-outline" href="#">See photos</a></div></div>
+    </article>
+    <article class="store">
+      <div class="mosaic"><img src="img/stores/palladium-sign.jpg" alt=""><img src="img/stores/palladium-cheese-counter.jpg" alt=""><img src="img/stores/palladium-bite-drinks.jpg" alt=""></div>
+      <div class="info"><span class="meta">Phoenix Market City · open mall hours, every day</span><h3>Palladium Mall, Velachery</h3><p>First Floor, Palladium Mall, Phoenix Market City, Indira Gandhi Nagar, Velachery, Chennai 600042</p><div class="row"><a class="btn btn-dark" href="#">Get directions</a><a class="btn btn-outline" href="#">See photos</a></div></div>
+    </article>
+  </div>
+</section>
+<hr class="sample-divider">
+<section class="container section">
+  <span class="sample-label">Idea 2 of 3 — chosen, now live at stores.html</span>
+  <div class="section-head"><div><h2>Inside Chennai Grocers</h2><p>Photo wall with a Palladium / Poes Garden switch and full-size view. <a class="link" href="stores.html">Open the built page</a>.</p></div></div>
+</section>
+<hr class="sample-divider">
+<section class="container section">
+  <span class="sample-label">Idea 3 of 3</span>
+  <div class="reel-wrap">
+    <div class="reel-head"><h2>Walk through our stores</h2><p>A dark band with a side-scrolling reel of large photos, each tagged with the branch. Lives on the home page between the brand row and the Bite band.</p></div>
+    <div class="reel">
+      <figure><img src="img/stores/palladium-sign.jpg" alt=""><figcaption><b>Entrance</b><span>Palladium Mall</span></figcaption></figure>
+      <figure><img src="img/stores/alwarpet-storefront.jpg" alt=""><figcaption><b>Storefront</b><span>Poes Garden</span></figcaption></figure>
+      <figure><img src="img/stores/palladium-cheese-counter.jpg" alt=""><figcaption><b>Cheese counter</b><span>Palladium Mall</span></figcaption></figure>
+      <figure><img src="img/stores/alwarpet-fruits.jpg" alt=""><figcaption><b>Fresh produce</b><span>Poes Garden</span></figcaption></figure>
+      <figure><img src="img/stores/palladium-bite-drinks.jpg" alt=""><figcaption><b>Bite café</b><span>Palladium Mall</span></figcaption></figure>
+      <figure><img src="img/stores/alwarpet-bite.jpg" alt=""><figcaption><b>Bite café</b><span>Poes Garden</span></figcaption></figure>
+      <figure><img src="img/stores/palladium-aisle.jpg" alt=""><figcaption><b>World aisle</b><span>Palladium Mall</span></figcaption></figure>
+      <figure><img src="img/stores/alwarpet-night.jpg" alt=""><figcaption><b>Evening</b><span>Poes Garden</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>

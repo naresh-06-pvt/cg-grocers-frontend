@@ -22,7 +22,6 @@
   <div class="sg-tabs" role="tablist">
     <button type="button" role="tab" class="{% if start_loc == 'two' %}on{% endif %}" aria-selected="{% if start_loc == 'two' %}true{% else %}false{% endif %}" data-loc-tab="two">{{ s.loc_two | escape }}</button>
     <button type="button" role="tab" class="{% if start_loc == 'one' %}on{% endif %}" aria-selected="{% if start_loc == 'one' %}true{% else %}false{% endif %}" data-loc-tab="one">{{ s.loc_one | escape }}</button>
-    <button type="button" role="tab" class="{% if start_loc == 'all' %}on{% endif %}" aria-selected="{% if start_loc == 'all' %}true{% else %}false{% endif %}" data-loc-tab="all">{{ s.both_label | escape }}</button>
   </div>
   {%- endif -%}
   <div class="sg-grid" data-gallery-grid data-loc="{{ start_loc }}">
@@ -60,8 +59,7 @@
     { "type": "text", "id": "loc_one", "label": "Location 1 name", "default": "Poes Garden" },
     { "type": "text", "id": "loc_two", "label": "Location 2 name", "default": "Palladium Mall" },
     { "type": "checkbox", "id": "show_tabs", "label": "Show location tabs", "default": true },
-    { "type": "select", "id": "start_with", "label": "Show first", "default": { "display_name": "Location 2", "value": "two" }, "options": [ { "display_name": "Location 2", "value": "two" }, { "display_name": "Location 1", "value": "one" }, { "display_name": "Both", "value": "all" } ] },
-    { "type": "text", "id": "both_label", "label": "Tab label for both", "default": "Both stores" },
+    { "type": "select", "id": "start_with", "label": "Show first", "default": { "display_name": "Location 2", "value": "two" }, "options": [ { "display_name": "Location 2", "value": "two" }, { "display_name": "Location 1", "value": "one" } ] },
     { "type": "text", "id": "link_label", "label": "Link text (top right, when not a page title)", "default": "See all photos" },
     { "type": "url", "id": "link", "label": "Link", "default": { "display_name": "None", "handle": "" } },
     { "type": "checkbox", "id": "show_addresses", "label": "Show address cards above the photos", "default": false },
