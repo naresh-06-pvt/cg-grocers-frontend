@@ -17,6 +17,19 @@ into a Zoho Commerce Liquid theme and upload it to the live store.
 - Product lists must paginate or use the listing widget; a big Liquid loop blanks the page.
 - Test uploads on a theme copy, never the live theme. No change to the live Zoho store without the user's OK.
 
+## Zoho hosted-renderer rules (learned from real upload errors, 18 Dec 2026)
+The `zcommerce theme dev` preview is more lenient than the live store. Write Liquid ONLY as the
+Zoho docs show it, never from Shopify habit. Confirmed failures on the hosted editor:
+- `{%- liquid ... -%}` blocks: the trim dash on the closing `-%}` (and opening) breaks the parser
+  ("could not read the character"). Always `{% liquid` ... `%}` with no dashes.
+- `t` filter with parameters (`| t: count: n`, `| t: name: x`) returns null and blanks the page.
+  Keep i18n values flat strings with `[placeholder]` tokens and fill them with `| replace: '[x]', val`.
+  No plural `one/other` objects.
+- `{% cycle %}` is not supported; use `forloop.index0 | modulo: n`.
+- Before every build: grep filters/tags used against `_docs/reference_filters.md` and
+  `_docs/reference_tags.md`; anything not listed there must be rewritten. Only `.mp4`-free assets.
+- Every upload error from the editor names file + line: fix that construct everywhere, not once.
+
 ## Skills to use, by stage
 1. Design direction and build: `hallmark` (new pages), `ui-ux-pro-max` (palette, fonts, UX rules),
    `impeccable` (design system DESIGN.md, critique, polish), `design-taste-frontend` (final gate).
