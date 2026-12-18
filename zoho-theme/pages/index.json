@@ -1489,64 +1489,59 @@
     "store_photos": {
       "type": "store-gallery",
       "settings": {
-        "heading": "Inside our stores",
-        "text": "Poes Garden and Palladium Mall. Come for the cheese counter, stay for a coffee at Bite.",
+        "heading": "Inside Chennai Grocers",
+        "text": "Two stores, one idea: the best everyday and gourmet groceries in Chennai, with a Bite café in each.",
         "title_as_h1": false,
         "loc_one": "Poes Garden",
         "loc_two": "Palladium Mall",
-        "show_tabs": false,
+        "show_tabs": true,
         "start_with": {
           "display_name": "Location 2",
           "value": "two"
         },
-        "link_label": "See all photos",
+        "link_label": "",
         "link": {
-          "display_name": "Our stores",
-          "handle": "page/our-stores"
+          "display_name": "None",
+          "handle": ""
         },
-        "show_addresses": false,
-        "anchor": "stores"
+        "show_addresses": true,
+        "loc_one_meta": "Flagship · open 9 AM – 9 PM, every day",
+        "loc_one_address": "No 51 Kasthuri Rangan Road, Poes Garden, Chennai 600018",
+        "loc_one_map": {
+          "display_name": "Google Maps",
+          "handle": "https://maps.google.com/?q=Chennai+Grocers+Poes+Garden"
+        },
+        "loc_two_meta": "Phoenix Market City · open mall hours, every day",
+        "loc_two_address": "First Floor, Palladium Mall, Phoenix Market City, Indira Gandhi Nagar, Velachery, Chennai 600042",
+        "loc_two_map": {
+          "display_name": "Google Maps",
+          "handle": "https://maps.google.com/?q=Chennai+Grocers+Palladium+Mall+Chennai"
+        },
+        "map_label": "Get directions",
+        "anchor": "stores",
+        "only_on_handle": ""
       },
       "blocks": {
-        "p1": {
+        "home_pal1": {
           "type": "photo",
           "settings": {
             "image": {
-              "url": "store-palladium-sign.jpg",
+              "url": "store-palladium-overview.jpg",
               "enable_customisation": false,
               "is_video": false
             },
-            "caption": "The entrance, Palladium Mall",
+            "caption": "The shop floor",
             "location": {
               "display_name": "Location 2",
               "value": "two"
             },
             "size": {
-              "display_name": "Normal",
-              "value": "normal"
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
             }
           }
         },
-        "p2": {
-          "type": "photo",
-          "settings": {
-            "image": {
-              "url": "store-alwarpet-storefront.jpg",
-              "enable_customisation": false,
-              "is_video": false
-            },
-            "caption": "Poes Garden storefront",
-            "location": {
-              "display_name": "Location 1",
-              "value": "one"
-            },
-            "size": {
-              "display_name": "Normal",
-              "value": "normal"
-            }
-          }
-        },
-        "p3": {
+        "home_pal2": {
           "type": "photo",
           "settings": {
             "image": {
@@ -1554,7 +1549,26 @@
               "enable_customisation": false,
               "is_video": false
             },
-            "caption": "Cheese counter, Palladium Mall",
+            "caption": "Artisan cheese counter",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Tall (2 rows)",
+              "value": "tall"
+            }
+          }
+        },
+        "home_pal3": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-bite-drinks.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Bite, grab & go",
             "location": {
               "display_name": "Location 2",
               "value": "two"
@@ -1565,7 +1579,159 @@
             }
           }
         },
-        "p4": {
+        "home_pal4": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-freezers.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Frozen & chilled",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_pal5": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-signs.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Health, noodles, beverages",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_pal6": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-cheese-board.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Cheese board at the launch",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
+            }
+          }
+        },
+        "home_pal7": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-chocolates.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Chocolates & snacks",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_pal8": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-sandwiches.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Fresh sandwiches at Bite",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_pal9": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-sign.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "The entrance",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_pal10": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-palladium-aisle.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "World aisle",
+            "location": {
+              "display_name": "Location 2",
+              "value": "two"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_alw1": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-storefront.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Kasthuri Rangan Road, Poes Garden",
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
+            }
+          }
+        },
+        "home_alw2": {
           "type": "photo",
           "settings": {
             "image": {
@@ -1573,7 +1739,26 @@
               "enable_customisation": false,
               "is_video": false
             },
-            "caption": "Fresh produce, Poes Garden",
+            "caption": "Fresh produce",
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Tall (2 rows)",
+              "value": "tall"
+            }
+          }
+        },
+        "home_alw3": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-cheese.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "The cheese counter",
             "location": {
               "display_name": "Location 1",
               "value": "one"
@@ -1584,26 +1769,7 @@
             }
           }
         },
-        "p5": {
-          "type": "photo",
-          "settings": {
-            "image": {
-              "url": "store-palladium-bite-drinks.jpg",
-              "enable_customisation": false,
-              "is_video": false
-            },
-            "caption": "Bite café, Palladium Mall",
-            "location": {
-              "display_name": "Location 2",
-              "value": "two"
-            },
-            "size": {
-              "display_name": "Normal",
-              "value": "normal"
-            }
-          }
-        },
-        "p6": {
+        "home_alw4": {
           "type": "photo",
           "settings": {
             "image": {
@@ -1611,7 +1777,83 @@
               "enable_customisation": false,
               "is_video": false
             },
-            "caption": "Bite café, Poes Garden",
+            "caption": "Bite café",
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_alw5": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-chiller.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Dairy & chilled",
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_alw6": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-night.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Open till 9 PM",
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Wide (2 columns)",
+              "value": "wide"
+            }
+          }
+        },
+        "home_alw7": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-sauces.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "Sauces & condiments",
+            "location": {
+              "display_name": "Location 1",
+              "value": "one"
+            },
+            "size": {
+              "display_name": "Normal",
+              "value": "normal"
+            }
+          }
+        },
+        "home_alw8": {
+          "type": "photo",
+          "settings": {
+            "image": {
+              "url": "store-alwarpet-snacks.jpg",
+              "enable_customisation": false,
+              "is_video": false
+            },
+            "caption": "World snacks",
             "location": {
               "display_name": "Location 1",
               "value": "one"
@@ -1624,12 +1866,24 @@
         }
       },
       "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6"
+        "home_pal1",
+        "home_pal2",
+        "home_pal3",
+        "home_pal4",
+        "home_pal5",
+        "home_pal6",
+        "home_pal7",
+        "home_pal8",
+        "home_pal9",
+        "home_pal10",
+        "home_alw1",
+        "home_alw2",
+        "home_alw3",
+        "home_alw4",
+        "home_alw5",
+        "home_alw6",
+        "home_alw7",
+        "home_alw8"
       ]
     }
   },
