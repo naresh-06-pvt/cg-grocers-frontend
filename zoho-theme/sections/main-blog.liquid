@@ -5,7 +5,7 @@
     </nav>
     <h1>{{ blog.title | escape }}</h1>
     <p class="product__tax">
-      {{ blog.created_time }}{% if blog.author_name != blank %} · {{ 'blog.by' | t: author: blog.author_name }}{% endif %}
+      {{ blog.created_time }}{% if blog.author_name != blank %} · {{ 'blog.by' | t | replace: '[author]', blog.author_name }}{% endif %}
     </p>
     {%- if blog.image.url != blank -%}
       <img src="{% render 'img-src', media: blog.image, width: 1200 %}" alt="{{ blog.image.alt | default: blog.title | escape }}" width="1200" height="675" style="width:100%;margin:20px 0" loading="eager">

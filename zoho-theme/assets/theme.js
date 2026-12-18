@@ -385,7 +385,7 @@ function initInfinite(root) {
   if (current === 1) root.classList.add('is-infinite'); /* hides the page links; they stay when a shopper lands on page 2+ */
   const show = (el, on) => { if (el) el.hidden = !on; };
   const announce = (text) => { if (live) live.textContent = text; };
-  const countText = (n) => (n === 1 ? t('count_one', '1 product') : t('count_other', '2 products').replace('2', String(n)));
+  const countText = (n) => (n === 1 ? t('count_one', '1 product') : t('count_other', '[count] products').replace('[count]', String(n)));
 
   /* The store only honours the page number when per_page is sent with it. */
   async function fetchPage(n) {

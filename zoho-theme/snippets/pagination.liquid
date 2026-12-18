@@ -27,7 +27,7 @@
       {%- if n == current -%}
         <span aria-current="page">{{ n }}</span>
       {%- else -%}
-        <a href="?{{ param }}={{ n }}{{ pp }}" data-page="{{ n }}" aria-label="{{ 'pagination.page' | t: number: n }}">{{ n }}</a>
+        <a href="?{{ param }}={{ n }}{{ pp }}" data-page="{{ n }}" aria-label="{{ 'pagination.page' | t | replace: '[number]', n }}">{{ n }}</a>
       {%- endif -%}
     {%- endfor -%}
     {%- if window_end < total -%}

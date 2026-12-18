@@ -21,7 +21,7 @@
     "sign_in": "Log in",
     "my_account": "My account",
     "cart": "Cart",
-    "shop_all_in": "Shop all {{ name }}",
+    "shop_all_in": "Shop all [name]",
     "call": "Call",
     "open": "Open"
   },
@@ -44,8 +44,8 @@
     "reviews": "Reviews",
     "no_reviews": "No reviews yet.",
     "you_may_also_like": "You may also like",
-    "image_of": "Image {{ index }} of {{ count }}",
-    "percent_off": "{{ percent }}% off",
+    "image_of": "Image [index] of [count]",
+    "percent_off": "[percent]% off",
     "save": "Save",
     "pairs_with": "Pairs well with"
   },
@@ -56,10 +56,6 @@
     "clear_all": "Clear all",
     "price_from": "From",
     "price_to": "To",
-    "product_count": {
-      "one": "{{ count }} product",
-      "other": "{{ count }} products"
-    },
     "empty": "No products found.",
     "empty_filtered": "No products match these filters.",
     "search_filter": "Search",
@@ -68,7 +64,9 @@
     "loading_more": "Loading more products…",
     "load_more": "Load more products",
     "all_loaded": "You have seen all the products.",
-    "subcategories": "Sub-categories"
+    "subcategories": "Sub-categories",
+    "product_count_one": "1 product",
+    "product_count_other": "[count] products"
   },
   "search": {
     "title": "Search results",
@@ -79,7 +77,7 @@
   "pagination": {
     "previous": "Previous page",
     "next": "Next page",
-    "page": "Page {{ number }}"
+    "page": "Page [number]"
   },
   "cart": {
     "title": "Your cart",
@@ -151,7 +149,7 @@
   },
   "blog": {
     "read_more": "Read more",
-    "by": "By {{ author }}",
+    "by": "by [author]",
     "back": "Back to blog",
     "comments": "Comments",
     "no_posts": "No posts yet."

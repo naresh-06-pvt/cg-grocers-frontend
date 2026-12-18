@@ -136,7 +136,7 @@
 
         <div>
           <div class="collection-toolbar">
-            <p class="collection-toolbar__count" style="margin:0;margin-left:0" data-listing-count{% unless count_known %} hidden{% endunless %}>{{ 'collections.product_count' | t: count: count }}</p>
+            <p class="collection-toolbar__count" style="margin:0;margin-left:0" data-listing-count{% unless count_known %} hidden{% endunless %}>{% if count == 1 %}{{ 'collections.product_count_one' | t }}{% else %}{{ 'collections.product_count_other' | t | replace: '[count]', count }}{% endif %}</p>
             {%- if is_search -%}<input type="hidden" name="q" data-search-terms>{%- endif -%}
             {%- if sort.options.size > 0 -%}
               <label for="Sort-{{ section.id }}" style="margin-left:auto">{% if sort.name != blank %}{{ sort.name | escape }}{% else %}{{ 'collections.sort_by' | t }}{% endif %}</label>

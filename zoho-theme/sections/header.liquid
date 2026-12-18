@@ -73,7 +73,7 @@
                     <li><a href="{{ child.url }}">{{ child.name | escape }}</a></li>
                   {%- endfor -%}
                   {%- if item.url != blank and item.url != '#' -%}
-                    <li><a href="{{ item.url }}"><strong>{{ 'header.shop_all_in' | t: name: item.name }}</strong></a></li>
+                    <li><a href="{{ item.url }}"><strong>{{ 'header.shop_all_in' | t | replace: '[name]', item.name }}</strong></a></li>
                   {%- endif -%}
                 </ul>
               </div>
@@ -139,7 +139,7 @@
             <details>
               <summary>{{ item.name | escape }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <ul>
-                {%- if item.url != blank and item.url != '#' -%}<li><a href="{{ item.url }}">{{ 'header.shop_all_in' | t: name: item.name }}</a></li>{%- endif -%}
+                {%- if item.url != blank and item.url != '#' -%}<li><a href="{{ item.url }}">{{ 'header.shop_all_in' | t | replace: '[name]', item.name }}</a></li>{%- endif -%}
                 {%- for child in item.child_items -%}
                   <li><a href="{{ child.url }}">{{ child.name | escape }}</a></li>
                 {%- endfor -%}

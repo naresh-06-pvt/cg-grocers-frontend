@@ -34,7 +34,7 @@
       {%- if product.available == false -%}
         <span class="tag-pill">{{ 'products.sold_out' | t }}</span>
       {%- elsif on_sale and saving > 0 -%}
-        <span class="tag-pill off">{{ 'products.percent_off' | t: percent: saving }}</span>
+        <span class="tag-pill off">{{ 'products.percent_off' | t | replace: '[percent]', saving }}</span>
       {%- endif -%}
     </div>
     <button class="wish" type="button" data-wish data-variant-id="{{ variant.id }}" aria-label="{{ 'wishlist.save' | t }}: {{ product.title | escape }}">{% render 'icon', name: 'heart' %}</button>
