@@ -9,6 +9,26 @@
   </div>
 </section>
 <script>window.checkout_data = {{ checkout | json }};</script>
+<style>
+/* Checkout only. Zoho's hosted checkout widget loads a Bootstrap 3 stylesheet after ours; this block
+   restores the theme chrome (header, menu, drawer, footer) that Bootstrap restyles. It sits in the body so
+   it comes after every stylesheet in the head. */
+.header .container::before,.header .container::after,.menu .container::before,.menu .container::after,.footer .container::before,.footer .container::after,.announce .container::before,.announce .container::after{content:none;display:none}
+.header .container,.menu .container,.footer .container,.announce .container{max-width:var(--container);margin-inline:auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.header,.menu,.nav-drawer,.footer{color:var(--c-ink);font-family:var(--f-body)}
+.header a,.menu a,.nav-drawer a,.footer a,.announce a{color:inherit;text-decoration:none}
+.header .btn,.nav-drawer .btn,.footer .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:var(--r-pill);font-weight:600;font-size:var(--fs-sm);line-height:1;border:1.5px solid transparent;background-image:none;box-shadow:none;text-shadow:none;margin:0}
+.header .btn-dark,.header .btn-dark:hover,.header .btn-dark:focus{background:var(--c-ink);color:var(--c-white);border-color:transparent;outline:0}
+.header .btn-sm,.nav-drawer .btn-sm{padding:.55rem 1rem;font-size:var(--fs-xs)}
+.header ul,.menu ul,.nav-drawer ul,.footer ul{margin:0;padding:0;list-style:none}
+.header p,.footer p{margin:0}
+.header label,.footer label{display:inline;margin:0;font-weight:inherit}
+.header img,.footer img{display:block;max-width:100%;border:0}
+.header h1,.header h2,.header h3,.header h4,.footer h1,.footer h2,.footer h3,.nav-drawer h3{font-family:var(--f-display);font-weight:700;line-height:var(--lh-tight);margin:0;color:var(--c-ink)}
+.footer h4{font-family:var(--f-body);font-size:var(--fs-md);font-weight:600;line-height:var(--lh-tight);margin:0 0 var(--sp-3);color:var(--c-ink)}
+.menu .menu-link{color:var(--c-ink-2)}
+.menu .menu-link.hot{color:var(--c-red)}
+</style>
 
 {% schema %}
 {
