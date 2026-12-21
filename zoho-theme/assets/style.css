@@ -611,6 +611,10 @@ main:focus{outline:none}
 .field-error-msg,.form-error{display:none;color:var(--c-red);font-size:var(--fs-xs);font-weight:600}
 .signup-form label.error{display:block;color:var(--c-red);font-size:var(--fs-xs);font-weight:600}
 .signup-form .input.error{border-color:var(--c-red)}
+.pw-wrap{position:relative}
+.pw-wrap .input{padding-right:4.5rem}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:.35rem .7rem;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:600;color:var(--c-ink-2);background:var(--c-cream)}
+.pw-toggle:hover,.pw-toggle[aria-pressed="true"]{background:var(--c-ink);color:var(--c-white)}
 #captcha_elm{display:none}
 .captcha-row{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center}
 .captcha-row img{width:100%;height:48px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--c-line)}

@@ -716,3 +716,18 @@ function initStoreGallery(root) {
   });
 }
 document.querySelectorAll('[data-store-gallery]').forEach(initStoreGallery);
+
+/* Show / hide password on the sign-up form. The button text comes from the i18n strings in the markup. */
+document.querySelectorAll('[data-pw-toggle]').forEach((btn) => {
+  const input = document.getElementById(btn.getAttribute('data-pw-toggle'));
+  if (!input) return;
+  const show = btn.textContent.trim();
+  const hide = btn.getAttribute('data-hide-label') || 'Hide';
+  btn.addEventListener('click', () => {
+    const reveal = input.type === 'password';
+    input.type = reveal ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', reveal ? 'true' : 'false');
+    btn.textContent = reveal ? hide : show;
+    input.focus();
+  });
+});

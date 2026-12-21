@@ -46,7 +46,7 @@
             <div class="za-password-container">
               <li class="field">
                 <label for="password">{{ 'auth.password' | t }}</label>
-                <input class="input" type="password" name="password" id="password" autocomplete="new-password"><span class="field-error-msg">{{ 'auth.password_required' | t }}</span>
+                <div class="pw-wrap"><input class="input" type="password" name="password" id="password" autocomplete="new-password"><button class="pw-toggle" type="button" data-pw-toggle="password" data-hide-label="{{ 'auth.hide_password' | t }}" aria-pressed="false" aria-controls="password">{{ 'auth.show_password' | t }}</button></div><span class="field-error-msg">{{ 'auth.password_required' | t }}</span>
               </li>
             </div>
             <div class="signup-two">

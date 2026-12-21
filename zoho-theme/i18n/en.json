@@ -168,7 +168,9 @@
     "otp_placeholder": "One-time password",
     "resend": "Resend code",
     "change": "Change",
-    "verify_button": "Verify and create account"
+    "verify_button": "Verify and create account",
+    "show_password": "Show",
+    "hide_password": "Hide"
   },
   "payment": {
     "success_title": "Thank you for your order!",
