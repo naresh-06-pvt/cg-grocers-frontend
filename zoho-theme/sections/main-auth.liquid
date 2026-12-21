@@ -10,7 +10,7 @@
       assign title_key = 'auth.sign_up_title'
       assign text_key = 'auth.sign_up_text'
       assign button_key = 'auth.sign_up_button'
-      assign target = portal.signin_url
+      assign target = portal.signup_url | default: portal.signin_url
     when 'forgot'
       assign title_key = 'auth.forgot_title'
       assign text_key = 'auth.forgot_text'
