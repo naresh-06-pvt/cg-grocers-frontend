@@ -26,17 +26,136 @@
 <section class="sec-{{ section.id }}">
   <div class="container">
     <h1 class="page-title">{{ title_key | t }}</h1>
-    <div class="auth-box card-box">
-      <p>{{ text_key | t }}</p>
-      {%- if target != blank -%}
-        <a class="btn btn--block" href="{{ target }}">{{ button_key | t }}</a>
-      {%- endif -%}
-      {%- if mode == 'signin' and portal.signup_enabled -%}
-        <p style="margin:18px 0 0">{{ 'auth.no_account' | t }} <a class="link" href="{{ routes.signup_url | default: '/signup' }}">{{ 'auth.sign_up_button' | t }}</a></p>
-      {%- elsif mode != 'signin' -%}
+    {%- if mode == 'signup' and portal.signup_enabled -%}
+      {%- comment -%}
+        Zoho's accounts script (store.customer_portal.signup_url) binds to this form by name,
+        validates it, shows the captcha when Zoho asks for one and runs the one-time-password step
+        inside .signupotpcontainer. portal-signup.js is the theme's onSignupReady hook (same as
+        Zoho's own themes). Field names and class hooks must stay as they are.
+      {%- endcomment -%}
+      <!-- signup_fields: {{ signup_fields | json }} -->
+      <div class="auth-box auth-box--form card-box">
+        <p>{{ text_key | t }}</p>
+        <form name="signupform" class="signup-form" method="post" action="/accounts/register.ac" autocomplete="off" novalidate>
+          <ul class="signupcontainer">
+            <div class="za-email-container">
+              <li class="field">
+                <label for="SignupEmail">{{ 'auth.email' | t }}</label>
+                <input class="input" type="text" name="email" id="SignupEmail" autocomplete="email"><span class="field-error-msg">{{ 'auth.email_required' | t }}</span>
+              </li>
+            </div>
+            <div class="za-password-container">
+              <li class="field">
+                <label for="password">{{ 'auth.password' | t }}</label>
+                <input class="input" type="password" name="password" id="password" autocomplete="new-password"><span class="field-error-msg">{{ 'auth.password_required' | t }}</span>
+              </li>
+            </div>
+            <div class="signup-two">
+              <li class="field za-firstname-container">
+                <label for="firstname">{{ 'auth.first_name' | t }}</label>
+                <input class="input" type="text" name="firstname" id="firstname" autocomplete="given-name"><span class="field-error-msg">{{ 'auth.first_name_required' | t }}</span>
+              </li>
+              <li class="field za-lastname-container">
+                <label for="lastname">{{ 'auth.last_name' | t }}</label>
+                <input class="input" type="text" name="lastname" id="lastname" autocomplete="family-name"><span class="field-error-msg">{{ 'auth.last_name_required' | t }}</span>
+              </li>
+            </div>
+            {%- if signup_fields.phone -%}
+            <li class="field za-phone-container">
+              <label for="SignupPhone">{{ 'auth.phone' | t }}</label>
+              <input class="input" type="text" name="r_address/2.phone" id="SignupPhone" autocomplete="tel"><span class="field-error-msg">{{ 'auth.phone_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.company_name -%}
+            <li class="field">
+              <label for="SignupCompany">{{ 'auth.company' | t }}</label>
+              <input class="input" type="text" name="r_address/2.company_name" id="SignupCompany" autocomplete="organization"><span class="field-error-msg">{{ 'auth.company_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.job_title -%}
+            <li class="field">
+              <label for="SignupJob">{{ 'auth.job_title' | t }}</label>
+              <input class="input" type="text" name="r_address/2.job_title" id="SignupJob"><span class="field-error-msg">{{ 'auth.job_title_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.date_of_birth -%}
+            <li class="field">
+              <label for="SignupDob">{{ 'auth.dob' | t }}</label>
+              <input class="input" type="text" name="c_dateofbirth" id="SignupDob" placeholder="YYYY-MM-DD"><span class="field-error-msg">{{ 'auth.dob_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.street_address or signup_fields.address -%}
+            <li class="field za-streetAddr-container">
+              <label for="SignupAddress">{{ 'auth.address' | t }}</label>
+              <input class="input" type="text" name="r_address/2.street_address" id="SignupAddress" autocomplete="street-address"><span class="field-error-msg">{{ 'auth.address_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.city -%}
+            <li class="field">
+              <label for="SignupCity">{{ 'auth.city' | t }}</label>
+              <input class="input" type="text" name="r_address/2.city" id="SignupCity" autocomplete="address-level2"><span class="field-error-msg">{{ 'auth.city_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.state -%}
+            <li class="field">
+              <label for="SignupState">{{ 'auth.state' | t }}</label>
+              <input class="input" type="text" name="r_address/2.state" id="SignupState" autocomplete="address-level1"><span class="field-error-msg">{{ 'auth.state_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.country -%}
+            <li class="field">
+              <label for="SignupCountry">{{ 'auth.country' | t }}</label>
+              <input class="input" type="text" name="r_address/2.country" id="SignupCountry" autocomplete="country-name"><span class="field-error-msg">{{ 'auth.country_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            {%- if signup_fields.postal_code or signup_fields.zip -%}
+            <li class="field za-postalCode-container">
+              <label for="SignupPostal">{{ 'auth.postal_code' | t }}</label>
+              <input class="input" type="text" name="r_address/2.postal_code" id="SignupPostal" autocomplete="postal-code"><span class="field-error-msg">{{ 'auth.postal_code_required' | t }}</span>
+            </li>
+            {%- endif -%}
+            <li id="captcha_elm" class="field za-captcha-container">
+              <label for="captcha">{{ 'auth.captcha' | t }}</label>
+              <div class="captcha-row">
+                <input class="input" type="text" name="captcha" id="captcha" autocomplete="off">
+                <img class="za-captcha" alt="">
+              </div>
+            </li>
+            <span id="signup_error_msg_container" class="form-error"></span>
+            <li class="signup-form-submit">
+              <button type="submit" class="btn btn--block signup-button">{{ button_key | t }}</button>
+            </li>
+          </ul>
+          <section class="signupotpcontainer" style="display:none">
+            <div class="verifytitle">{{ 'auth.verify_title' | t }}</div>
+            <div class="verifyheader">{{ 'auth.verify_text' | t }}</div>
+            <div class="otpmobile"><span id="mobileotp"></span> <span class="change link">{{ 'auth.change' | t }}</span></div>
+            <div class="za-otp-container">
+              <div class="otpmobile"><input class="input" type="text" name="otp" id="otpfield" placeholder="{{ 'auth.otp_placeholder' | t }}" autocomplete="one-time-code"></div>
+            </div>
+            <div class="otp-actions">
+              <span class="resendotp link">{{ 'auth.resend' | t }}</span>
+              <div class="za-submitbtn-otp"><input type="button" name="otpfield" class="btn signupbtn" value="{{ 'auth.verify_button' | t }}"><div class="loadingImg"></div></div>
+            </div>
+          </section>
+        </form>
         <p style="margin:18px 0 0">{{ 'auth.have_account' | t }} <a class="link" href="{{ routes.signin_url | default: '/signin' }}">{{ 'auth.sign_in_title' | t }}</a></p>
-      {%- endif -%}
-    </div>
+      </div>
+      <script src="{{ 'portal-signup.js' | asset_url }}"></script>
+      <script src="{{ portal.signup_url }}"></script>
+    {%- else -%}
+      <div class="auth-box card-box">
+        <p>{{ text_key | t }}</p>
+        {%- if target != blank -%}
+          <a class="btn btn--block" href="{{ target }}">{{ button_key | t }}</a>
+        {%- endif -%}
+        {%- if mode == 'signin' and portal.signup_enabled -%}
+          <p style="margin:18px 0 0">{{ 'auth.no_account' | t }} <a class="link" href="{{ routes.signup_url | default: '/signup' }}">{{ 'auth.sign_up_button' | t }}</a></p>
+        {%- elsif mode != 'signin' -%}
+          <p style="margin:18px 0 0">{{ 'auth.have_account' | t }} <a class="link" href="{{ routes.signin_url | default: '/signin' }}">{{ 'auth.sign_in_title' | t }}</a></p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
