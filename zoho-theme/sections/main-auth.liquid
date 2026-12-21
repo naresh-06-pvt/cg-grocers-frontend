@@ -33,7 +33,6 @@
         inside .signupotpcontainer. portal-signup.js is the theme's onSignupReady hook (same as
         Zoho's own themes). Field names and class hooks must stay as they are.
       {%- endcomment -%}
-      <!-- signup_fields: {{ signup_fields | json }} -->
       <div class="auth-box auth-box--form card-box">
         <p>{{ text_key | t }}</p>
         <form name="signupform" class="signup-form" method="post" action="/accounts/register.ac" autocomplete="off" novalidate>
@@ -139,7 +138,7 @@
             </div>
           </section>
         </form>
-        <p style="margin:18px 0 0">{{ 'auth.have_account' | t }} <a class="link" href="{{ routes.signin_url | default: '/signin' }}">{{ 'auth.sign_in_title' | t }}</a></p>
+        <p style="margin:18px 0 0">{{ 'auth.have_account' | t }} <a class="link" id="signinElm" href="{{ routes.signin_url | default: '/signin' }}">{{ 'auth.sign_in_title' | t }}</a></p>
       </div>
       <script src="{{ 'portal-signup.js' | asset_url }}"></script>
       <script src="{{ portal.signup_url }}"></script>
