@@ -35,7 +35,7 @@
       {%- endcomment -%}
       <div class="auth-box auth-box--form card-box">
         <p>{{ text_key | t }}</p>
-        <form name="signupform" class="signup-form" method="post" action="/accounts/register.ac" autocomplete="off" novalidate>
+        <form name="signupform" class="signup-form" method="post" action="/accounts/register.ac" autocomplete="off" novalidate onsubmit="portal_signup.convertDatetoMillis()">
           <ul class="signupcontainer">
             <div class="za-email-container">
               <li class="field">
@@ -128,13 +128,13 @@
           <section class="signupotpcontainer" style="display:none">
             <div class="verifytitle">{{ 'auth.verify_title' | t }}</div>
             <div class="verifyheader">{{ 'auth.verify_text' | t }}</div>
-            <div class="otpmobile"><span id="mobileotp"></span> <span class="change link">{{ 'auth.change' | t }}</span></div>
+            <div class="otpmobile"><span id="mobileotp"></span> <span class="change link" onclick="gobacktosignup()">{{ 'auth.change' | t }}</span></div>
             <div class="za-otp-container">
               <div class="otpmobile"><input class="input" type="text" name="otp" id="otpfield" placeholder="{{ 'auth.otp_placeholder' | t }}" autocomplete="one-time-code"></div>
             </div>
             <div class="otp-actions">
-              <span class="resendotp link">{{ 'auth.resend' | t }}</span>
-              <div class="za-submitbtn-otp"><input type="button" name="otpfield" class="btn signupbtn" value="{{ 'auth.verify_button' | t }}"><div class="loadingImg"></div></div>
+              <span class="resendotp link" onclick="resendOTP()">{{ 'auth.resend' | t }}</span>
+              <div class="za-submitbtn-otp"><input type="button" name="otpfield" class="btn signupbtn" value="{{ 'auth.verify_button' | t }}" onclick="validateOTP()"><div class="loadingImg"></div></div>
             </div>
           </section>
         </form>
