@@ -46,11 +46,17 @@
               {%- endfor -%}
             {%- when 'visit_column' -%}
               {%- if settings.store_address != blank -%}
+                {%- if settings.store1_name != blank -%}<li class="visit-loc"><b>{{ settings.store1_name | escape }}</b></li>{%- endif -%}
                 <li><a href="{{ settings.map_link.handle | default: '#' | relative_url }}">{{ settings.store_address | newline_to_br }}</a></li>
               {%- endif -%}
+              {%- if settings.store_hours != blank -%}<li><a href="{{ settings.map_link.handle | default: '#' | relative_url }}">{{ 'header.open' | t }} {{ settings.store_hours | escape }}</a></li>{%- endif -%}
+              {%- if settings.store2_address != blank -%}
+                {%- if settings.store2_name != blank -%}<li class="visit-loc"><b>{{ settings.store2_name | escape }}</b></li>{%- endif -%}
+                <li><a href="{{ settings.map_link2.handle | default: '#' | relative_url }}">{{ settings.store2_address | newline_to_br }}</a></li>
+              {%- endif -%}
+              {%- if settings.store2_hours != blank -%}<li><a href="{{ settings.map_link2.handle | default: '#' | relative_url }}">{{ 'header.open' | t }} {{ settings.store2_hours | escape }}</a></li>{%- endif -%}
               {%- if settings.phone_display != blank -%}<li><a href="tel:+{{ settings.whatsapp_number }}">{{ settings.phone_display | escape }}</a></li>{%- endif -%}
               {%- if store.email != blank -%}<li><a href="mailto:{{ store.email }}">{{ store.email | escape }}</a></li>{%- endif -%}
-              {%- if settings.store_hours != blank -%}<li><a href="{{ settings.map_link.handle | default: '#' | relative_url }}">{{ 'header.open' | t }} {{ settings.store_hours | escape }}</a></li>{%- endif -%}
               {%- if block.settings.extra_label != blank -%}<li><a href="{{ block.settings.extra_link.handle | default: '#' | relative_url }}">{{ block.settings.extra_label | escape }}</a></li>{%- endif -%}
           {%- endcase -%}
         </ul>

@@ -58,8 +58,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Fresh Fruits",
+              "handle": "collections/fresh-fruits"
             }
           }
         },
@@ -77,8 +77,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Dairy & Cheese",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -96,8 +96,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Dairy & Cheese",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -115,8 +115,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Meat & Seafood",
+              "handle": "categories/meat_seafood"
             }
           }
         },
@@ -134,8 +134,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Bakery and Breads",
+              "handle": "collections/bakery-and-breads"
             }
           }
         },
@@ -153,8 +153,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Chocolates & Candy",
+              "handle": "collections/choclates-candy"
             }
           }
         },
@@ -172,8 +172,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Chips, Wafers & Popcorn",
+              "handle": "collections/chips-wafers-popcorn"
             }
           }
         },
@@ -191,8 +191,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Tea & Coffee",
+              "handle": "collections/tea-cofee"
             }
           }
         },
@@ -210,8 +210,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Snacks & Beverages",
+              "handle": "categories/snacks_beverages"
             }
           }
         },
@@ -229,8 +229,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Ice Cream & Frozen Desserts",
+              "handle": "collections/ice-cream-frozen-desserts"
             }
           }
         },
@@ -248,8 +248,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Sauces, Seasoning & Salt",
+              "handle": "collections/sauces-seasoning-salt"
             }
           }
         },
@@ -267,8 +267,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Pasta, Noodles & Wraps",
+              "handle": "collections/pasta-noodles-wraps"
             }
           }
         },
@@ -286,8 +286,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Breakfast Cereals & Spreads",
+              "handle": "collections/breakfast"
             }
           }
         },
@@ -305,8 +305,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Spices, Seasonings & Salt",
+              "handle": "collections/spices-seasonings-salt"
             }
           }
         },
@@ -324,8 +324,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Oils, Ghee & Vinegar",
+              "handle": "collections/oils-ghee-vinegar"
             }
           }
         },
@@ -343,8 +343,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Health & Wellness",
+              "handle": "categories/health_wellness"
             }
           }
         },
@@ -362,8 +362,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Personal Care & Hygiene",
+              "handle": "collections/personal-care-hygiene"
             }
           }
         },
@@ -381,8 +381,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Pasta, Noodles & Wraps",
+              "handle": "collections/pasta-noodles-wraps"
             }
           }
         },
@@ -400,8 +400,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Chips, Wafers & Popcorn",
+              "handle": "collections/chips-wafers-popcorn"
             }
           }
         },
@@ -419,8 +419,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Tea & Kombucha",
+              "handle": "collections/tea-kombucha"
             }
           }
         }
@@ -487,8 +487,8 @@
           "value": "collection"
         },
         "collection": {
-          "display_name": "All Products",
-          "handle": "all-products"
+          "display_name": "Dairy & Cheese",
+          "handle": "collections/dairy-cheese"
         },
         "category": {
           "display_name": "None",
@@ -497,8 +497,8 @@
         "limit": 10,
         "button_label": "Explore dairy & cheese",
         "button_link": {
-          "display_name": "None",
-          "handle": ""
+          "display_name": "Dairy & Cheese",
+          "handle": "collections/dairy-cheese"
         }
       },
       "blocks": {
@@ -507,8 +507,8 @@
           "settings": {
             "label": "Artisanal & Table Cheese",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -517,8 +517,8 @@
           "settings": {
             "label": "Butter & Cream",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -527,8 +527,8 @@
           "settings": {
             "label": "Curd & Yogurt",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -537,8 +537,8 @@
           "settings": {
             "label": "Milk & Nut Milk",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "categories/milk_nut_milk"
             }
           }
         },
@@ -547,8 +547,8 @@
           "settings": {
             "label": "Paneer & Tofu",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/dairy-cheese"
             }
           }
         }
@@ -588,8 +588,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Dairy & Cheese",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -607,8 +607,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Meat & Seafood",
+              "handle": "categories/meat_seafood"
             }
           }
         },
@@ -626,8 +626,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Chips, Wafers & Popcorn",
+              "handle": "collections/chips-wafers-popcorn"
             }
           }
         },
@@ -645,8 +645,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Chocolates & Candy",
+              "handle": "collections/choclates-candy"
             }
           }
         },
@@ -664,8 +664,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Indian Snacks & Namkeen",
+              "handle": "collections/indian-snacks-namkeen"
             }
           }
         },
@@ -683,8 +683,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Nuts, Seeds & Dried Fruits",
+              "handle": "collections/nuts-seeds-dried-fruits"
             }
           }
         },
@@ -702,8 +702,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Tea & Coffee",
+              "handle": "collections/tea-cofee"
             }
           }
         },
@@ -721,8 +721,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Baking Ingredients & Mixes",
+              "handle": "collections/baking-ingredients-mixes"
             }
           }
         },
@@ -740,8 +740,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Grains, Rice & Flour",
+              "handle": "collections/grains-rice-flour"
             }
           }
         },
@@ -759,8 +759,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Pickles, Chutneys & Papads",
+              "handle": "collections/pickels-chutneys-papads"
             }
           }
         },
@@ -778,8 +778,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "The Pantry",
+              "handle": "categories/the_pantry"
             }
           }
         },
@@ -797,8 +797,8 @@
               "is_video": false
             },
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Frozen Snacks",
+              "handle": "collections/frozen-snacks"
             }
           }
         }
@@ -872,22 +872,22 @@
         "heading": "Snack o'clock",
         "text": "Chips, chocolates, cookies and drinks from India and the world.",
         "source": {
-          "display_name": "A collection",
-          "value": "collection"
+          "display_name": "A category",
+          "value": "category"
         },
         "collection": {
           "display_name": "All Products",
           "handle": "all-products"
         },
         "category": {
-          "display_name": "None",
-          "handle": ""
+          "display_name": "Snacks & Beverages",
+          "handle": "snacks_beverages"
         },
         "limit": 10,
         "button_label": "Explore snacks & beverages",
         "button_link": {
-          "display_name": "None",
-          "handle": ""
+          "display_name": "Snacks & Beverages",
+          "handle": "categories/snacks_beverages"
         }
       },
       "blocks": {
@@ -896,8 +896,8 @@
           "settings": {
             "label": "Chips, Wafers & Popcorn",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/chips-wafers-popcorn"
             }
           }
         },
@@ -906,8 +906,8 @@
           "settings": {
             "label": "Chocolates, Candy & Mints",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/choclates-candy"
             }
           }
         },
@@ -916,8 +916,8 @@
           "settings": {
             "label": "Indian Snacks & Namkeen",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/indian-snacks-namkeen"
             }
           }
         },
@@ -926,8 +926,8 @@
           "settings": {
             "label": "Ice Cream & Frozen Desserts",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/ice-cream-frozen-desserts"
             }
           }
         },
@@ -936,8 +936,8 @@
           "settings": {
             "label": "Sodas & Mixers",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "categories/snacks_beverages"
             }
           }
         },
@@ -946,8 +946,8 @@
           "settings": {
             "label": "Tea, Coffee & Kombucha",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/tea-cofee"
             }
           }
         }
@@ -983,10 +983,10 @@
               "is_video": false
             },
             "name": "Rite Bite",
-            "note": "12 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Energy & Nutrition Bars",
+              "handle": "collections/energy-nutrition-bars"
             }
           }
         },
@@ -999,10 +999,10 @@
               "is_video": false
             },
             "name": "Tasty Nibbles",
-            "note": "10 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Indian Snacks & Namkeen",
+              "handle": "collections/indian-snacks-namkeen"
             }
           }
         },
@@ -1015,10 +1015,10 @@
               "is_video": false
             },
             "name": "La Carne",
-            "note": "8 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Meat & Seafood",
+              "handle": "categories/meat_seafood"
             }
           }
         },
@@ -1031,10 +1031,10 @@
               "is_video": false
             },
             "name": "Meron",
-            "note": "7 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Meat & Seafood",
+              "handle": "categories/meat_seafood"
             }
           }
         },
@@ -1047,10 +1047,10 @@
               "is_video": false
             },
             "name": "FAST&UP",
-            "note": "7 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Supplements, Proteins & Health Mixes",
+              "handle": "collections/supplements-protiens-health-mixes"
             }
           }
         },
@@ -1063,10 +1063,10 @@
               "is_video": false
             },
             "name": "Sebamed",
-            "note": "6 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Personal Care & Hygiene",
+              "handle": "collections/personal-care-hygiene"
             }
           }
         },
@@ -1079,10 +1079,10 @@
               "is_video": false
             },
             "name": "Minus 30",
-            "note": "6 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Frozen Snacks",
+              "handle": "collections/frozen-snacks"
             }
           }
         },
@@ -1095,10 +1095,10 @@
               "is_video": false
             },
             "name": "Big Sams",
-            "note": "5 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Meat & Seafood",
+              "handle": "categories/meat_seafood"
             }
           }
         },
@@ -1111,10 +1111,10 @@
               "is_video": false
             },
             "name": "Akshayakalpa",
-            "note": "5 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Dairy & Cheese",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -1127,10 +1127,10 @@
               "is_video": false
             },
             "name": "Epigamia",
-            "note": "5 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Dairy & Cheese",
+              "handle": "collections/dairy-cheese"
             }
           }
         },
@@ -1143,10 +1143,10 @@
               "is_video": false
             },
             "name": "Toyo Kombucha",
-            "note": "5 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Tea & Kombucha",
+              "handle": "collections/tea-kombucha"
             }
           }
         },
@@ -1159,10 +1159,10 @@
               "is_video": false
             },
             "name": "Baskin Robbins",
-            "note": "4 products",
+            "note": "",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Ice Cream & Frozen Desserts",
+              "handle": "collections/ice-cream-frozen-desserts"
             }
           }
         }
@@ -1192,22 +1192,22 @@
         "heading": "The pantry",
         "text": "Everything for your restock, from everyday staples to truffle oil.",
         "source": {
-          "display_name": "A collection",
-          "value": "collection"
+          "display_name": "A category",
+          "value": "category"
         },
         "collection": {
           "display_name": "All Products",
           "handle": "all-products"
         },
         "category": {
-          "display_name": "None",
-          "handle": ""
+          "display_name": "The Pantry",
+          "handle": "the_pantry"
         },
         "limit": 10,
         "button_label": "Explore the pantry",
         "button_link": {
-          "display_name": "None",
-          "handle": ""
+          "display_name": "The Pantry",
+          "handle": "categories/the_pantry"
         }
       },
       "blocks": {
@@ -1216,8 +1216,8 @@
           "settings": {
             "label": "Sauces, Dips & Dressings",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/sauces-seasoning-salt"
             }
           }
         },
@@ -1226,8 +1226,8 @@
           "settings": {
             "label": "Pasta, Noodles, Wraps & Instant",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/pasta-noodles-wraps"
             }
           }
         },
@@ -1236,8 +1236,8 @@
           "settings": {
             "label": "Oils, Ghee, Vinegar & Truffle",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/oils-ghee-vinegar"
             }
           }
         },
@@ -1246,8 +1246,8 @@
           "settings": {
             "label": "Spices, Seasonings & Salt",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/spices-seasonings-salt"
             }
           }
         },
@@ -1256,8 +1256,8 @@
           "settings": {
             "label": "Grains, Rice, Flour & Pulses",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "collections/grains-rice-flour"
             }
           }
         },
@@ -1266,8 +1266,8 @@
           "settings": {
             "label": "Canned & Preserved Foods",
             "link": {
-              "display_name": "All products",
-              "handle": "collections/all-products"
+              "display_name": "Collection",
+              "handle": "categories/the_pantry"
             }
           }
         }
@@ -1320,7 +1320,7 @@
             "image_alt": "Bite café and Chennai Grocers at Palladium Mall",
             "name": "Palladium Mall, Velachery",
             "address": "First Floor, Palladium Mall, Phoenix Market City, Indira Gandhi Nagar, Velachery, Chennai 600042",
-            "hours": "Open mall hours, every day",
+            "hours": "Open 10 AM – 10 PM, every day",
             "button_label": "Find on map",
             "link": {
               "display_name": "Google Maps",
@@ -1431,7 +1431,7 @@
           "display_name": "Google Maps",
           "handle": "https://maps.google.com/?q=Chennai+Grocers+Poes+Garden"
         },
-        "loc_two_meta": "Phoenix Market City · open mall hours, every day",
+        "loc_two_meta": "Phoenix Market City · open 10 AM – 10 PM, every day",
         "loc_two_address": "First Floor, Palladium Mall, Phoenix Market City, Indira Gandhi Nagar, Velachery, Chennai 600042",
         "loc_two_map": {
           "display_name": "Google Maps",

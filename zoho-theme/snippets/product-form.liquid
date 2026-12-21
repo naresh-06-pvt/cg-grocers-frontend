@@ -12,6 +12,11 @@
   if variant.available == false or product.available == false
     assign available = false
   endif
+  assign stock_count = variant.available_stock
+  assign low_stock = false
+  if available and stock_count != blank and stock_count > 0 and stock_count <= 10
+    assign low_stock = true
+  endif
   assign wa_text = settings.whatsapp_message | append: ' ' | append: product.title | url_encode
   assign wa_href = 'https://api.whatsapp.com/send?phone=' | append: settings.whatsapp_number | append: '&text=' | append: wa_text
 %}
@@ -21,8 +26,11 @@
     <s class="price--compare" data-compare-price{% unless on_sale %} hidden{% endunless %}>{% if on_sale %}{{ variant.label_price_formatted }}{% endif %}</s>
   </p>
   {%- if show_tax_note -%}<p class="product__tax">{{ 'products.tax_note' | t }}</p>{%- endif -%}
-  <p class="stock {% if available %}stock--in{% else %}stock--out{% endif %}" data-stock style="margin:8px 0 0">
-    {%- if available -%}{{ 'products.in_stock' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+  <p class="stock {% if available %}stock--in{% else %}stock--out{% endif %}" data-stock data-stock-count="{{ stock_count }}" style="margin:8px 0 0">
+    {%- if low_stock -%}{{ 'products.only_left' | t | replace: '[count]', stock_count }}
+    {%- elsif available -%}{{ 'products.in_stock' | t }}
+    {%- else -%}{{ 'products.sold_out' | t }}
+    {%- endif -%}
   </p>
 </div>
 
@@ -49,7 +57,7 @@
   <input type="hidden" name="variant_id" value="{{ variant.id }}">
   <div class="qty" data-qty>
     <button type="button" data-qty-step="-1" aria-label="-">&minus;</button>
-    <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}">
+    <input type="number" name="quantity" value="1" min="1"{% if stock_count != blank and stock_count > 0 %} max="{{ stock_count }}"{% endif %} aria-label="{{ 'products.quantity' | t }}">
     <button type="button" data-qty-step="1" aria-label="+">+</button>
   </div>
   <button class="btn btn--add" type="submit" data-add-btn{% unless available %} disabled{% endunless %}>

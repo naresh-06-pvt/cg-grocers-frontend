@@ -35,6 +35,8 @@
     "sold_out": "Sold out",
     "sale": "Sale",
     "in_stock": "In stock",
+    "only_left": "Only [count] left",
+    "insufficient_stock": "Only [count] left in stock",
     "choose_options": "Choose options",
     "quantity": "Quantity",
     "tax_note": "Tax included, shipping and discounts calculated at checkout.",

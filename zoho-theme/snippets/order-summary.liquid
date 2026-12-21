@@ -14,7 +14,11 @@
       {%- for line in order.line_items -%}
         <tr>
           <td data-label="{{ 'cart.item' | t }}">
-            {%- if line.image.url != blank -%}<img src="{% render 'img-src', media: line.image, width: 120 %}" alt="" width="48" height="48" style="display:inline-block;vertical-align:middle;margin-right:8px;object-fit:contain">{%- endif -%}
+            {%- if line.image.url != blank -%}
+              <img src="{% render 'img-src', media: line.image, width: 120 %}" alt="" width="48" height="48" style="display:inline-block;vertical-align:middle;margin-right:8px;object-fit:contain">
+            {%- else -%}
+              <span class="no-image" style="display:inline-grid;place-items:center;width:48px;height:48px;margin-right:8px;vertical-align:middle;color:var(--c-ink-3);background:var(--c-cream);border-radius:var(--r-sm)">{% assign ic = 'image' %}{% assign icc = 'icon icon--sm' %}{% render 'icon', icon: ic, icon_class: icc %}</span>
+            {%- endif -%}
             {{ line.name | escape }}
           </td>
           <td data-label="{{ 'cart.quantity' | t }}">{{ line.quantity }}</td>

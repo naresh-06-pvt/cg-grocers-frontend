@@ -61,9 +61,14 @@
       { "type": "text", "id": "whatsapp_message", "label": "Default WhatsApp message", "default": "Hello, I have a question about" },
       { "type": "checkbox", "id": "whatsapp_float", "label": "Show the floating WhatsApp button", "default": true },
       { "type": "text", "id": "phone_display", "label": "Phone number as shown on the site", "default": "98844 43064" },
-      { "type": "text", "id": "store_hours", "label": "Opening hours", "default": "9 AM – 9 PM, every day" },
-      { "type": "textarea", "id": "store_address", "label": "Store address", "default": "No 51, Kasthuri Rangan Road,\nPoes Garden, Chennai 600018" },
-      { "type": "url", "id": "map_link", "label": "Map link", "default": { "display_name": "None", "handle": "" } }
+      { "type": "text", "id": "store1_name", "label": "Store 1 name", "default": "Poes Garden" },
+      { "type": "text", "id": "store_hours", "label": "Store 1 opening hours", "default": "9 AM – 9 PM, every day" },
+      { "type": "textarea", "id": "store_address", "label": "Store 1 address (Poes Garden)", "default": "No 51, Kasthuri Rangan Road,\nPoes Garden, Chennai 600018" },
+      { "type": "url", "id": "map_link", "label": "Store 1 map link", "default": { "display_name": "None", "handle": "" } },
+      { "type": "text", "id": "store2_name", "label": "Store 2 name", "default": "Palladium Mall, Velachery" },
+      { "type": "text", "id": "store2_hours", "label": "Store 2 opening hours", "default": "10 AM – 10 PM, every day" },
+      { "type": "textarea", "id": "store2_address", "label": "Store 2 address (Palladium Mall)", "default": "First Floor, Palladium Mall, Phoenix Market City, Indira Gandhi Nagar, Velachery, Chennai 600042" },
+      { "type": "url", "id": "map_link2", "label": "Store 2 map link", "default": { "display_name": "Google Maps", "handle": "https://maps.google.com/?q=Chennai+Grocers+Palladium+Mall+Chennai" } }
     ]
   }
 ]

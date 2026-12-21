@@ -147,10 +147,24 @@ function initProductForm(form) {
     const available = variant.available !== false;
     [addBtn, buyBtn].forEach((b) => { if (b) b.disabled = !available; });
     if (addBtn) addBtn.textContent = available ? t('add_to_cart', 'Add to cart') : t('sold_out', 'Sold out');
+    const stockCount = typeof variant.available_stock === 'number' ? variant.available_stock : null;
+    const lowStock = available && stockCount !== null && stockCount > 0 && stockCount <= 10;
     const stock = $('[data-stock]', root);
     if (stock) {
       stock.className = 'stock ' + (available ? 'stock--in' : 'stock--out');
-      stock.textContent = available ? t('in_stock', 'In stock') : t('sold_out', 'Sold out');
+      stock.dataset.stockCount = stockCount ?? '';
+      stock.textContent = lowStock
+        ? t('only_left', 'Only [count] left').replace('[count]', stockCount)
+        : (available ? t('in_stock', 'In stock') : t('sold_out', 'Sold out'));
+    }
+    const qtyInput = $('[data-qty] input[name="quantity"]', root);
+    if (qtyInput) {
+      if (stockCount !== null && stockCount > 0) {
+        qtyInput.max = String(stockCount);
+        if (Number(qtyInput.value || 1) > stockCount) qtyInput.value = String(stockCount);
+      } else {
+        qtyInput.removeAttribute('max');
+      }
     }
     const media = variant.cover_media?.url;
     if (media) {
@@ -170,7 +184,13 @@ function initProductForm(form) {
   });
 
   async function submit(buyNow) {
-    const qty = Number($('[name="quantity"]', form)?.value || 1);
+    const qtyField = $('[name="quantity"]', form);
+    const qty = Number(qtyField?.value || 1);
+    const max = qtyField?.max ? Number(qtyField.max) : null;
+    if (max !== null && qty > max) {
+      toast(t('insufficient_stock', 'Only [count] left in stock').replace('[count]', max));
+      return;
+    }
     const btn = buyNow ? buyBtn : addBtn;
     btn?.classList.add('is-loading');
     try {

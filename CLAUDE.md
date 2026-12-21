@@ -74,3 +74,33 @@ Zoho docs show it, never from Shopify habit. Confirmed failures on the hosted ed
   property path (`b.icon.value`) arrive EMPTY in the snippet; only a plain variable arrives (the CLI preview
   passes all of them, so it hides this). Always `{% assign ic = 'menu' %}{% render 'icon', icon: ic %}`.
   Found 18 Dec 2026: every icon rendered the empty fallback svg, so the mobile hamburger and WhatsApp icons vanished.
+
+## Findings from the 21 Dec 2026 feedback pass (live-store checks)
+- `html,body{overflow-x:clip}` (a Hallmark floor rule) silently breaks `position:sticky` on the
+  header, since a non-`visible` overflow on `body` turns it into the scrolling container the sticky
+  element sticks inside, not the viewport. Confirmed live: the header scrolled away completely on
+  both the home and collection pages. Fix: put `overflow-x:clip` on `html` only, never on `body`
+  (or any ancestor of a sticky element), and keep that in mind for future Hallmark-built pages here.
+- Zoho Commerce has **no vendor/brand object** in Liquid (`reference_global-objects.md` lists
+  `all_vendors` under "Removed — not exposed"), and the live store's own `/search` route returned
+  **zero results for exact product-title words** ("Almond" against a product literally named
+  "...Almond Milk..."), so search is not usable to filter by brand today and needs a Zoho-side check
+  (Settings > Online Store > Search, or a ticket to Zoho) before building on it. There is also no
+  documented JSON/autosuggest search endpoint (`/search.json` 404s) — only the full-page `/search?q=`
+  route exists, so predictive-as-you-type search cannot be built against a stable API yet.
+- Decorative home-page blocks (`category-row`, `category-grid`, `collection-band` chips and its own
+  product source, `brand-row`) are Liquid-correct but were **all data-wired to `collections/all-products`**
+  in `pages/index.json`. The real collection/category tree (handles, not labels) only exists in the
+  live Zoho menu — read it from the rendered mega menu, not from any file in this repo, before editing
+  tile links again. A few of the merchant's own category links are themselves broken in Zoho admin
+  (e.g. "Beef & Pork" -> `/home`, two collection handles that are garbled full URLs) — that is a Zoho
+  menu-admin fix, not a theme fix.
+- Stock: `variant.available_stock` is the real numeric field (not exposed on `product`/`variant`
+  objects dumped elsewhere in the docs index, but documented under the variant section). `product.available`
+  / `variant.available` are booleans only, no count. `product-form.liquid` + `theme.js` now read
+  `available_stock` to show "Only N left" and cap the quantity input's `max`; there is no cart-level
+  enforcement beyond this, so a race (two tabs) still relies on Zoho's own backend rejecting the order.
+- Checkout (`content_for_checkout`) is 100% Zoho's own hosted widget; the theme only wraps it in a
+  `<section>` and patches CSS bleed from Zoho's Bootstrap. Editing cart quantities at checkout and
+  whether payment happens in-page or redirects to the gateway are **not theme-controllable** — don't
+  attempt a CSS/JS fix for either without confirming first what Zoho's widget itself supports.
