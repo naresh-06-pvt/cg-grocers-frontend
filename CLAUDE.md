@@ -29,6 +29,16 @@ Zoho docs show it, never from Shopify habit. Confirmed failures on the hosted ed
 - Before every build: grep filters/tags used against `_docs/reference_filters.md` and
   `_docs/reference_tags.md`; anything not listed there must be rewritten. Only `.mp4`-free assets.
 - Every upload error from the editor names file + line: fix that construct everywhere, not once.
+- `position:sticky` on a theme section's own element (e.g. `.header{position:sticky}`) computes
+  correctly (`getComputedStyle` shows it) but never visually engages on the live hosted store.
+  The CLI preview doesn't reproduce this. Cause: the hosted renderer wraps every theme section in
+  its own `<section data-zcommerce-component="...">` element that our CSS doesn't target. Fix:
+  also make that wrapper sticky, e.g. `section:has(>.header){position:sticky;top:0;z-index:50}`
+  (`:has()` is supported in the hosted store). Confirmed live, 22 Dec 2026.
+- "Upload New Version" on an *already-live* custom theme does NOT update it in place — it silently
+  creates a separate installed theme named "Updated version of &lt;name&gt;", left inactive. You must
+  then explicitly "Set as Live Theme" on that new entry, or the uploaded fix never reaches
+  customers even though Zoho reports "Theme installed successfully." Confirmed 22 Dec 2026.
 
 ## Skills to use, by stage
 1. Design direction and build: `hallmark` (new pages), `ui-ux-pro-max` (palette, fonts, UX rules),
