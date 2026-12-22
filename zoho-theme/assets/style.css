@@ -80,6 +80,13 @@ ul{list-style:none;margin:0;padding:0}
 @media (max-width:720px){.announce span:nth-child(n+2){display:none}}
 
 /* ---------- header ---------- */
+/* Zoho's hosted renderer wraps every theme section in its own <section
+   data-zcommerce-component="..."> element. That wrapper is a *static* sibling
+   of our .header's own position:sticky, which never engages on the live site
+   (confirmed live, 22 Dec 2026) even though every ancestor computes
+   overflow:visible with no transform/contain. Promoting the wrapper itself to
+   sticky (not just the element inside it) is what actually fixes it there. */
+section:has(>.header){position:sticky;top:0;z-index:50}
 .header{position:sticky;top:0;z-index:50;background:var(--c-white);border-bottom:1px solid var(--c-line)}
 .header-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2.5vw,36px);padding-block:14px}
 .logo img{height:58px;width:auto}
